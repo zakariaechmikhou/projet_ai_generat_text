@@ -1,0 +1,40 @@
+# Services d'infrastructure pour le développement.
+# Le backend et le frontend tournent sous Windows pendant le dev ;
+# ils seront ajoutés ici en phase 18.
+#
+# Lancement :  docker compose up -d
+# Arrêt :      docker compose down          (les données sont conservées)
+# Reset total: docker compose down -v       (supprime les données !)
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: tutor-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tutor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tutor_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-tutor_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tutor} -d ${POSTGRES_DB:-tutor_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0   # version alignée sur qdrant-client (requirements.txt)
+    container_name: tutor-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # API REST + dashboard web
+      - "6334:6334"   # API gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  pgdata:
+  qdrant_storage:

@@ -1,0 +1,44 @@
+# --- Secrets (ne JAMAIS commiter) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+build/
+*.log
+
+# --- Modèles et données lourdes ---
+.cache/
+hf_cache/
+*.joblib
+*.pkl
+*.safetensors
+*.bin
+
+# --- Docker volumes locaux ---
+pgdata/
+qdrant_storage/
+
+# --- Éditeurs / OS ---
+.vscode/*
+!.vscode/settings.json
+.idea/
+Thumbs.db
+.DS_Store
+
+# --- Claude Code (fichiers locaux) ---
+.claude/settings.local.json

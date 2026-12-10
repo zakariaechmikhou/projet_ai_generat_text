@@ -1,0 +1,15 @@
+"""Test de la route /api/health (nécessite PostgreSQL et Qdrant lancés via Docker)."""
+
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+
+def test_health_returns_ok():
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ok", body
+    assert body["services"] == {"postgres": "ok", "qdrant": "ok"}

@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Charte du projet : bleu marine, blanc, turquoise */
+@theme {
+  --color-navy-900: #0f1f3d;
+  --color-navy-800: #172a4f;
+  --color-navy-700: #1f3a6b;
+  --color-turquoise-500: #14b8a6;
+  --color-turquoise-400: #2dd4bf;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
