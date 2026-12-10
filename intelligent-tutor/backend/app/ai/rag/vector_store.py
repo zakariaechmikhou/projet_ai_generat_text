@@ -109,6 +109,18 @@ class QdrantVectorStore:
             exact=True,
         ).count
 
+    def get_chapter_chunks(self, subject: str, chapter: str, limit: int = 200) -> list[Chunk]:
+        """Tous les chunks d'un chapitre, dans l'ordre du cours (pour générer des exercices)."""
+        points, _ = self.client.scroll(
+            collection_name=self.collection,
+            scroll_filter=_filter(subject=subject, chapter=chapter),
+            limit=limit,
+            with_payload=True,
+            with_vectors=False,
+        )
+        chunks = [Chunk(id=str(p.id), **p.payload) for p in points]
+        return sorted(chunks, key=lambda c: (c.source_path, c.chunk_index))
+
     def search(
         self,
         vector: list[float],

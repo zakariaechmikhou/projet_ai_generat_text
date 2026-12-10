@@ -82,6 +82,8 @@ class Correction(CreatedAtMixin, Base):
     criteria_scores: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
     errors: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
     feedback: Mapped[str] = mapped_column(Text)
+    # Piste d'amélioration concrète pour l'étudiant (questions ouvertes)
+    improvement: Mapped[str | None] = mapped_column(Text)
     grader: Mapped[GraderType] = mapped_column(str_enum(GraderType, "grader_type"))
     # Validation humaine : sert à mesurer la qualité de la correction LLM (phase 16)
     human_validated: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))

@@ -1,54 +1,44 @@
-import { useEffect, useState } from 'react'
-import { getHealth, type HealthResponse } from './services/api'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { Layout } from './components/Layout'
+import { AuthProvider, useAuth } from './context/AuthContext'
+import { AdminPage, ProfilePage } from './pages/AccountPages'
+import { LoginPage, RegisterPage } from './pages/AuthPages'
+import { ChatPage } from './pages/ChatPage'
+import { DashboardPage } from './pages/DashboardPage'
+import { CorrectionPage, ExercisePage, GeneratorPage, ResultsPage } from './pages/ExercisePages'
+import { ChapterPage, LibraryPage } from './pages/LibraryPages'
 
-// Page temporaire de la phase 2 : vérifie la connexion frontend → backend → bases.
-export default function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    getHealth()
-      .then(setHealth)
-      .catch(() => setError("Impossible de joindre l'API (http://localhost:8000). Le backend est-il lancé ?"))
-  }, [])
-
-  return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-lg overflow-hidden">
-        <header className="bg-navy-900 px-6 py-5">
-          <h1 className="text-xl font-bold text-white">Tuteur Pédagogique Intelligent</h1>
-          <p className="text-turquoise-400 text-sm">Phase 2 — vérification de l'environnement</p>
-        </header>
-
-        <section className="p-6 space-y-3">
-          {error && <p className="rounded-lg bg-red-50 p-3 text-red-700 text-sm">{error}</p>}
-          {!health && !error && <p className="text-slate-500">Connexion à l'API…</p>}
-          {health && (
-            <>
-              <StatusRow label="API FastAPI" value="ok" />
-              {Object.entries(health.services).map(([name, value]) => (
-                <StatusRow key={name} label={name === 'postgres' ? 'PostgreSQL' : 'Qdrant'} value={value} />
-              ))}
-            </>
-          )}
-        </section>
-      </div>
-    </main>
-  )
+function AdminOnly() {
+  const { user } = useAuth()
+  return user?.role === 'admin' ? <AdminPage /> : <Navigate to="/" replace />
 }
 
-function StatusRow({ label, value }: { label: string; value: string }) {
-  const ok = value === 'ok'
+export default function App() {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3">
-      <span className="font-medium">{label}</span>
-      <span
-        className={`rounded-full px-3 py-1 text-xs font-semibold ${
-          ok ? 'bg-turquoise-500/15 text-turquoise-500' : 'bg-red-100 text-red-700'
-        }`}
-      >
-        {ok ? '✓ connecté' : value}
-      </span>
-    </div>
+    <ErrorBoundary>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/inscription" element={<RegisterPage />} />
+          {/* Pages accessibles uniquement connecté (Layout redirige vers /login sinon) */}
+          <Route element={<Layout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="chat" element={<ChatPage />} />
+            <Route path="cours" element={<LibraryPage />} />
+            <Route path="cours/chapitre/:chapterId" element={<ChapterPage />} />
+            <Route path="exercices/nouveau" element={<GeneratorPage />} />
+            <Route path="exercices/:exerciseId" element={<ExercisePage />} />
+            <Route path="correction/:attemptId" element={<CorrectionPage />} />
+            <Route path="resultats" element={<ResultsPage />} />
+            <Route path="profil" element={<ProfilePage />} />
+            <Route path="admin" element={<AdminOnly />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+    </ErrorBoundary>
   )
 }

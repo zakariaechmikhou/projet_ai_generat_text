@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     llm_daily_request_limit: int = 100
     llm_daily_token_limit: int = 200_000
 
+    # Correction des questions ouvertes : nombre de corrections LLM agrégées par médiane
+    grading_samples: int = 3
+
     # RAG
     rag_top_k: int = 5
     # Seuil de pertinence du meilleur passage : en dessous, la question est jugée hors cours.
@@ -52,6 +55,11 @@ class Settings(BaseSettings):
     rag_min_score: float = 0.35
     # Seuil des passages complémentaires ajoutés au contexte (après le meilleur).
     rag_context_min_score: float = 0.28
+
+    # Authentification : clé de signature des jetons JWT (obligatoire, dans .env)
+    jwt_secret_key: SecretStr | None = None
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 120
 
     # Hugging Face : facultatif, uniquement pour télécharger des modèles du Hub (phase 15)
     hf_token: SecretStr | None = None

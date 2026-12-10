@@ -24,8 +24,10 @@ logger = logging.getLogger(__name__)
 JSON_INSTRUCTION = """
 
 FORMAT DE SORTIE OBLIGATOIRE
-Réponds UNIQUEMENT avec un objet JSON valide, conforme à ce schéma JSON :
+Réponds UNIQUEMENT avec un objet JSON valide. Voici le SCHÉMA JSON qui décrit la structure attendue :
 {schema}
+Attention : ne recopie pas ce schéma. Produis un objet JSON qui le RESPECTE, rempli avec ton propre contenu
+(pas de clés "$defs", "properties" ou "type" au premier niveau).
 Aucun texte avant ou après le JSON, aucun bloc ```, aucun commentaire."""
 
 
@@ -89,13 +91,17 @@ def generate_structured(
         completion_tokens += response.completion_tokens or 0
         latency += response.latency_s
         try:
-            value = schema.model_validate(extract_json(raw))
+            data = extract_json(raw)
+            if isinstance(data, dict) and ({"$defs", "properties"} & data.keys()):
+                raise ValueError("tu as recopié le schéma JSON au lieu de produire un objet qui le respecte")
+            value = schema.model_validate(data)
             return StructuredResult[schema](
                 value=value, attempts=attempt, prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens, latency_s=round(latency, 3),
             )
         except (ValueError, ValidationError) as exc:  # JSONDecodeError hérite de ValueError
-            error = str(exc)[:1500]
+            # message concis pour le LLM : sans les liens de documentation de Pydantic
+            error = "\n".join(line for line in str(exc).splitlines() if "errors.pydantic.dev" not in line)[:1500]
             logger.warning("JSON invalide (%s, essai %s/%s) : %s", schema.__name__, attempt, max_attempts, error[:300])
             conversation = [
                 *conversation,
