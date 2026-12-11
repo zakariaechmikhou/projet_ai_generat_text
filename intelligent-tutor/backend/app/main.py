@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from app.ai.exercises.generator import ExerciseGenerationError
 from app.ai.llm.base import LLMError
 from app.api.health import router as health_router
-from app.api.routes import admin, auth, chat, exercises, subjects
+from app.api.routes import admin, auth, chat, exercises, progress, subjects
 from app.core.config import get_settings
 from app.services.chat_service import ConversationNotFoundError
 from app.services.correction_service import CorrectionUnavailableError, SubmissionError
@@ -42,7 +42,7 @@ app.add_middleware(
 
 API = "/api"
 app.include_router(health_router, prefix=API)
-for module in (auth, subjects, chat, exercises, admin):
+for module in (auth, subjects, chat, exercises, progress, admin):
     app.include_router(module.router, prefix=API)
 
 

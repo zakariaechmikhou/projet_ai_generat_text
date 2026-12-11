@@ -9,6 +9,7 @@ const NAV = [
   { to: '/chat', label: 'Chat IA', icon: '💬' },
   { to: '/cours', label: 'Bibliothèque des cours', icon: '📚' },
   { to: '/exercices/nouveau', label: 'Générer un exercice', icon: '✨' },
+  { to: '/progression', label: 'Ma progression', icon: '📈' },
   { to: '/resultats', label: 'Mes résultats', icon: '🏆' },
   { to: '/profil', label: 'Mon profil', icon: '👤' },
 ]

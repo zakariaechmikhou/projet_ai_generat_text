@@ -21,6 +21,7 @@ from app.models import Conversation, Message, Subject, User
 from app.models.enums import LLMFeature, MessageRole
 from app.schemas.chat import ChatRequest, ChatResponse, ConversationDetail, ConversationSummary, MessageRead
 from app.services.llm_usage import TrackedLLM
+from app.services.progress_service import suggested_level
 
 
 class ConversationNotFoundError(ValueError):
@@ -52,9 +53,11 @@ def send_message(db: Session, user: User, request: ChatRequest, store: QdrantVec
     ).all()
     history = [ChatMessage(role=m.role.value, content=m.content) for m in reversed(previous)]
 
+    # Niveau : celui choisi par l'étudiant, sinon déduit de sa maîtrise du chapitre / de la matière
+    level = request.level or suggested_level(db, user.id, request.subject, request.chapter)
     tracked = TrackedLLM(llm, db, LLMFeature.CHAT, user_id=user.id)
     result = RAGPipeline(store, embedder, tracked).answer(
-        request.message, subject=request.subject, chapter=request.chapter, level=request.level, history=history,
+        request.message, subject=request.subject, chapter=request.chapter, level=level, history=history,
     )
 
     # Heures fixées par le code : now() de PostgreSQL renvoie l'heure de DÉBUT de transaction,
@@ -73,7 +76,7 @@ def send_message(db: Session, user: User, request: ChatRequest, store: QdrantVec
     return ChatResponse(
         conversation_id=conv.id, message_id=answer_msg.id, answer=result.answer, grounded=result.grounded,
         sources=result.sources, citations_missing=result.citations_missing,
-        latency_s=result.timings.get("total_s", 0.0),
+        latency_s=result.timings.get("total_s", 0.0), level_used=level,
     )
 
 

@@ -8,6 +8,7 @@ import { ChatPage } from './pages/ChatPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { CorrectionPage, ExercisePage, GeneratorPage, ResultsPage } from './pages/ExercisePages'
 import { ChapterPage, LibraryPage } from './pages/LibraryPages'
+import { ProgressPage } from './pages/ProgressPage'
 
 function AdminOnly() {
   const { user } = useAuth()
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="exercices/:exerciseId" element={<ExercisePage />} />
             <Route path="correction/:attemptId" element={<CorrectionPage />} />
             <Route path="resultats" element={<ResultsPage />} />
+            <Route path="progression" element={<ProgressPage />} />
             <Route path="profil" element={<ProfilePage />} />
             <Route path="admin" element={<AdminOnly />} />
           </Route>

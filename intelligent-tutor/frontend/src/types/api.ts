@@ -65,6 +65,7 @@ export interface ChatResponse {
   sources: SourceRef[]
   citations_missing: boolean
   latency_s: number
+  level_used: Level | null
 }
 
 export interface ChatMessage {
@@ -204,4 +205,81 @@ export const LEVEL_LABELS: Record<Level, string> = {
   debutant: 'Débutant',
   intermediaire: 'Intermédiaire',
   avance: 'Avancé',
+}
+
+// ---------- Progression (phase 13) ----------
+export type ChapterStatus = 'non_commence' | 'a_retravailler' | 'en_cours' | 'maitrise'
+
+export interface ConceptStat {
+  concept: string
+  answers: number
+  success_rate: number
+}
+
+export interface ChapterProgress {
+  chapter_id: number
+  chapter_slug: string
+  chapter_title: string
+  subject_slug: string
+  subject_name: string
+  position: number
+  status: ChapterStatus
+  mastery: number | null
+  exercises_done: number
+  answers: number
+  correct_answers: number
+  avg_score: number | null
+  weak_concepts: ConceptStat[]
+  updated_at: string | null
+}
+
+export interface SubjectProgress {
+  subject_id: number
+  subject_slug: string
+  subject_name: string
+  chapters_total: number
+  chapters_started: number
+  chapters_mastered: number
+  mastery: number | null
+}
+
+export interface ScorePoint {
+  attempt_id: string
+  submitted_at: string
+  percentage: number
+  exercise_title: string
+  chapter_title: string
+}
+
+export interface ProgressOverview {
+  exercises_done: number
+  attempts: number
+  answers: number
+  average_score: number | null
+  chapters_started: number
+  chapters_mastered: number
+  subjects: SubjectProgress[]
+  timeline: ScorePoint[]
+  to_improve: ChapterProgress[]
+  mastered: ChapterProgress[]
+}
+
+export interface Recommendation {
+  id: string
+  chapter_id: number
+  chapter_slug: string
+  chapter_title: string
+  subject_slug: string
+  concept: string | null
+  reason: string
+  source: string
+  is_done: boolean
+  created_at: string
+}
+
+export const STATUS_LABELS: Record<ChapterStatus, string> = {
+  non_commence: 'Non commencé',
+  a_retravailler: 'À retravailler',
+  en_cours: 'En cours',
+  maitrise: 'Maîtrisé',
 }

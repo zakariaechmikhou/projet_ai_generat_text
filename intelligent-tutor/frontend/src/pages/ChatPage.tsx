@@ -12,6 +12,7 @@ interface UiMessage {
   content: string
   sources?: SourceRef[] | null
   grounded?: boolean
+  level?: Level | null
 }
 
 const SUGGESTIONS = [
@@ -83,7 +84,7 @@ export function ChatPage() {
     setBusy(true)
     try {
       const r = await sendChat({ message, conversation_id: conversationId, subject: subject || null, level: level || null })
-      setMessages((m) => [...m, { id: r.message_id, role: 'assistant', content: r.answer, sources: r.sources, grounded: r.grounded }])
+      setMessages((m) => [...m, { id: r.message_id, role: 'assistant', content: r.answer, sources: r.sources, grounded: r.grounded, level: r.level_used }])
       if (!conversationId) {
         setConversationId(r.conversation_id)
         conversations.reload()
@@ -161,9 +162,10 @@ export function ChatPage() {
             ) : (
               <div key={m.id} className="flex justify-start">
                 <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
-                  {m.grounded === false && (
-                    <div className="mb-2">
-                      <Badge tone="amber">Hors cours</Badge>
+                  {(m.grounded === false || (m.level && !level)) && (
+                    <div className="mb-2 flex flex-wrap gap-1.5">
+                      {m.grounded === false && <Badge tone="amber">Hors cours</Badge>}
+                      {m.level && !level && <Badge tone="turquoise">Niveau adapté à ta progression : {LEVEL_LABELS[m.level]}</Badge>}
                     </div>
                   )}
                   <Markdown>{m.content}</Markdown>
@@ -178,8 +180,9 @@ export function ChatPage() {
 
         <form onSubmit={onSubmit} className="space-y-2 border-t border-slate-100 p-3">
           <ErrorBox message={error ?? subjects.error} />
-          <div className="flex flex-wrap gap-2">
-            <select className={`${inputClass} w-auto`} value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="Matière">
+          {/* Deux menus côte à côte (empilés sur mobile) */}
+          <div className="grid gap-2 sm:grid-cols-2">
+            <select className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="Matière">
               <option value="">Toutes les matières</option>
               {subjects.data?.map((s) => (
                 <option key={s.id} value={s.slug}>
@@ -187,8 +190,8 @@ export function ChatPage() {
                 </option>
               ))}
             </select>
-            <select className={`${inputClass} w-auto`} value={level} onChange={(e) => setLevel(e.target.value as Level | '')} aria-label="Niveau">
-              <option value="">Niveau : intermédiaire</option>
+            <select className={inputClass} value={level} onChange={(e) => setLevel(e.target.value as Level | '')} aria-label="Niveau">
+              <option value="">Niveau : automatique</option>
               {(Object.keys(LEVEL_LABELS) as Level[]).map((l) => (
                 <option key={l} value={l}>
                   Niveau : {LEVEL_LABELS[l]}

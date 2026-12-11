@@ -25,6 +25,7 @@ class ChatResponse(BaseModel):
     sources: list[SourceRef]
     citations_missing: bool
     latency_s: float
+    level_used: str | None = None   # niveau d'explication appliqué (choisi ou déduit de la maîtrise)
 
 
 class MessageRead(BaseModel):

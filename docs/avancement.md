@@ -4,7 +4,7 @@
 
 ## Phase en cours
 
-**PHASE 12 — Frontend React** — ✅ terminée, à tester dans le navigateur : [phase12_frontend_react.md](phase12_frontend_react.md) (12 pages, TS strict, linter propre, 137 tests backend). Prochaine : **phase 13 — suivi des performances** (progression + recommandations).
+**PHASE 13 — Suivi de progression** — ✅ terminée : [phase13_suivi_progression.md](phase13_suivi_progression.md). **🎯 MVP TERMINÉ** (phases 1 à 13). Prochaine : **phase 14 — ML avancé** (classifieur d'intentions, prédiction de maîtrise).
 
 ## État des phases
 
@@ -21,8 +21,8 @@
 | 9 | Génération d'exercices | ✅ Validée | 2026-12-11 |
 | 10 | Correction intelligente | ✅ Validée | 2026-12-11 |
 | 11 | API FastAPI | ✅ Validée | 2026-12-11 |
-| 12 | Frontend React | ✅ Terminée, à tester par l'étudiant | 2026-12-11 |
-| 13 | Suivi des performances | ⏳ À faire | |
+| 12 | Frontend React | ✅ Validée (testée par l'étudiant, bug Chat corrigé) | 2026-12-11 |
+| 13 | Suivi des performances | ✅ Terminée — **fin du MVP** | 2026-12-11 |
 | 14 | Intégration ML avancée | ⏳ À faire | |
 | 15 | Expérimentations Deep Learning | ⏳ À faire | |
 | 16 | Tests et évaluation scientifique | ⏳ À faire | |
@@ -72,6 +72,9 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 | 2026-12-11 | Services IA injectés par dépendances FastAPI (lru_cache) | Tests de la vraie application avec des doublures |
 | 2026-12-11 | Frontend : types TS alignés sur Pydantic, intercepteur Axios (JWT + 401), Layout protecteur, react-markdown sans HTML brut | Détection des erreurs à la compilation ; XSS évitée |
 | 2026-12-11 | Jeton JWT en localStorage (MVP) | Simple ; cookie httpOnly à discuter en phase 17 |
+| 2026-12-11 | Maîtrise (règle) = EWMA α = 0,3 × confiance n/(n+2) ; seuils 40 % / 70 % | Modèle de référence transparent, comparé au ML en phase 14 |
+| 2026-12-11 | Recommandations par règles (notions faibles, chapitres faibles, chapitre suivant), recalculées après chaque tentative, 5 max | Simples, explicables |
+| 2026-12-11 | Niveau du chat « automatique » déduit de la maîtrise | Adaptation au niveau de l'étudiant |
 
 ## Problèmes ouverts / à faire
 
@@ -83,8 +86,7 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 - [ ] Relire les 25 cours (au moins un par matière) et passer `reviewed: true` après vérification
 - [ ] Exercices générés : relecture humaine nécessaire (fautes et incohérences de chiffres observées) → espace enseignant + évaluation en phase 16
 - [ ] Phase 16 : comparer les notes LLM à des notes humaines (MAE, RMSE) ; sévérité observée ; signaler les copies à `score_spread` élevé
-- [ ] Phase 13 : mettre à jour la progression après chaque tentative ; routes /api/progress ; tableau de bord par matière et chapitre
-- [ ] Phase 16 : tests automatisés du frontend (Vitest, Playwright)
+- [ ] Phase 16 : base de données de TEST séparée (les tests tournent aujourd'hui sur la base de dev) ; compléter les tests frontend (Vitest) + Playwright
 - [ ] Phase 17 : découper le paquet JS (938 Ko) ; jeton en cookie httpOnly ?
 - [ ] Plus tard : reformuler la question avec l'historique pour la recherche (relances du type « et pour les tuples ? »)
 
@@ -107,3 +109,4 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 - **2026-12-11** : phase 11 — 16 routes (auth, subjects, chat, exercises, correction, admin), sécurité (Argon2, JWT, RBAC, isolation, 429/503), chat persistant ; 2 bugs corrigés (EmailStr en sortie, now() de transaction) ; test réel de bout en bout OK ; 136 tests OK.
 - **2026-12-11** : phase 12 — 12 pages React (auth, tableau de bord, chat, bibliothèque, chapitre, génération, résolution, correction, résultats, profil, admin), route GET /api/chapters/{id} ; 5 avertissements du linter corrigés ; build OK ; 137 tests backend OK.
 - **2026-12-11** : bug signalé par l'étudiant (page Chat blanche) → ErrorBoundary ajoutée → message « destroy is not a function » → cause : effet renvoyant la Promise de scrollIntoView (Chromium récent) + StrictMode. Corrigé ; test de non-régression en StrictMode (échoue avec l'ancien code). Vitest installé (`npm test`).
+- **2026-12-11** : phase 13 — progress_service (maîtrise EWMA × confiance, notions faibles, recommandations), 5 routes, niveau du chat adaptatif, tableau de bord refait + page Ma progression ; bug « chapitre suivant » corrigé ; serveurs Vite/uvicorn figés → redémarrés ; essai réel OK ; 151 tests backend + 3 frontend. **MVP terminé.**

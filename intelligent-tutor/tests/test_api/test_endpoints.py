@@ -167,12 +167,13 @@ def test_admin_routes_are_forbidden_to_students(client):
 
 
 def test_admin_can_list_users_and_usage(client, db):
-    h = register_and_login(client, "admin@emsi.ma")
-    user = db.scalar(select(User).where(User.email == "admin@emsi.ma"))
+    # email propre aux tests (admin@emsi.ma peut exister dans la base de développement)
+    h = register_and_login(client, "admin-test@emsi.ma")
+    user = db.scalar(select(User).where(User.email == "admin-test@emsi.ma"))
     user.role_id = db.scalar(select(Role.id).where(Role.name == RoleName.ADMIN))
     db.commit()
     client.post("/api/chat", json={"message": "classe python ?"}, headers=h)
-    assert any(u["email"] == "admin@emsi.ma" for u in client.get("/api/admin/users", headers=h).json())
+    assert any(u["email"] == "admin-test@emsi.ma" for u in client.get("/api/admin/users", headers=h).json())
     usage = client.get("/api/admin/llm-usage", headers=h).json()
     assert any(row["feature"] == "chat" and row["calls"] >= 1 for row in usage)
 
@@ -189,3 +190,41 @@ def test_chapter_detail_returns_course_content(client, db):
     assert "## Héritage" in detail["content"] and "Héritage" in detail["sections"]
     assert not detail["content"].startswith("---")          # en-tête YAML retiré
     assert client.get("/api/chapters/999999", headers=h).status_code == 404
+
+
+# ---------------- Progression (phase 13) ----------------
+
+
+def test_progress_endpoints_after_an_attempt(client):
+    h = register_and_login(client)
+    ex = client.post("/api/exercises/generate", json=GENERATE, headers=h).json()
+    answers = {"answers": [{"question_id": q["id"], "choice_ids": ["B"]} for q in ex["questions"]]}
+    client.post(f"/api/exercises/{ex['id']}/submit", json=answers, headers=h)
+
+    ov = client.get("/api/progress", headers=h).json()
+    assert ov["attempts"] == 1 and ov["chapters_started"] == 1 and ov["to_improve"][0]["chapter_slug"] == "poo"
+    chapters = client.get("/api/progress/chapters", headers=h).json()
+    assert chapters[0]["status"] == "a_retravailler"
+    assert len(client.get("/api/progress/chapters?all_chapters=true", headers=h).json()) == 25
+    subjects = client.get("/api/progress/subjects", headers=h).json()
+    assert next(s for s in subjects if s["subject_slug"] == "python")["chapters_started"] == 1
+
+    recs = client.get("/api/recommendations", headers=h).json()
+    assert recs and recs[0]["chapter_slug"] == "poo"
+    assert client.post(f"/api/recommendations/{recs[0]['id']}/done", headers=h).status_code == 204
+    assert all(r["id"] != recs[0]["id"] for r in client.get("/api/recommendations", headers=h).json())
+
+    # le chat adapte le niveau à la maîtrise (chapitre à retravailler → débutant)
+    chat = client.post("/api/chat", json={"message": "classe python ?", "subject": "python", "chapter": "poo"}, headers=h).json()
+    assert chat["level_used"] == "debutant"
+
+
+def test_progress_is_private(client):
+    h1 = register_and_login(client, "a@emsi.ma")
+    ex = client.post("/api/exercises/generate", json=GENERATE, headers=h1).json()
+    client.post(f"/api/exercises/{ex['id']}/submit", json={"answers": []}, headers=h1)
+    rec_id = client.get("/api/recommendations", headers=h1).json()[0]["id"]
+    h2 = register_and_login(client, "b@emsi.ma")
+    assert client.get("/api/progress", headers=h2).json()["attempts"] == 0
+    assert client.get("/api/recommendations", headers=h2).json() == []
+    assert client.post(f"/api/recommendations/{rec_id}/done", headers=h2).status_code == 404

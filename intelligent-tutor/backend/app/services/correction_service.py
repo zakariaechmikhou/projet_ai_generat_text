@@ -3,9 +3,10 @@
 Ordre volontaire : on CORRIGE TOUTES les questions AVANT d'écrire quoi que ce soit.
 Si le LLM échoue sur une question ouverte, rien n'est enregistré et l'étudiant peut
 resoumettre : jamais de copie à moitié notée. (Le suivi de progression, phase 13,
-se branchera après l'enregistrement.)
+est mise à jour juste après l'enregistrement.)
 """
 
+import logging
 import uuid
 from datetime import UTC, datetime
 
@@ -21,6 +22,9 @@ from app.models.enums import GraderType, LLMFeature, QuestionType
 from app.schemas.attempt import AttemptResult, QuestionResult, Submission, SubmissionAnswer
 from app.schemas.exercise import QuestionPublic, QuestionWithKey
 from app.services.llm_usage import TrackedLLM
+from app.services.progress_service import on_attempt_submitted
+
+logger = logging.getLogger(__name__)
 
 
 class SubmissionError(ValueError):
@@ -111,6 +115,14 @@ def submit_attempt(db: Session, user: User, exercise_id: uuid.UUID, submission: 
         attempt.answers.append(sa)
     db.add(attempt)
     db.commit()
+
+    # 3) Progression + recommandations. La tentative est déjà enregistrée : un échec ici ne doit
+    #    pas la faire perdre ; on le journalise (la progression sera recalculée à la prochaine tentative).
+    try:
+        on_attempt_submitted(db, user.id, ex.id)
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        logger.exception("Mise à jour de la progression impossible (tentative %s)", attempt.id)
     return get_attempt_result(db, attempt.id, user.id)
 
 

@@ -11,6 +11,9 @@ import type {
   ExerciseSummary,
   Level,
   LLMUsageStat,
+  ChapterProgress,
+  ProgressOverview,
+  Recommendation,
   Subject,
   SubmissionAnswer,
   TokenResponse,
@@ -138,4 +141,21 @@ export async function getUsers(): Promise<User[]> {
 
 export async function getLLMUsage(): Promise<LLMUsageStat[]> {
   return (await api.get<LLMUsageStat[]>('/admin/llm-usage')).data
+}
+
+// ---------- Progression (phase 13) ----------
+export async function getProgress(): Promise<ProgressOverview> {
+  return (await api.get<ProgressOverview>('/progress')).data
+}
+
+export async function getChaptersProgress(allChapters = false): Promise<ChapterProgress[]> {
+  return (await api.get<ChapterProgress[]>('/progress/chapters', { params: { all_chapters: allChapters } })).data
+}
+
+export async function getRecommendations(): Promise<Recommendation[]> {
+  return (await api.get<Recommendation[]>('/recommendations')).data
+}
+
+export async function markRecommendationDone(id: string): Promise<void> {
+  await api.post(`/recommendations/${id}/done`)
 }
