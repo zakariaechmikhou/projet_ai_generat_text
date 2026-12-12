@@ -30,7 +30,11 @@ export function Layout() {
   }
   if (!user) return <Navigate to="/login" replace />
 
-  const items = user.role === 'admin' ? [...NAV, { to: '/admin', label: 'Administration', icon: '🛠️' }] : NAV
+  const items = [
+    ...NAV,
+    ...(user.role !== 'student' ? [{ to: '/suivi', label: 'Suivi des étudiants', icon: '📋' }] : []),
+    ...(user.role === 'admin' ? [{ to: '/admin', label: 'Administration', icon: '🛠️' }] : []),
+  ]
 
   return (
     <div className="min-h-screen md:flex">

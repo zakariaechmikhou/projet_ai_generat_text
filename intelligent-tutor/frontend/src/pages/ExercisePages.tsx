@@ -4,7 +4,7 @@ import { Markdown } from '../components/Markdown'
 import { Badge, Button, Card, ErrorBox, Field, PageHeader, Spinner } from '../components/ui'
 import { inputClass, scoreTone } from '../components/styles'
 import { useAsync } from '../hooks/useAsync'
-import { errorMessage, generateExercise, getChapters, getCorrection, getExercise, getExercises, getSubjects, submitExercise } from '../services/api'
+import { errorMessage, generateExercise, getChapters, getCorrection, getExercise, getExercises, getStudentAttempt, getSubjects, submitExercise } from '../services/api'
 import {
   DIFFICULTY_LABELS,
   TYPE_LABELS,
@@ -185,7 +185,7 @@ export function ExercisePage() {
 
 // ======================= Correction =======================
 
-function ResultCard({ r }: { r: QuestionResult }) {
+function ResultCard({ r, staff = false }: { r: QuestionResult; staff?: boolean }) {
   const q = r.question
   return (
     <Card className={r.is_correct ? 'border-emerald-200' : 'border-red-200'}>
@@ -207,7 +207,7 @@ function ResultCard({ r }: { r: QuestionResult }) {
               <li key={c.id} className={`rounded-lg border p-2 text-sm ${isRight ? 'border-emerald-300 bg-emerald-50' : chosen ? 'border-red-300 bg-red-50' : 'border-slate-100'}`}>
                 <strong className="mr-1">{c.id}.</strong>{c.text}
                 {isRight && <span className="ml-2 text-xs font-semibold text-emerald-700">bonne réponse</span>}
-                {chosen && !isRight && <span className="ml-2 text-xs font-semibold text-red-700">ton choix</span>}
+                {chosen && !isRight && <span className="ml-2 text-xs font-semibold text-red-700">{staff ? "choix de l'étudiant" : 'ton choix'}</span>}
               </li>
             )
           })}
@@ -215,7 +215,7 @@ function ResultCard({ r }: { r: QuestionResult }) {
       ) : (
         <div className="mt-3 space-y-3">
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-400">Ta réponse</p>
+            <p className="text-xs font-semibold uppercase text-slate-400">{staff ? "Réponse de l'étudiant" : 'Ta réponse'}</p>
             <p className="whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm">{r.answer.text || <em>(pas de réponse)</em>}</p>
           </div>
           {r.criteria_scores && (
@@ -257,9 +257,11 @@ function ResultCard({ r }: { r: QuestionResult }) {
   )
 }
 
-export function CorrectionPage() {
+/** `staff` : vue enseignant / administrateur d'une tentative d'étudiant (lecture seule). */
+export function CorrectionPage({ staff = false }: { staff?: boolean }) {
   const { attemptId = '' } = useParams()
-  const result = useAsync(() => getCorrection(attemptId), [attemptId])
+  const navigate = useNavigate()
+  const result = useAsync(() => (staff ? getStudentAttempt(attemptId) : getCorrection(attemptId)), [attemptId, staff])
   const r = result.data
   if (result.loading) return <Spinner label="Chargement de la correction…" />
   if (!r) return <ErrorBox message={result.error ?? 'Correction introuvable'} />
@@ -269,7 +271,9 @@ export function CorrectionPage() {
       <PageHeader
         title="Correction"
         subtitle={r.exercise_title}
-        action={<Link to={`/exercices/${r.exercise_id}`}><Button variant="ghost">↻ Refaire l'exercice</Button></Link>}
+        action={staff
+          ? <Button variant="ghost" onClick={() => navigate(-1)}>← Retour à la fiche</Button>
+          : <Link to={`/exercices/${r.exercise_id}`}><Button variant="ghost">↻ Refaire l'exercice</Button></Link>}
       />
       <Card className="mb-6 flex flex-wrap items-center gap-6">
         <div>
@@ -279,9 +283,13 @@ export function CorrectionPage() {
         <Badge tone={scoreTone(r.percentage)}>{r.percentage} %</Badge>
         <p className="text-sm text-slate-500">{r.results.filter((x) => x.is_correct).length} question(s) réussie(s) sur {r.results.length}</p>
       </Card>
-      <div className="space-y-4">{r.results.map((x) => <ResultCard key={x.question.id} r={x} />)}</div>
+      <div className="space-y-4">{r.results.map((x) => <ResultCard key={x.question.id} r={x} staff={staff} />)}</div>
     </>
   )
+}
+
+export function StaffCorrectionPage() {
+  return <CorrectionPage staff />
 }
 
 // ======================= Mes résultats =======================

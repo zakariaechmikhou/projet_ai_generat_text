@@ -8,6 +8,7 @@ Ainsi, Pydantic rejette toute réponse incohérente, et `generate_structured` de
 au LLM de corriger (phase 8).
 """
 
+import re
 from enum import Enum
 from typing import Literal
 
@@ -16,6 +17,8 @@ from pydantic import BaseModel, Field, create_model, field_validator, model_vali
 from app.models.enums import Difficulty
 
 CHOICE_IDS = ("A", "B", "C", "D")
+# « A) texte », « B. texte », « C : texte » : préfixe de lettre recopié par le LLM dans le texte d'un choix
+CHOICE_PREFIX_RE = re.compile(r"^\s*([A-Da-d])\s*[).:\-]\s+")
 MAX_QUESTIONS = 10
 
 
@@ -62,6 +65,35 @@ class GeneratedQuestionBase(BaseModel):
     explanation: str | None = Field(default=None, min_length=20, max_length=2000)
     skill: str                                            # remplacé par une liste fermée
     source_numbers: list[int] = Field(min_length=1)       # extraits [n] dont la question est tirée
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_formats(cls, data):
+        """Accepte les variantes de FORMAT sans ambiguïté observées avec le LLM (journaux du 12/12/2026).
+
+        - choix en dictionnaire {"A": "texte", ...} → [{"id": "A", "text": "texte"}, ...] ;
+        - choix en liste de 4 textes → identifiants A, B, C, D dans l'ordre (préfixe « A) » retiré) ;
+        - correct_choice_ids en simple lettre "B" → ["B"].
+        Aucun contenu n'est inventé : une explication absente reste une erreur (renvoyée au LLM).
+        """
+        if not isinstance(data, dict):
+            return data
+        data = dict(data)
+        choices = data.get("choices")
+        if isinstance(choices, dict):
+            data["choices"] = [{"id": str(k).strip().upper(), "text": v} for k, v in choices.items()]
+        elif isinstance(choices, list) and len(choices) == len(CHOICE_IDS) and all(isinstance(c, str) for c in choices):
+            normalized = []
+            for expected, text in zip(CHOICE_IDS, choices):
+                m = CHOICE_PREFIX_RE.match(text)
+                if m and m.group(1).upper() == expected:
+                    text = text[m.end():]
+                normalized.append({"id": expected, "text": text.strip()})
+            data["choices"] = normalized
+        correct = data.get("correct_choice_ids")
+        if isinstance(correct, str):
+            data["correct_choice_ids"] = [correct.strip().upper()]
+        return data
 
     @field_validator("source_numbers")
     @classmethod
@@ -115,12 +147,28 @@ def build_output_schema(
     skill_type = Literal[tuple(concept_names)]  # type: ignore[valid-type]
     source_type = list[int]
 
+    # Champs OBLIGATOIRES selon le type : ils apparaissent dans "required" du schéma JSON
+    # montré au LLM. (Constaté : déclarés facultatifs, le modèle omettait 16/16 explications.)
+    if exercise_type == ExerciseType.MCQ:
+        type_fields = {
+            "choices": (list[GeneratedChoice], Field(min_length=4, max_length=4)),
+            "correct_choice_ids": (list[Literal["A", "B", "C", "D"]], Field(min_length=1)),
+            "explanation": (str, Field(min_length=20, max_length=2000)),
+        }
+    else:
+        type_fields = {
+            "reference_answer": (str, Field(min_length=1, max_length=2500)),
+            "rubric": (list[RubricCriterion], Field(min_length=1)),
+            "max_points": (float, Field(gt=0, le=20)),
+        }
+
     question_model = create_model(
         "GeneratedQuestion",
         __base__=GeneratedQuestionBase,
         question_type=(Literal[exercise_type.value], ...),  # type: ignore[valid-type]
         skill=(skill_type, ...),
         source_numbers=(source_type, Field(min_length=1)),
+        **type_fields,
     )
 
     @field_validator("source_numbers")

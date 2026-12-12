@@ -1,0 +1,9 @@
+# Expériences Deep Learning (phase 15) et EMBEDDING_PROVIDER=local (facultatif, ~2 Go).
+# Version CPU de PyTorch (pas de CUDA sur cette machine) — l'installer d'abord :
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-dl.txt
+-r requirements-dev.txt
+
+torch>=2.5
+sentence-transformers>=3.0
+transformers>=4.45

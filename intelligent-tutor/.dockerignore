@@ -1,0 +1,24 @@
+# Contexte de construction de l'image backend (dossier intelligent-tutor/).
+# Ne rien envoyer d'inutile ou de SECRET au moteur Docker.
+
+# Secrets : jamais dans une image
+**/.env
+**/.env.*
+!**/.env.example
+
+# Environnements et caches locaux
+backend/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+
+# Inutile au backend en production
+frontend/
+tests/
+datasets/
+ml_data/
+ml_models/**/*.png
+ml_models/**/*.json
+ml_models/retrieval_eval/
+ml_models/rag_eval/
+ml_models/grading_eval/

@@ -161,7 +161,7 @@ Temps d'inférence de CamemBERT : environ 10 ms par question sur le CPU.
 **Reproduire** (Windows, dans `intelligent-tutor\backend`, venv activé, Docker lancé) :
 ```
 pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
+pip install -r requirements-dl.txt
 python -m scripts.ml.eval_retrieval                 # environ 15 min (grand reranker sur CPU) ; --skip-large : environ 2 min
 python -m scripts.ml.train_intent_dl --epochs 10 --lr 5e-5 --out dl_experiments_run2_10epochs.json   # environ 10 min
 ```

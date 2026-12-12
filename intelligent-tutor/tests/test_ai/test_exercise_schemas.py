@@ -51,11 +51,11 @@ def test_valid_open_question_sources_deduplicated_and_explanation_defaulted():
 
 
 @pytest.mark.parametrize("mutation, message", [
-    (lambda q: q["choices"].pop(), "exactement 4 choix"),
+    (lambda q: q["choices"].pop(), "choices"),
     (lambda q: q["choices"][1].update(text="list"), "différents"),
-    (lambda q: q.update(correct_choice_ids=[]), "au moins une bonne réponse"),
+    (lambda q: q.update(correct_choice_ids=[]), "correct_choice_ids"),
     (lambda q: q.update(correct_choice_ids=["A", "B", "C", "D"]), "tous corrects"),
-    (lambda q: q.pop("explanation"), "explication"),
+    (lambda q: q.pop("explanation"), "explanation"),
     (lambda q: q.update(skill="Dictionnaires"), "Listes"),          # notion hors du chapitre
     (lambda q: q.update(source_numbers=[7]), "inexistants"),         # source hors contexte
     (lambda q: q.update(question_type="open"), "mcq"),               # mauvais type
@@ -69,7 +69,7 @@ def test_invalid_mcq_is_rejected(mutation, message):
 
 @pytest.mark.parametrize("mutation, message", [
     (lambda q: q.update(max_points=5), "somme des points"),
-    (lambda q: q.pop("rubric"), "barème"),
+    (lambda q: q.pop("rubric"), "rubric"),
     (lambda q: q.update(reference_answer="court"), "reference_answer"),
     (lambda q: q.pop("max_points"), "max_points"),
 ])

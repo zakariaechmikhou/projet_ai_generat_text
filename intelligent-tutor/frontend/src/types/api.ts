@@ -209,6 +209,41 @@ export interface LLMUsageStat {
   avg_latency_s: number | null
 }
 
+// ---------- Administration et suivi des étudiants ----------
+export interface AdminUser {
+  id: string
+  email: string
+  full_name: string
+  role: Role
+  is_active: boolean
+  created_at: string
+  attempts: number
+  average_score: number | null
+  last_activity: string | null
+}
+
+export interface UserCreate {
+  email: string
+  full_name: string
+  password: string
+  role: Role
+}
+
+export interface UserUpdate {
+  email?: string
+  full_name?: string
+  role?: Role
+  is_active?: boolean
+}
+
+export interface StudentDetail {
+  student: AdminUser
+  overview: ProgressOverview
+  chapters: ChapterProgress[]
+}
+
+export const ROLE_LABELS: Record<Role, string> = { student: 'Étudiant', teacher: 'Enseignant', admin: 'Administrateur' }
+
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = { easy: 'Facile', medium: 'Moyen', hard: 'Difficile' }
 export const TYPE_LABELS: Record<QuestionType, string> = { mcq: 'QCM', open: 'Question ouverte' }
 export const LEVEL_LABELS: Record<Level, string> = {

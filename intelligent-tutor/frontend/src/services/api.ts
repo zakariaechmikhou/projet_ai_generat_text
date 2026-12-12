@@ -1,5 +1,6 @@
 import axios, { AxiosError } from 'axios'
 import type {
+  AdminUser,
   AttemptResult,
   ChapterDetail,
   Chapter,
@@ -15,9 +16,12 @@ import type {
   ProgressOverview,
   Recommendation,
   Subject,
+  StudentDetail,
   SubmissionAnswer,
   TokenResponse,
   User,
+  UserCreate,
+  UserUpdate,
 } from '../types/api'
 
 const TOKEN_KEY = 'tutor_token'
@@ -135,8 +139,33 @@ export async function getCorrection(attemptId: string): Promise<AttemptResult> {
 }
 
 // ---------- Administration ----------
-export async function getUsers(): Promise<User[]> {
-  return (await api.get<User[]>('/admin/users')).data
+export async function getUsers(): Promise<AdminUser[]> {
+  return (await api.get<AdminUser[]>('/admin/users')).data
+}
+
+export async function createUser(data: UserCreate): Promise<AdminUser> {
+  return (await api.post<AdminUser>('/admin/users', data)).data
+}
+
+export async function updateUser(id: string, data: UserUpdate): Promise<AdminUser> {
+  return (await api.patch<AdminUser>(`/admin/users/${id}`, data)).data
+}
+
+export async function setUserPassword(id: string, newPassword: string): Promise<void> {
+  await api.put(`/admin/users/${id}/password`, { new_password: newPassword })
+}
+
+// Suivi des étudiants (administrateur ou enseignant)
+export async function getStudents(): Promise<AdminUser[]> {
+  return (await api.get<AdminUser[]>('/admin/students')).data
+}
+
+export async function getStudentDetail(id: string): Promise<StudentDetail> {
+  return (await api.get<StudentDetail>(`/admin/students/${id}`)).data
+}
+
+export async function getStudentAttempt(attemptId: string): Promise<AttemptResult> {
+  return (await api.get<AttemptResult>(`/admin/attempts/${attemptId}`)).data
 }
 
 export async function getLLMUsage(): Promise<LLMUsageStat[]> {

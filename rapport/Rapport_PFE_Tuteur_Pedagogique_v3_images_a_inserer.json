@@ -1,0 +1,72 @@
+[
+ {
+  "fig": "Figure 1.2",
+  "title": "Planning du projet (diagramme de Gantt)",
+  "how": "à partir du tableau ci-dessus et des dates du journal docs/avancement.md ; outil : GanttProject, Excel ou Mermaid (bloc « gantt »)"
+ },
+ {
+  "fig": "Figure 3.1",
+  "title": "Réponse du tuteur fondée sur le cours, avec ses sources",
+  "how": "lancer l'application (http://localhost:8080), se connecter, poser « Qu'est-ce que le dropout ? » dans Chat IA, puis capture (Windows + Maj + S)"
+ },
+ {
+  "fig": "Figure 3.2",
+  "title": "Réponse à une question hors du périmètre des cours",
+  "how": "même procédure, avec une question sans rapport avec les cours"
+ },
+ {
+  "fig": "Figure 3.3",
+  "title": "Génération et résolution d'un exercice",
+  "how": "page « Générer un exercice » : choisir Python > Types et structures, QCM, facile, 3 questions ; capturer le formulaire, puis l'exercice généré"
+ },
+ {
+  "fig": "Figure 3.4",
+  "title": "Page de correction d'un exercice",
+  "how": "soumettre l'exercice précédent avec une réponse partiellement juste, puis capturer la page de correction"
+ },
+ {
+  "fig": "Figure 3.5",
+  "title": "Documentation OpenAPI de l'API",
+  "how": "lancer le backend en mode développement puis ouvrir http://localhost:8000/docs"
+ },
+ {
+  "fig": "Figure 3.7",
+  "title": "Pages de connexion et bibliothèque des cours",
+  "how": "http://localhost:8080 : page de connexion, puis menu « Bibliothèque des cours »"
+ },
+ {
+  "fig": "Figure 3.8",
+  "title": "Suivi de la progression",
+  "how": "page Ma progression, avec un compte ayant fait plusieurs exercices"
+ },
+ {
+  "fig": "Figure 4.6",
+  "title": "MRR des méthodes de recherche",
+  "how": "Excel : saisir les valeurs du tableau ci-dessus (colonne MRR) et insérer un histogramme ; données complètes dans ml_models/retrieval_eval/results.json"
+ },
+ {
+  "fig": "Figure 4.7",
+  "title": "Courbe d'apprentissage du fine-tuning de CamemBERT",
+  "how": "valeurs « history » de ml_models/intent_classifier/dl_experiments_run2_10epochs.json ; graphique en courbes dans Excel"
+ },
+ {
+  "fig": "Figure 5.1",
+  "title": "Exécution des suites de tests",
+  "how": "cd intelligent-tutor puis backend\\.venv\\Scripts\\python -m pytest ; puis cd frontend et npm run e2e"
+ },
+ {
+  "fig": "Figure 5.2",
+  "title": "Comparaison des notes du tuteur avec des notes humaines",
+  "how": "remplir ml_models/grading_eval/human_grades.csv, lancer python -m scripts.ml.eval_grading compare, reporter les valeurs de comparison.json"
+ },
+ {
+  "fig": "Figure 6.2",
+  "title": "Conteneurs de l'application en fonctionnement",
+  "how": "cd intelligent-tutor puis docker compose --profile app up -d puis docker compose --profile app ps"
+ },
+ {
+  "fig": "Figure 0.1",
+  "title": "Prompt système du RAG",
+  "how": "ouvrir intelligent-tutor/backend/app/ai/rag/prompts.py dans VS Code et capturer le prompt"
+ }
+]

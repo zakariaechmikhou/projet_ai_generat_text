@@ -1,10 +1,15 @@
-# Services d'infrastructure pour le développement.
-# Le backend et le frontend tournent sous Windows pendant le dev ;
-# ils seront ajoutés ici en phase 18.
+# Tuteur Pédagogique Intelligent — services Docker.
 #
-# Lancement :  docker compose up -d
-# Arrêt :      docker compose down          (les données sont conservées)
-# Reset total: docker compose down -v       (supprime les données !)
+# DÉVELOPPEMENT (backend et frontend lancés sous Windows, avec rechargement automatique) :
+#   docker compose up -d                       → postgres + qdrant seulement
+#
+# APPLICATION COMPLÈTE (phase 18 : les 4 services dans des conteneurs) :
+#   docker compose --profile app up -d --build → http://localhost:8080
+#   Prérequis : backend/.env rempli (NVIDIA_API_KEY, JWT_SECRET_KEY) ; il est lu AU DÉMARRAGE,
+#   jamais copié dans une image.
+#
+# Arrêt :      docker compose --profile app down   (les données sont conservées)
+# Reset total: docker compose --profile app down -v  (supprime les données !)
 
 services:
   postgres:
@@ -34,6 +39,39 @@ services:
       - "6334:6334"   # API gRPC
     volumes:
       - qdrant_storage:/qdrant/storage
+
+  backend:
+    profiles: ["app"]
+    build:
+      context: .                     # intelligent-tutor/ : le backend a besoin de data/ et ml_models/
+      dockerfile: backend/Dockerfile
+    image: intelligent-tutor-backend
+    container_name: tutor-backend
+    restart: unless-stopped
+    env_file: backend/.env           # secrets lus au démarrage (jamais copiés dans l'image)
+    environment:                     # ces valeurs REMPLACENT celles de .env (noms des services Docker)
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tutor}:${POSTGRES_PASSWORD:-tutor_dev_password}@postgres:5432/${POSTGRES_DB:-tutor_db}
+      QDRANT_URL: http://qdrant:6333
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    # Pas de « ports » : le backend n'est joignable QUE par nginx (réseau interne Docker).
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    image: intelligent-tutor-frontend
+    container_name: tutor-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"                    # application : http://localhost:8080
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   pgdata:

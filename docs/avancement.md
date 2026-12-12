@@ -4,7 +4,7 @@
 
 ## Phase en cours
 
-**PHASE 17 — Sécurisation et optimisation** — ✅ terminée (en attente de validation) : [phase17_securite.md](phase17_securite.md) (force brute, en-têtes, audit 0 vulnérabilité, reset_password, JS 942 → 335 Ko). Phase 16 ✅ validée (notes humaines 16.3 facultatives, à venir). Prochaine : **phase 18 — Docker et déploiement**.
+**PHASE 19 — Rapport PFE** — 🔄 brouillon Word livré : `rapport/Rapport_PFE_Tuteur_Pedagogique.docx` (44 pages, 20 emplacements d'images jaunes à remplir par l'étudiant, champs `[…]` surlignés). Phase 18 ✅ validée.
 
 ## État des phases
 
@@ -26,9 +26,9 @@
 | 14 | Intégration ML avancée | ✅ Terminée | 2026-12-12 |
 | 15 | Expérimentations Deep Learning | ✅ Validée | 2026-12-12 |
 | 16 | Tests et évaluation scientifique | ✅ Validée (notes humaines 16.3 à venir) | 2026-12-12 |
-| 17 | Sécurisation et optimisation | ✅ Terminée (en attente de validation) | 2026-12-12 |
-| 18 | Docker et déploiement | ⏳ À faire | |
-| 19 | Documentation technique et rapport PFE | ⏳ À faire | |
+| 17 | Sécurisation et optimisation | ✅ Validée | 2026-12-12 |
+| 18 | Docker et déploiement | ✅ Validée | 2026-12-12 |
+| 19 | Documentation technique et rapport PFE | 🔄 Brouillon livré (images et champs personnels à compléter) | |
 
 Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 
@@ -92,6 +92,10 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 | 2026-12-12 | Anti-force brute en mémoire : 5 échecs / 15 min par (IP, email), 20 par IP → 429 | Pas de blocage global d'un email (déni de service) ; Redis si plusieurs instances ; `--proxy-headers` en phase 18 |
 | 2026-12-12 | Jeton JWT conservé en localStorage (pas de cookie httpOnly) + CSP stricte en phase 18 | Le cookie n'empêche pas les actions d'une XSS et impose la gestion du CSRF ; on supprime l'XSS à la source |
 | 2026-12-12 | Pages React chargées à la demande (React.lazy) | Premier téléchargement 942 → 335 Ko |
+| 2026-12-12 | Docker : profil `app` (backend + frontend nginx) dans le même compose ; même origine (nginx relaie /api) ; secrets par env_file ; image sans PyTorch ; non-root ; un seul processus uvicorn `--proxy-headers` | Dev inchangé ; pas de CORS ; aucune fuite de secret ; image 916 Mo |
+| 2026-12-12 | requirements.txt (exécution) / -dev.txt (tests, outils) / -dl.txt (PyTorch) ; scikit-learn fixé à 1.10.0 | Image légère ; modèles pickle liés à la version |
+| 2026-12-12 | Espace admin : créer / modifier / désactiver des comptes, définir un nouveau mot de passe ; suivi des étudiants (liste, fiche, corrections) ouvert aux rôles admin ET enseignant | Demande de l'étudiant ; pas de suppression (désactivation, historique conservé) ; mot de passe jamais lisible (Argon2) ; un admin ne peut pas se désactiver ni perdre son rôle |
+| 2026-12-12 | Génération d'exercices : lots de 4 questions max, champs du type rendus **obligatoires** dans le schéma JSON (QCM : choices, correct_choice_ids, explanation), normalisation des formats, doublons entre lots écartés puis seuls les manquants redemandés (prompt exercise-v2) | Échec signalé (7 QCM CNN) : le schéma déclarait `explanation` facultative → omise 16/16 ; avant 0/2 réussites, après 4/4 (hors quota) |
 | 2026-12-12 | Serveurs de dev en scrutation (WATCHFILES_FORCE_POLLING, Vite usePolling) | Détection native peu fiable sur cette machine (3 incidents) |
 
 ## Problèmes ouverts / à faire
@@ -108,7 +112,8 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 - [x] Phase 16 : base de données de TEST séparée (`tutor_db_test`, créée, migrée et remplie automatiquement par pytest)
 - [x] Phase 16 : Playwright (7 tests de bout en bout)
 - [x] Phase 17 : paquet JS découpé (335 Ko) ; jeton : localStorage conservé (décision documentée)
-- [ ] Phase 18 : uvicorn `--proxy-headers` derrière nginx (anti-force brute) ; CSP stricte sur le frontend ; APP_ENV=production
+- [x] Phase 18 : `--proxy-headers` (IP vérifiée), CSP stricte (aucun blocage constaté), APP_ENV=production (/docs → 404)
+- [ ] Perspectives déploiement : HTTPS, base et sauvegardes dédiées, CI GitHub Actions
 - [x] Phase 16 : nouveau jeu d'intentions (36 messages difficiles, écrits par l'assistant → limite) : F1 0,828
 - [ ] (Recommandé) Messages d'intention écrits par une personne extérieure ; relecture de fidélité (`ml_models/rag_eval/faithfulness_review.csv`)
 - [ ] Phase 16 : agrandir le jeu de test de recherche (40 questions, un seul annotateur) ; mesurer la variance (plusieurs graines) pour CamemBERT
@@ -140,3 +145,8 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 - **2026-12-12** : phase 15 validée par l'étudiant. Phase 16.1 — base de test séparée `tutor_db_test` (création + migrations + seed au lancement de pytest, garde-fou sur le nom `_test`) ; 184 tests OK.
 - **2026-12-12** : phase 16 — base de test séparée ; intentions difficiles F1 0,828 ; évaluation RAG de bout en bout (60 messages) → 3 défauts corrigés (seuil 0,30, bavardage limité aux règles, refus hors domaine imposé par le code) : bon mode 0,733 → 0,917, 0 citation inventée ; Playwright 7 tests ; grille de correction humaine à l'aveugle prête (24 copies) ; 190 tests backend + 3 Vitest + 7 e2e.
 - **2026-12-12** : phase 16 validée. Phase 17 — anti-force brute (429), en-têtes de sécurité, /docs coupé en production, pip-audit + npm audit (setuptools mis à jour → 0 vulnérabilité), scripts.reset_password, React.lazy (JS 942 → 335 Ko), décision sur le stockage du jeton ; 197 tests backend + 3 Vitest + 7 e2e.
+- **2026-12-12** : phase 17 validée. Phase 18 — Dockerfiles backend (non-root, sans PyTorch) et frontend (Node → nginx, CSP), compose profil `app`, entrypoint (migrations, seed, indexation incrémentale), README ; vérifié : images construites, aucun secret dans l'image, healthy, navigateur réel sans blocage CSP, chat réel OK, /docs 404.
+- **2026-12-12** : phase 18 validée. Phase 19 — rapport Word (docx-js, sommaire mis à jour par Word) : 6 chapitres + introduction, conclusion, bibliographie (15 réf.), annexes A–D ; 5 graphiques réels insérés, 20 emplacements d'images à remplir ; liste des images dans `rapport/…_images_a_inserer.json`.
+- **2026-12-12** : espace administrateur complet (demande de l'étudiant) — 6 routes `/api/admin/*` (comptes, mot de passe, étudiants, fiche, tentative), pages Administration, Suivi des étudiants, Fiche étudiant, Correction (vue enseignant) ; rôle enseignant enfin utilisé (suivi seul) ; 205 tests backend + 3 Vitest + 7 e2e ; vérifié dans le navigateur (aucune erreur). Rapport : section et capture à ajouter.
+- **2026-12-12** : rapport v3 — 6 diagrammes générés (SVG → PNG, `rapport/figures/`) alignés sur le code réalisé : cas d'utilisation, architecture, composants, séquence RAG, modèle de données, déploiement Docker ; 14 emplacements d'images restent à remplir (captures).
+- **2026-12-12** : bug « La génération de l'exercice a échoué » (7 QCM, CNN) — cause : `explanation` facultative dans le schéma montré au LLM (omise 16/16), JSON long tronqué, doublons entre lots ; corrigé (champs obligatoires par type, lots de 4, normalisation, doublons écartés) ; 221 tests backend ; essais réels 4/4 réussis (2 autres bloqués par le quota quotidien du compte démo, comportement normal).
