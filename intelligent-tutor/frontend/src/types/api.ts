@@ -4,6 +4,13 @@ export type Role = 'student' | 'teacher' | 'admin'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type QuestionType = 'mcq' | 'open'
 export type Level = 'debutant' | 'intermediaire' | 'avance'
+export type Intent =
+  | 'CONCEPT_DEFINITION'
+  | 'EXPLANATION'
+  | 'EXERCISE_GENERATION'
+  | 'ANSWER_CORRECTION'
+  | 'COURSE_SUMMARY'
+  | 'OTHER'
 
 export interface User {
   id: string
@@ -66,6 +73,9 @@ export interface ChatResponse {
   citations_missing: boolean
   latency_s: number
   level_used: Level | null
+  mode: 'grounded' | 'out_of_scope' | 'small_talk'
+  intent: Intent | null
+  intent_method: 'rules' | 'ml' | 'default' | null
 }
 
 export interface ChatMessage {
@@ -231,6 +241,7 @@ export interface ChapterProgress {
   avg_score: number | null
   weak_concepts: ConceptStat[]
   updated_at: string | null
+  ml_success_probability: number | null // phase 14 : modèle Random Forest
 }
 
 export interface SubjectProgress {

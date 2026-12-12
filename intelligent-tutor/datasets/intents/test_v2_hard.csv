@@ -1,0 +1,37 @@
+text,label,source
+jcomprend rien au backpropagation tu peux m'aider,EXPLANATION,assistant-difficile
+pourquoi on normalise les données avant d'entraîner un modèle,EXPLANATION,assistant-difficile
+le self attention ça marche comment concrètement,EXPLANATION,assistant-difficile
+j'ai pas capté la différence entre biais et variance,EXPLANATION,assistant-difficile
+how does a random forest decide,EXPLANATION,assistant-difficile
+raconte moi ce qui se passe quand python exécute une boucle for,EXPLANATION,assistant-difficile
+teste moi sur les dictionnaires,EXERCISE_GENERATION,assistant-difficile
+j'ai un exam demain sur les CNN fais moi réviser avec des questions,EXERCISE_GENERATION,assistant-difficile
+3 QCM niveau facile sur la tokenisation stp,EXERCISE_GENERATION,assistant-difficile
+je veux m'entraîner sur la régression linéaire,EXERCISE_GENERATION,assistant-difficile
+pose moi une question piège sur le surapprentissage,EXERCISE_GENERATION,assistant-difficile
+donne un petit exo de code avec les listes en compréhension,EXERCISE_GENERATION,assistant-difficile
+"j'ai répondu que le dropout augmente le nombre de neurones, c'est bon ?",ANSWER_CORRECTION,assistant-difficile
+voilà mon code : for i in range(10) print(i) il marche pas pourquoi,ANSWER_CORRECTION,assistant-difficile
+"pour moi la précision c'est TP/(TP+FN), j'ai juste ?",ANSWER_CORRECTION,assistant-difficile
+regarde ma réponse et dis moi ce qui va pas : le k-means est supervisé,ANSWER_CORRECTION,assistant-difficile
+"j'ai mis B à la question 2, est ce que c'est correct",ANSWER_CORRECTION,assistant-difficile
+vérifie ma définition : un embedding c'est un mot en majuscule,ANSWER_CORRECTION,assistant-difficile
+fais moi une fiche de révision du chapitre sur les RNN,COURSE_SUMMARY,assistant-difficile
+les points essentiels du cours de NLP en quelques lignes,COURSE_SUMMARY,assistant-difficile
+tl;dr du chapitre évaluation des modèles,COURSE_SUMMARY,assistant-difficile
+j'ai pas le temps de tout lire c'est quoi l'essentiel sur les fonctions en python,COURSE_SUMMARY,assistant-difficile
+récap rapide de tout ce qu'on a vu sur les réseaux de neurones,COURSE_SUMMARY,assistant-difficile
+synthèse du cours sur l'apprentissage non supervisé,COURSE_SUMMARY,assistant-difficile
+ça veut dire quoi epoch,CONCEPT_DEFINITION,assistant-difficile
+F1-score ?,CONCEPT_DEFINITION,assistant-difficile
+c koi un hyperparamètre,CONCEPT_DEFINITION,assistant-difficile
+le terme lemmatisation désigne quoi exactement,CONCEPT_DEFINITION,assistant-difficile
+en une phrase c'est quoi un transformer,CONCEPT_DEFINITION,assistant-difficile
+une variable globale c'est quoi,CONCEPT_DEFINITION,assistant-difficile
+salam,OTHER,assistant-difficile
+t'es un humain ou une machine,OTHER,assistant-difficile
+ok merci c'est plus clair,OTHER,assistant-difficile
+quelle heure est-il,OTHER,assistant-difficile
+j'en ai marre des maths,OTHER,assistant-difficile
+au revoir à plus,OTHER,assistant-difficile

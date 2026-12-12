@@ -1,0 +1,40 @@
+{"question": "pourquoi mon programme me dit IndentationError", "relevant": ["python/01-introduction-python.md#Erreurs fréquentes des débutants"]}
+{"question": "comment répéter une instruction plusieurs fois en python", "relevant": ["python/01-introduction-python.md#Boucles"]}
+{"question": "quelle différence entre = et == ?", "relevant": ["python/01-introduction-python.md#Opérateurs", "python/01-introduction-python.md#Erreurs fréquentes des débutants"]}
+{"question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?", "relevant": ["python/02-types-structures.md#Mutabilité et références"]}
+{"question": "comment éviter une KeyError quand une clé n'existe pas", "relevant": ["python/02-types-structures.md#Dictionnaires"]}
+{"question": "écrire une liste des carrés en une seule ligne", "relevant": ["python/02-types-structures.md#Compréhensions"]}
+{"question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre", "relevant": ["python/03-fonctions-modules.md#Paramètres et arguments"]}
+{"question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?", "relevant": ["python/03-fonctions-modules.md#Récursivité"]}
+{"question": "à quoi sert self dans une classe", "relevant": ["python/04-poo.md#Constructeur, self et attributs"]}
+{"question": "comment une classe enfant réutilise le code de la classe mère", "relevant": ["python/04-poo.md#Héritage"]}
+{"question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur", "relevant": ["python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"]}
+{"question": "attraper une erreur de division par zéro", "relevant": ["python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"]}
+{"question": "quelle est la différence entre apprentissage supervisé et non supervisé", "relevant": ["machine-learning/01-introduction-ml.md#Les types d'apprentissage"]}
+{"question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il", "relevant": ["machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage", "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage"]}
+{"question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin", "relevant": ["machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"]}
+{"question": "que se passe-t-il si le pas d'apprentissage est trop grand", "relevant": ["machine-learning/02-regression.md#Descente de gradient", "deep-learning/02-retropropagation.md#Le taux d'apprentissage"]}
+{"question": "Lasso peut-il mettre des coefficients exactement à zéro ?", "relevant": ["machine-learning/02-regression.md#Régularisation : Ridge et Lasso"]}
+{"question": "comment mesurer l'erreur d'une prédiction de prix", "relevant": ["machine-learning/02-regression.md#Métriques de régression"]}
+{"question": "la sigmoïde sert à quoi dans la régression logistique", "relevant": ["machine-learning/03-classification.md#Régression logistique"]}
+{"question": "j'ai 98% d'une classe et 2% de l'autre, comment faire", "relevant": ["machine-learning/03-classification.md#Classes déséquilibrées"]}
+{"question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre", "relevant": ["machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"]}
+{"question": "rater un malade c'est grave, quelle métrique regarder", "relevant": ["machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"]}
+{"question": "estimer la performance de façon plus fiable qu'avec un seul découpage", "relevant": ["machine-learning/04-evaluation-modeles.md#Validation croisée"]}
+{"question": "comment choisir le k de kmeans", "relevant": ["machine-learning/05-non-supervise.md#Choisir le nombre de clusters"]}
+{"question": "réduire le nombre de variables en gardant le maximum d'information", "relevant": ["machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"]}
+{"question": "pourquoi un perceptron seul ne peut pas apprendre le XOR", "relevant": ["deep-learning/01-reseaux-neurones.md#Le perceptron"]}
+{"question": "comment le réseau calcule les gradients de chaque poids", "relevant": ["deep-learning/02-retropropagation.md#La rétropropagation du gradient"]}
+{"question": "Adam ou SGD lequel choisir", "relevant": ["deep-learning/02-retropropagation.md#Les optimiseurs"]}
+{"question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images", "relevant": ["deep-learning/03-cnn.md#Le transfer learning"]}
+{"question": "pourquoi le RNN oublie les mots du début d'une longue phrase", "relevant": ["deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps", "deep-learning/04-rnn-lstm.md#Le LSTM"]}
+{"question": "désactiver des neurones au hasard pendant l'apprentissage", "relevant": ["deep-learning/05-regularisation.md#Le dropout"]}
+{"question": "arrêter l'entraînement quand la validation ne s'améliore plus", "relevant": ["deep-learning/05-regularisation.md#L'early stopping"]}
+{"question": "comment découper un texte en morceaux pour un modèle comme GPT", "relevant": ["nlp/01-pretraitement.md#Tokenisation"]}
+{"question": "pourquoi les mots fréquents comme le et de ont un poids faible", "relevant": ["nlp/02-representation-texte.md#TF-IDF"]}
+{"question": "roi - homme + femme = reine c'est quoi ce truc", "relevant": ["nlp/03-word-embeddings.md#Propriétés des embeddings"]}
+{"question": "le mot avocat a deux sens, comment le modèle fait la différence", "relevant": ["nlp/03-word-embeddings.md#Les embeddings contextuels"]}
+{"question": "à quoi servent les requêtes, clés et valeurs", "relevant": ["nlp/04-transformers.md#La self-attention"]}
+{"question": "pourquoi un LLM peut inventer des sources", "relevant": ["nlp/04-transformers.md#Les grands modèles de langage", "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations"]}
+{"question": "trouver le plus court chemin avec une estimation de la distance restante", "relevant": ["intelligence-artificielle/02-recherche.md#L'algorithme A*"]}
+{"question": "un algorithme peut-il discriminer certaines personnes", "relevant": ["intelligence-artificielle/05-ethique.md#Biais et équité"]}

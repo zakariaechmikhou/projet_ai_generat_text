@@ -42,3 +42,10 @@ Thumbs.db
 
 # --- Claude Code (fichiers locaux) ---
 .claude/settings.local.json
+
+# --- Données de Machine Learning (téléchargées par script, non versionnées) ---
+intelligent-tutor/ml_data/
+
+# Playwright (phase 16) : rapports et traces des tests de bout en bout
+intelligent-tutor/frontend/test-results/
+intelligent-tutor/frontend/playwright-report/

@@ -5,10 +5,12 @@ Deux situations :
 - OUT_OF_SCOPE : aucun passage assez pertinent → le tuteur le dit explicitement.
 """
 
+import re
+
 from app.ai.llm.base import ChatMessage
 from app.ai.rag.vector_store import SearchResult
 
-PROMPT_VERSION = "rag-v2"  # v2 : hors cours non informatique → aucune réponse sur le fond
+PROMPT_VERSION = "rag-v4"  # v4 : hors cours → le LLM CLASSE le domaine (1re ligne), le code impose le refus hors informatique  # v3 : prompt de conversation (salutations, remerciements) piloté par l'intention  # v2 : hors cours non informatique → aucune réponse sur le fond
 
 OUT_OF_SCOPE_PREFIX = "⚠️ Cette question n'est pas couverte par les cours disponibles."
 
@@ -34,10 +36,18 @@ Règles impératives :
 SYSTEM_OUT_OF_SCOPE = f"""Tu es un tuteur pédagogique spécialisé en Python, Machine Learning, Deep Learning, NLP et intelligence artificielle. Tu réponds en français.
 
 Aucun passage des cours disponibles ne correspond à la question de l'étudiant.
-1. Commence OBLIGATOIREMENT ta réponse par cette phrase exacte : « {OUT_OF_SCOPE_PREFIX} »
-2. Si la question relève de l'informatique ou de l'intelligence artificielle, donne ensuite une explication générale brève (5 phrases maximum), en précisant qu'elle ne provient pas des cours et qu'elle doit être vérifiée.
-3. Si la question NE relève PAS de l'informatique ni de l'intelligence artificielle (cuisine, sport, actualité, santé…), ne donne AUCUNE information sur ce sujet, même générale : indique seulement, en une ou deux phrases, que tu es un tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP et à l'IA, et invite l'étudiant à poser une question sur l'une de ces matières.
-4. Ne cite aucune source."""
+1. La PREMIÈRE ligne de ta réponse est exactement « DOMAINE: informatique » si la question relève de l'informatique, de la programmation, des données ou de l'intelligence artificielle, sinon exactement « DOMAINE: autre » (cuisine, sport, actualité, géographie, santé, économie, physique…).
+2. Ligne suivante : cette phrase exacte : « {OUT_OF_SCOPE_PREFIX} »
+3. Si DOMAINE: informatique, donne ensuite une explication générale brève (5 phrases maximum), en précisant qu'elle ne provient pas des cours et qu'elle doit être vérifiée.
+4. Si DOMAINE: autre, ne donne AUCUNE information sur le sujet.
+5. Ne cite aucune source."""
+
+# Réponse imposée par le CODE quand le LLM classe la question hors informatique (phase 16 : malgré
+# la consigne, le LLM répondait sur le fond — TVA, loi d'Ohm, capitale de l'Australie…).
+OFF_DOMAIN_MESSAGE = ("Je suis un tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP "
+                      "et à l'intelligence artificielle : je ne réponds pas aux questions sur d'autres sujets. "
+                      "Pose-moi une question sur l'une de ces matières, ou génère un exercice !")
+DOMAIN_LINE_RE = re.compile(r"^\s*\**DOMAINE\s*:\s*(informatique|autre)\**\s*\n?", re.IGNORECASE)
 
 
 def format_context(results: list[SearchResult]) -> str:
@@ -62,6 +72,20 @@ def build_grounded_messages(question: str, results: list[SearchResult], level: s
         *(history or []),
         ChatMessage(role="user", content=user),
     ]
+
+
+SYSTEM_SMALL_TALK = """Tu es un tuteur pédagogique bienveillant spécialisé en Python, Machine Learning, Deep Learning, NLP et intelligence artificielle. Tu réponds en français.
+
+L'étudiant t'écrit un message qui n'est pas une question de cours (salutation, remerciement, au revoir, bavardage, question sur toi ou sur le site, ou sujet sans rapport).
+1. Réponds brièvement (2 phrases maximum), de façon naturelle et chaleureuse, en le tutoyant.
+2. S'il s'agit d'un sujet sans rapport avec tes matières (cuisine, sport, actualité…), ne donne aucune information sur ce sujet : indique seulement que tu es dédié à tes matières.
+3. Termine en l'invitant à poser une question de cours ou à générer un exercice.
+4. Ne cite aucune source."""
+
+
+def build_small_talk_messages(question: str, history: list[ChatMessage] | None = None) -> list[ChatMessage]:
+    return [ChatMessage(role="system", content=SYSTEM_SMALL_TALK), *(history or []),
+            ChatMessage(role="user", content=question)]
 
 
 def build_out_of_scope_messages(question: str, history: list[ChatMessage] | None = None) -> list[ChatMessage]:

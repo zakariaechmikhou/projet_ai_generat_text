@@ -1,14 +1,26 @@
+import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Layout } from './components/Layout'
 import { AuthProvider, useAuth } from './context/AuthContext'
-import { AdminPage, ProfilePage } from './pages/AccountPages'
 import { LoginPage, RegisterPage } from './pages/AuthPages'
-import { ChatPage } from './pages/ChatPage'
-import { DashboardPage } from './pages/DashboardPage'
-import { CorrectionPage, ExercisePage, GeneratorPage, ResultsPage } from './pages/ExercisePages'
-import { ChapterPage, LibraryPage } from './pages/LibraryPages'
-import { ProgressPage } from './pages/ProgressPage'
+
+// Découpage du code (phase 17) : chaque groupe de pages est un fichier JS séparé, téléchargé
+// seulement quand on ouvre la page. Recharts (graphiques) et react-markdown (cours, chat) ne
+// sont plus dans le premier téléchargement. Les pages de connexion restent dans le paquet principal.
+const page = <K extends string>(load: () => Promise<Record<K, React.ComponentType>>, name: K) =>
+  lazy(() => load().then((m) => ({ default: m[name] })))
+const AdminPage = page(() => import('./pages/AccountPages'), 'AdminPage')
+const ProfilePage = page(() => import('./pages/AccountPages'), 'ProfilePage')
+const ChatPage = page(() => import('./pages/ChatPage'), 'ChatPage')
+const DashboardPage = page(() => import('./pages/DashboardPage'), 'DashboardPage')
+const GeneratorPage = page(() => import('./pages/ExercisePages'), 'GeneratorPage')
+const ExercisePage = page(() => import('./pages/ExercisePages'), 'ExercisePage')
+const CorrectionPage = page(() => import('./pages/ExercisePages'), 'CorrectionPage')
+const ResultsPage = page(() => import('./pages/ExercisePages'), 'ResultsPage')
+const LibraryPage = page(() => import('./pages/LibraryPages'), 'LibraryPage')
+const ChapterPage = page(() => import('./pages/LibraryPages'), 'ChapterPage')
+const ProgressPage = page(() => import('./pages/ProgressPage'), 'ProgressPage')
 
 function AdminOnly() {
   const { user } = useAuth()

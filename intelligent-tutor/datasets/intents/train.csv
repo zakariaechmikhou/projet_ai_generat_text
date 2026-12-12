@@ -1,0 +1,499 @@
+text,label,source
+Qu'est ce que le deep learning ?,CONCEPT_DEFINITION,llm-generated
+Définition du terme deep learning s'il te plaît,CONCEPT_DEFINITION,llm-generated
+Peux tu m'expliquer la définition du deep learning ?,CONCEPT_DEFINITION,llm-generated
+Quel est la définition exact du deep learning ?,CONCEPT_DEFINITION,llm-generated
+J'ai besoin de la définition du concept deep learning,CONCEPT_DEFINITION,llm-generated
+Explique moi la définition du deep learning stp,CONCEPT_DEFINITION,llm-generated
+C'est quoi la différence entre deep learning et machine learning niveau définition ?,CONCEPT_DEFINITION,llm-generated
+Donne moi la définition du deep learning rapidement,CONCEPT_DEFINITION,llm-generated
+Comprends pas la définition du deep learning,CONCEPT_DEFINITION,llm-generated
+S'agit-il de la définition du deep learning ?,CONCEPT_DEFINITION,llm-generated
+Peux tu définir le deep learning s'il te plaît ?,CONCEPT_DEFINITION,llm-generated
+La définition du deep learning c'est quoi exactement ?,CONCEPT_DEFINITION,llm-generated
+"Prof, késako exactement le NLP ?",CONCEPT_DEFINITION,llm-generated
+Pouvez-vous me définir le NLP en quelques lignes ?,CONCEPT_DEFINITION,llm-generated
+J'ai besoin de la définition du NLP pour mon examen.,CONCEPT_DEFINITION,llm-generated
+Quel est le sens du terme NLP en ingénierie ?,CONCEPT_DEFINITION,llm-generated
+Expliquez-moi simplement ce qu'est le NLP.,CONCEPT_DEFINITION,llm-generated
+"Définissez-moi le NLP stp, j'suis perdu.",CONCEPT_DEFINITION,llm-generated
+De quoi on parle quand on dit NLP ?,CONCEPT_DEFINITION,llm-generated
+"Je dois connaître la définition du NLP, vous pouvez m'aider ?",CONCEPT_DEFINITION,llm-generated
+C'est quoi au juste le NLP ?,CONCEPT_DEFINITION,llm-generated
+Donnez-moi la définition du NLP rapidement.,CONCEPT_DEFINITION,llm-generated
+"J'ai un doute sur la définition du NLP, vous pouvez éclairer ma lanterne ?",CONCEPT_DEFINITION,llm-generated
+"S'il vous plaît, quelle est la définition exacte du NLP ?",CONCEPT_DEFINITION,llm-generated
+stp koi c'est qu'un gradient descent ?,CONCEPT_DEFINITION,llm-generated
+explication rapide : c koi un overfitting en ML ?,CONCEPT_DEFINITION,llm-generated
+pk tout le monde parle de tensors c koi exactement ?,CONCEPT_DEFINITION,llm-generated
+stp defini moi le terme bias c koi ?,CONCEPT_DEFINITION,llm-generated
+c koi la diff entre supervised et unsupervised learning ?,CONCEPT_DEFINITION,llm-generated
+j'ai compris le concept de regularisation pk ca sert à quoi ?,CONCEPT_DEFINITION,llm-generated
+stp un résumé c koi un epoch en apprentissage profond ?,CONCEPT_DEFINITION,llm-generated
+koi la différence entre activation function et loss function ?,CONCEPT_DEFINITION,llm-generated
+stp pk on dit que c'est un modèle 'paramétrique' ?,CONCEPT_DEFINITION,llm-generated
+exo rapide : c koi la courbe d'apprentissage ?,CONCEPT_DEFINITION,llm-generated
+stp defini overparamétrisation c koi exactement ?,CONCEPT_DEFINITION,llm-generated
+koi c koi un hyperparamètre par rapport aux poids ?,CONCEPT_DEFINITION,llm-generated
+Qu'est-ce que l'IA ?,CONCEPT_DEFINITION,llm-generated
+Définir l'intelligence artificielle.,CONCEPT_DEFINITION,llm-generated
+C'est quoi un agent en IA ?,CONCEPT_DEFINITION,llm-generated
+Définir le machine learning.,CONCEPT_DEFINITION,llm-generated
+Qu'est-ce que l'éthique en IA ?,CONCEPT_DEFINITION,llm-generated
+Expliquer le concept de réseau de neurones.,CONCEPT_DEFINITION,llm-generated
+Définir un modèle de langage.,CONCEPT_DEFINITION,llm-generated
+Que signifie 'deep learning' ?,CONCEPT_DEFINITION,llm-generated
+Décrire l'optimisation en IA.,CONCEPT_DEFINITION,llm-generated
+Qu'est-ce qu'un algorithme glouton ?,CONCEPT_DEFINITION,llm-generated
+Définir la recherche en IA.,CONCEPT_DEFINITION,llm-generated
+Qu'est-ce que la logique floue ?,CONCEPT_DEFINITION,llm-generated
+"salut, j'ai une question sur l'intelligence artificielle, c quoi exactement un agent dans ce domaine ?",CONCEPT_DEFINITION,llm-generated
+"bonjour, pourrai tu m'expliquer la définition du terme 'apprentissage machine' ?",CONCEPT_DEFINITION,llm-generated
+"coucou, j'aimerais comprendre ce qu'est la 'réseaux de neurones', c'est quoi au juste ?",CONCEPT_DEFINITION,llm-generated
+"yo, definition rapide : qu'est ce que l'ethique en IA ?",CONCEPT_DEFINITION,llm-generated
+"salut, j'suis un peu perdu, c quoi la différence entre IA et apprentissage profond ?",CONCEPT_DEFINITION,llm-generated
+"bonsoir, pouvez-vous définir pour moi ce qu'est un 'modèle' en intelligence artificielle ?",CONCEPT_DEFINITION,llm-generated
+"coucou, petite question : qu'est-ce que la 'recherche en IA' au juste ?",CONCEPT_DEFINITION,llm-generated
+"salut, j'ai besoin de la definition de 'algorithme' dans le contexte de l'IA, c'est possible ?",CONCEPT_DEFINITION,llm-generated
+"bonjour, pouvez-vous m'indiquer ce que signifie exactement le terme 'biais algorithmique' ?",CONCEPT_DEFINITION,llm-generated
+"salut, de quoi parle-t-on quand on évoque la 'logique floue' en IA ?",CONCEPT_DEFINITION,llm-generated
+"coucou, définition rapide : qu'est ce que la 'régulation' dans les systèmes IA ?",CONCEPT_DEFINITION,llm-generated
+"salut, j'aurais besoin de la définition du terme 'agent autonome'",CONCEPT_DEFINITION,llm-generated
+"Bonjour, pourriez-vous m'indiquer la définition exacte du terme NLP en ingénierie ?",CONCEPT_DEFINITION,llm-generated
+Pouvez-vous me fournir une définition formelle du traitement du langage naturel ?,CONCEPT_DEFINITION,llm-generated
+Quelle est la définition académique du NLP que j'ai manqué en cours ?,CONCEPT_DEFINITION,llm-generated
+Pourriez-vous définir brièvement le concept de NLP pour moi ?,CONCEPT_DEFINITION,llm-generated
+J'aurais besoin de la définition précise du NLP telle qu'elle est utilisée en traitement de la parole.,CONCEPT_DEFINITION,llm-generated
+Comment définiriez-vous le NLP en quelques mots ?,CONCEPT_DEFINITION,llm-generated
+Pouvez-vous m'indiquer le sens du acronyme NLP dans ce contexte précis ?,CONCEPT_DEFINITION,llm-generated
+Quelle est la définition standard du NLP que l'on retrouve dans les manuels ?,CONCEPT_DEFINITION,llm-generated
+"Bonjour, pourriez-vous me donner la définition du NLP sans rentrer dans les détails algorithmiques ?",CONCEPT_DEFINITION,llm-generated
+"S'il vous plaît, quelle est la définition du NLP que j'ai besoin de connaître pour l'examen ?",CONCEPT_DEFINITION,llm-generated
+Pouvez-vous m'expliquer la définition du NLP que j'ai comprise mal ?,CONCEPT_DEFINITION,llm-generated
+J'aurais aimé connaître la définition du NLP telle que vue dans les supports de cours.,CONCEPT_DEFINITION,llm-generated
+Qu'est-ce que le Machine Learning ?,CONCEPT_DEFINITION,llm-generated
+Définis le terme Machine Learning.,CONCEPT_DEFINITION,llm-generated
+Explique brièvement le concept de Machine Learning.,CONCEPT_DEFINITION,llm-generated
+Que signifie Machine Learning ?,CONCEPT_DEFINITION,llm-generated
+Donne la définition du Machine Learning.,CONCEPT_DEFINITION,llm-generated
+C'est quoi exactement le Machine Learning ?,CONCEPT_DEFINITION,llm-generated
+Définis ce qu'est le Machine Learning.,CONCEPT_DEFINITION,llm-generated
+Quelle est la définition du Machine Learning ?,CONCEPT_DEFINITION,llm-generated
+"Machine Learning, c'est quoi ?",CONCEPT_DEFINITION,llm-generated
+Peux-tu définir le Machine Learning ?,CONCEPT_DEFINITION,llm-generated
+Définition du Machine Learning s'il te plaît.,CONCEPT_DEFINITION,llm-generated
+"Bonjour, je bloque un peu sur les liste dans Python, jpeux-tu m'expliquer comment ça fonctionne ?",EXPLANATION,llm-generated
+"Salut, j'ai pas compris la différence entre une fonction et une méthode, peut tu m'éclaircir ?",EXPLANATION,llm-generated
+"Coucou, j'ai un soucis avec ma boucle for, elle ne s'exécute pas correctement, expliqué moi stp",EXPLANATION,llm-generated
+"Hey, pourquoi on utilise le module 'os' en Python à quoi ça sert concrètement ?",EXPLANATION,llm-generated
+"Bonjour, je comprend pas comment importer un fichier externe, aide moi s'il te plait",EXPLANATION,llm-generated
+"Salut, j'suis perdu avec la notion d'héritage à quoi ça sert vraiment ?",EXPLANATION,llm-generated
+"Coucou, j'ai essayé de définir ma propre exception mais ça marche pas, explique moi la syntaxe sTP",EXPLANATION,llm-generated
+"Bonjour, je bloque sur le concept de décorateur, à quoi ça sert et comment ça s'ecrit ?",EXPLANATION,llm-generated
+"Salut, jpeux tu me redonner la syntaxe pour créer un dictionnaire ? j'ai oublié",EXPLANATION,llm-generated
+"Hey, je comprends pas l'utilité des générateurs, c'est quoi l'interêt par rapport aux listes classiques ?",EXPLANATION,llm-generated
+"Bonjour, j'ai un message d'erreur 'IndentationError', tu peux m'expliquer pourquoi ça arrive ?",EXPLANATION,llm-generated
+"Salut, jpeux tu m'expliquer la différence entre '==' et 'is' en Python ?",EXPLANATION,llm-generated
+stp tu peux m'expliquer c koi un neurone artificiel ? j'ai pas pige du tout,EXPLANATION,llm-generated
+exo sur la régression linéaire j'suis perdu pk on fait comment pour choisir le modèle ?,EXPLANATION,llm-generated
+c koi la différence entre supervised et unsupervised learning ? j'ai relu le cours mais j'y pige rien,EXPLANATION,llm-generated
+stp un petit topo sur le overfitting c trop confus pk ça marche comment ?,EXPLANATION,llm-generated
+j comprend pas pk on utilise la fonction de coût en ML,EXPLANATION,llm-generated
+"exemple concret de classification svp, j'ai besoin de comprendre l'idée",EXPLANATION,llm-generated
+pk c koi pas grave si les données sont pas propres en ML ?,EXPLANATION,llm-generated
+stp tu peux reformuler l'algo k-means j'ai dormi en cours,EXPLANATION,llm-generated
+c koi l'avantage du random forest par rapport à un seul arbre ?,EXPLANATION,llm-generated
+j'suis perdu entre precision et recall aide moi svp,EXPLANATION,llm-generated
+stp pk ça marche pas mon gradient descent ? y a une erreur quelque part,EXPLANATION,llm-generated
+exo sur les hyperparamètres j'ai essayé mais j'sais pas si c'est bien,EXPLANATION,llm-generated
+"Professeur, j'ai vraiment peur de rater mon partiel de Deep Learning la semaine prochaine. Pourriez-vous m'expliquer rapidement pourquoi on utilise la régression logistique dans les réseaux de neurones profonds ?",EXPLANATION,llm-generated
+"Salut, j'ai lu le chapitre sur les gradients vanishing hier mais je suis perdu : pourquoi les poids deviennent-ils si petits au fur et à mesure qu'on recule dans le réseau ?",EXPLANATION,llm-generated
+"J'essaie de comprendre la différence entre un CNN et un RNN pour mon devoir, mais je n'arrive pas à saisir quand utiliser l'un plutôt que l'autre. Tu pourrais m'éclairer ?",EXPLANATION,llm-generated
+"Drôle de question peut-être, mais j'ai l'impression de ne rien avoir retenu des cours sur les fonctions d'activation. Pourriez-vous me redonner un exemple concret de quand utiliser ReLU vs Sigmoid ?",EXPLANATION,llm-generated
+"Bonjour, j'ai un exercice sur le overfitting et je bloque totalement. Pourriez-vous m'expliquer simplement pourquoi un modèle devient trop précis sur les données d'entraînement mais échoue sur les nouvelles ?",EXPLANATION,llm-generated
+J'ai regardé la vidéo sur l'initialisation des poids mais j'ai zappé la partie importante. Pourriez-vous me résumer pourquoi il faut éviter de commencer avec des valeurs trop hautes ?,EXPLANATION,llm-generated
+"Prof, j'ai entendu parler de 'batch normalization' en classe mais je n'ai toujours pas compris à quoi ça sert concrètement. Est-ce que ça aide vraiment à entraîner plus vite ?",EXPLANATION,llm-generated
+"Bonjour, j'ai un doute sur la fonction de perte. Pourriez-vous m'expliquer la différence entre MSE et Cross-Entropy quand on fait de la classification ?",EXPLANATION,llm-generated
+"Salut, je révise les hyperparamètres et je bloque sur le 'learning rate'. Comment savoir si c'est trop grand ou trop petit sans lancer tout l'entraînement ?",EXPLANATION,llm-generated
+J'ai peur de dire une bêtise en TD demain. Pourriez-vous me redonner la définition exacte d'un 'epoch' et pourquoi on en fait plusieurs par entraînement ?,EXPLANATION,llm-generated
+"Bonjour, je bloque sur l'idée de 'transfer learning'. Pourriez-vous m'expliquer pourquoi on préfère utiliser un modèle pré-entraîné plutôt que d'en entraîner un de zéro ?",EXPLANATION,llm-generated
+"Drôle de journée, mais j'ai complètement oublié comment calculer la dérivée d'une fonction de coût simple. Pourriez-vous me rafraîchir la mémoire sur le principe de base ?",EXPLANATION,llm-generated
+stp tu peux m'expliquer c koi un tokenizer en NLP ? pk j'ai pas capté la prof,EXPLANATION,llm-generated
+salut c koi la différence entre stemming et lemmatisation ? merci pk j'suis perdu,EXPLANATION,llm-generated
+hey pk qu'on utilise tf-idf au lieu de compter les mots simplement ? j comprend pas l'intéret,EXPLANATION,llm-generated
+c koi exactement un embedding ? j'ai l'impression de rater qch d'important en cours,EXPLANATION,llm-generated
+"stp je comprends pas comment marche l'attention self-attention, tu peux refaire le schma ?",EXPLANATION,llm-generated
+salut pk les vecteurs de mots c'est mieux que les one-hot encoding selon toi ?,EXPLANATION,llm-generated
+stp c koi la différence entre un RNN et un Transformer en simple ? j'ai dormi en cours,EXPLANATION,llm-generated
+hey je pige pas pourquoi on normalise les données textuelles avant d'entraîner un modèle,EXPLANATION,llm-generated
+salut stp tu peux m'expliquer c koi la curseure de dimensionalité en NLP ?,EXPLANATION,llm-generated
+hey c koi l'utilité du char n-gram vs word n-gram ? j'ai un doute sur le tp,EXPLANATION,llm-generated
+stp je comprends pas comment on passe du texte à un vecteur d'entrée pour le modèle,EXPLANATION,llm-generated
+salut pk qu'on utilise parfois des masques dans les architectures attention ? c koi le but ?,EXPLANATION,llm-generated
+stp tu peux m'expliquer pk on utilise la rétropropagation dans un réseau de neurones ? j'comprends pas le but,EXPLANATION,llm-generated
+c koi la différence entre un modèle overfitting et underfitting ? j'ai un peu mélangé les concepts en cours,EXPLANATION,llm-generated
+j'ai regardé la vidéo sur les CNN mais franchement j'ai pas saisi pk ils sont meilleurs pour les images,EXPLANATION,llm-generated
+"exo 3 du tp j'ai galéré dessus, tu peux me refaire le raisonnement pas à pas sTP ?",EXPLANATION,llm-generated
+pk les hyperparamètres ça influence autant les résultats ? j'ai essayé de changer le learning rate et j'ai pas vu la différence,EXPLANATION,llm-generated
+"stp je suis perdu entre le supervised learning et le unsupervised learning, c koi concrètement la différence ?",EXPLANATION,llm-generated
+c koi l'avantage des transformers par rapport aux RNN selon toi ? j'ai l'impression que c'est plus rapide mais j'suis pas sûr,EXPLANATION,llm-generated
+"j'pige pas trop comment fonctionne l'optimisation stochastic gradient descent, tu peux me faire un résumé simple ?",EXPLANATION,llm-generated
+stp pk on dit que le deep learning c'est une approximation de fonctions ? j'ai entendu ça en cours mais j'ai pas suivi,EXPLANATION,llm-generated
+"j'suis bloqué sur la notion de batch normalization, c koi le but réel d'en mettre dans un modèle ?",EXPLANATION,llm-generated
+stp tu peux me expliquer à quoi sert concrètement un loss function ? j'suis un peu perdu sur l'objectif,EXPLANATION,llm-generated
+pk les réseaux de neurones profonds ont besoin de tant de données pour bien marcher ? j'ai l'impression que c'est fou,EXPLANATION,llm-generated
+"Professeur, j'ai relu le cours sur la régression linéaire trois fois mais je bloque complètement sur le fait de comprendre *pourquoi* on minimise la fonction de coût, j'arrive pas à saisir l'intuition derrière ça, aide-moi svp !",EXPLANATION,llm-generated
+"Bonjour, j'angoisse un peu à l'idée de l'examen de demain et je n'arrive pas à voir la différence entre le sous-ajustement et le sur-ajustement, pourriez-vous m'expliquer simplement ?",EXPLANATION,llm-generated
+"Hello, j'ai un doute sur l'utilité réelle des réseaux de neurones profonds par rapport aux méthodes classiques, à quoi ça sert concrètement d'en utiliser un ?",EXPLANATION,llm-generated
+"Salut, j'ai totalement raté le cours sur la normalisation des données en classe, pourriez-vous m'expliquer le concept et pourquoi c'est important avant de commencer un modèle ?",EXPLANATION,llm-generated
+"Prof, je suis un peu paniqué là, j'ai essayé de comprendre la propagation arrière mais je pige pas du tout comment les gradients s'enchaînent, pouvez-vous refaire un exemple pas à pas ?",EXPLANATION,llm-generated
+"Bonjour, je bloque sur l'overfitting : j'ai beau comprendre le concept théorique, quand je vois un exercice je panique et je sais pas comment l'identifier rapidement, des astuces ?",EXPLANATION,llm-generated
+"Salut, j'ai besoin de comprendre le principe du gradient descent, je sais pas pourquoi on apprend pas à pas vers le minimum, ça me semble contre-intuitif par rapport à ce qu'on a vu.",EXPLANATION,llm-generated
+"Professeur, j'ai relu mes notes sur les fonctions d'activation mais je pige pas pourquoi on utiliserait ReLU plutôt que Sigmoid pour un problème donné, quelle est la logique ?",EXPLANATION,llm-generated
+"Bonjour, j'ai un examen dans deux jours et je suis anxieux, pourriez-vous me résumer en 5 minutes l'intérêt principal du k-NN par rapport aux autres méthodes ?",EXPLANATION,llm-generated
+"Salut, j'ai lu le chapitre sur le batch gradient descent mais j'ai pas saisi la différence avec le stochastic, est-ce que tu pourrais me faire la comparaison simple ?",EXPLANATION,llm-generated
+"Prof, j'ai l'impression de ne pas avancer en machine learning, j'ai l'impression de tout oublier d'un cours à l'autre, comment faites-vous pour garder une cohérence dans tout ça ?",EXPLANATION,llm-generated
+"Hello, j'ai un doute existentiel sur mon choix de spécialité : est-ce que comprendre vraiment les maths derrière est indispensable pour être bon en ML ou c'est juste de la logique code ?",EXPLANATION,llm-generated
+"Bonjour, pourriez-vous m'expliquer le fonctionnement d'une fonction d'activation ?",EXPLANATION,llm-generated
+"Bonjour, j'aurais besoin d'aide pour comprendre la différence entre l'apprentissage supervisé et non supervisé.",EXPLANATION,llm-generated
+"Bonjour, je ne comprends pas très bien l'objectif de la rétropropagation. Pourriez-vous m'éclairer ?",EXPLANATION,llm-generated
+"Bonjour, pourriez-vous m'expliquer à quoi sert la régularisation L2 en deep learning ?",EXPLANATION,llm-generated
+"Bonjour, j'ai du mal à saisir la notion de gradient et de descente de gradient, pouvez-vous m'aider ?",EXPLANATION,llm-generated
+"Bonjour, pourriez-vous m'expliquer comment fonctionne un réseau de neurones convolutif ?",EXPLANATION,llm-generated
+"Bonjour, je bloque sur la compréhension du mécanisme d'attention. Pourriez-vous m'en donner une explication détaillée ?",EXPLANATION,llm-generated
+"Bonjour, pourriez-vous m'expliquer la différence entre un perceptron simple et un réseau de neurones profond ?",EXPLANATION,llm-generated
+"Bonjour, j'aimerais comprendre pourquoi on utilise la fonction de perte Mean Squared Error.",EXPLANATION,llm-generated
+"Bonjour, pourriez-vous m'expliquer le concept d'overfitting et comment l'éviter ?",EXPLANATION,llm-generated
+"Bonjour, j'aurais besoin d'une explication sur l'architecture des Transformers.",EXPLANATION,llm-generated
+"Bonjour, pourriez-vous m'expliquer pourquoi on utilise le batch normalisation ?",EXPLANATION,llm-generated
+stp tu peux me faire un exo sur les agents IA ? pk j'ai rien compris en cours,EXERCISE_GENERATION,llm-generated
+c koi un bon sujet de qcm sur l'ethique en IA ? j'suis largué,EXERCISE_GENERATION,llm-generated
+teste moi sur la recherche en IA pk j'ai un TP rendu ce soir,EXERCISE_GENERATION,llm-generated
+tu peux me faire un petit quiz rapide sur les bases de l'IA ? stp,EXERCISE_GENERATION,llm-generated
+j'ai besoin d'exercices sur les algorithmes gloutons en IA pk j'suis trop nul,EXERCISE_GENERATION,llm-generated
+interroge moi sur le matériel de cours IA pk j'ai pas revu depuis hier,EXERCISE_GENERATION,llm-generated
+fais moi un qcm de 5 questions sur l'histoire de l'IA stp pk j'surgreffe,EXERCISE_GENERATION,llm-generated
+tu peux générer des questions d'entraînement sur le machine learning ? exo trop facile pk j'ai tout raté,EXERCISE_GENERATION,llm-generated
+stp pose moi des questions sur les agents autonomes j'ai besoin de m'entraîner,EXERCISE_GENERATION,llm-generated
+c koi la différence entre IA forte et faible ? fais moi un petit quiz la dessus,EXERCISE_GENERATION,llm-generated
+"j'ai raté mes cours de logique floue, tu peux me faire un exo dessus ?",EXERCISE_GENERATION,llm-generated
+teste moi ce soir sur les réseaux de neurones avant mon partiel stp,EXERCISE_GENERATION,llm-generated
+"Professeur, pouvez-vous me donner un exercice sur les agents intelligents s'il vous plaît ?",EXERCISE_GENERATION,llm-generated
+"J'ai besoin de réviser la recherche en IA, avez-vous un QCM ou des questions d'entraînement ?",EXERCISE_GENERATION,llm-generated
+"Pouvez-vous m'interroger sur l'éthique en Intelligence Artificielle, je suis un peu anxieux à l'idée de l'examen",EXERCISE_GENERATION,llm-generated
+"S'il vous plaît, donnez-moi un quiz sur les agents logiques, j'ai besoin de m'entraîner ce soir",EXERCISE_GENERATION,llm-generated
+"J'aurais besoin de questions pour tester mes connaissances sur les fondements de l'IA, je panique un peu",EXERCISE_GENERATION,llm-generated
+"Pouvez-vous créer un mini-exercice sur les différents types d'agents en IA, stp ?",EXERCISE_GENERATION,llm-generated
+"J'ai un examen demain, pouvez-vous me donner des questions de révision sur la logique floue ?",EXERCISE_GENERATION,llm-generated
+"Professeur, lancez-moi un petit quiz sur l'historique et les pionniers de l'IA, j'ai besoin de confiance",EXERCISE_GENERATION,llm-generated
+"Peut-on faire un tour de questions sur les applications concrètes de l'IA, je suis un peu perdu",EXERCISE_GENERATION,llm-generated
+"Donnez-moi un exercice pratique sur la formulation de problèmes en IA, stp, j'ai besoin de m'entraîner",EXERCISE_GENERATION,llm-generated
+"J'ai besoin de vous tester sur les contraintes et les fonctions d'utilité en IA, j'ai peur de rater des points",EXERCISE_GENERATION,llm-generated
+"Avez-vous un jeu de questions sur l'équilibre entre innovation et éthique en IA, je suis stressé",EXERCISE_GENERATION,llm-generated
+"Salut, j'ai un examen de NLP dans 2 jours et j'ai besoin de m'entraîner, tu peux me donner des exercices sur les transformers ?",EXERCISE_GENERATION,llm-generated
+"Drôle de feeling avant mon partiel de NLP, tu aurais des QCM sur l'attention self-attention ou la tokenization à me faire passer ?",EXERCISE_GENERATION,llm-generated
+"J'angoisse un peu pour l'oral de NLP, tu peux me poser des questions sur les embeddings pour que je m'entraîne à répondre oralement ?",EXERCISE_GENERATION,llm-generated
+"J'ai besoin de faire un mini-quiz sur le backpropagation et les gradients vanishing, j'ai vraiment besoin de m'entraîner sérieusement là.",EXERCISE_GENERATION,llm-generated
+"Tu peux me faire un petit test sur les différents types de réseaux de neuraux pour le NLP, type RNN vs CNN ?",EXERCISE_GENERATION,llm-generated
+"J'ai un examen dans deux heures, tu aurais des questions de cours sur le prétraitement du texte à me poser rapidement ?",EXERCISE_GENERATION,llm-generated
+"Sérieusement, j'ai besoin de me tester sur le vocabulaire de l'attention mécanème, j'ai oublié tout le reste de la semaine.",EXERCISE_GENERATION,llm-generated
+"Salut, j'ai besoin de m'entraîner, tu peux me donner un jeu de questions sur le fine-tuning des modèles de langage ?",EXERCISE_GENERATION,llm-generated
+"J'ai un peu panicé en voyant le programme de NLP, tu peux m'interroger sur la différence entre word2vec et GloVe ?",EXERCISE_GENERATION,llm-generated
+Tu aurais des exercices pratiques sur le nettoyage de texte ou l'extraction de features pour m'aider à réviser ?,EXERCISE_GENERATION,llm-generated
+"J'ai besoin de confiance avant mon examen, tu peux me faire un petit QCM sur les métriques d'évaluation (precision, recall) ?",EXERCISE_GENERATION,llm-generated
+"Ecoute, j'ai pas révisé grand-chose sur le NLP, tu peux me tester sur ce qui semble le plus probable à tomber à l'examen ?",EXERCISE_GENERATION,llm-generated
+Donne-moi un exercice sur les réseaux de neurones.,EXERCISE_GENERATION,llm-generated
+"QCM sur la backpropagation, s'il te plaît.",EXERCISE_GENERATION,llm-generated
+J'ai besoin de questions d'entraînement sur le Deep Learning.,EXERCISE_GENERATION,llm-generated
+Teste-moi sur les fonctions d'activation.,EXERCISE_GENERATION,llm-generated
+Quiz rapide sur les couches convolutives.,EXERCISE_GENERATION,llm-generated
+Interroge-moi sur l'optimisation.,EXERCISE_GENERATION,llm-generated
+Donne-moi un sujet d'exercice sur les CNN.,EXERCISE_GENERATION,llm-generated
+J'aimerais un QCM sur les RNN.,EXERCISE_GENERATION,llm-generated
+Pose-moi des questions sur le transfert d'apprentissage.,EXERCISE_GENERATION,llm-generated
+"J'ai besoin de m'entraîner, lance-moi des défis.",EXERCISE_GENERATION,llm-generated
+Donne-moi des questions sur les gradients.,EXERCISE_GENERATION,llm-generated
+Interroge-moi sur les hyperparamètres.,EXERCISE_GENERATION,llm-generated
+salut peux tu me envoyer un qcm sur le supervised learning,EXERCISE_GENERATION,llm-generated
+bonjour j ai besoin d un exercice sur les réseaux de neurones svp,EXERCISE_GENERATION,llm-generated
+peux tu me poser des questions sur la regression linéaire,EXERCISE_GENERATION,llm-generated
+je voudrai un quiz sur le deep learning stp,EXERCISE_GENERATION,llm-generated
+interroge moi sur le overfitting et underfitting,EXERCISE_GENERATION,llm-generated
+peux tu me donner des questions d entraînement sur les gradient descent,EXERCISE_GENERATION,llm-generated
+"j ai un ds demain sur le Machine Learning, qcm ou exercices ?",EXERCISE_GENERATION,llm-generated
+peux tu tester mes connaissance sur les fonctions d'activation,EXERCISE_GENERATION,llm-generated
+envoye moi un petit quiz sur les algorithmes de classification,EXERCISE_GENERATION,llm-generated
+je cherche des questions d'exos sur le traitement du langage naturel,EXERCISE_GENERATION,llm-generated
+teste moi sur les hyperparamètres stp,EXERCISE_GENERATION,llm-generated
+peux tu me faire un QCM rapide sur l'évaluation des modèles,EXERCISE_GENERATION,llm-generated
+Donne-moi un exercice sur les agents IA.,EXERCISE_GENERATION,llm-generated
+QCM sur la recherche en IA s'il te plaît.,EXERCISE_GENERATION,llm-generated
+Pose-moi des questions sur l'éthique IA.,EXERCISE_GENERATION,llm-generated
+J'ai besoin de m'entraîner sur la logique IA.,EXERCISE_GENERATION,llm-generated
+Interroge-moi sur les agents.,EXERCISE_GENERATION,llm-generated
+Donne-moi un quiz sur la recherche IA.,EXERCISE_GENERATION,llm-generated
+J'aimerais tester mes connaissances en IA.,EXERCISE_GENERATION,llm-generated
+Donne-moi des questions sur les agents intelligents.,EXERCISE_GENERATION,llm-generated
+Un exercice sur la logique IA maintenant.,EXERCISE_GENERATION,llm-generated
+QCM sur l'éthique de l'IA.,EXERCISE_GENERATION,llm-generated
+Teste-moi sur les concepts d'IA.,EXERCISE_GENERATION,llm-generated
+Donne-moi des questions de révision IA.,EXERCISE_GENERATION,llm-generated
+stp tu peux me faire un exo sur les boucles python ?,EXERCISE_GENERATION,llm-generated
+"pk j'suis coincé sur les listes, tu peux me quizzer dessus ?",EXERCISE_GENERATION,llm-generated
+c koi un bon sujet d'exo pour s'entraîner aux fonctions python ?,EXERCISE_GENERATION,llm-generated
+teste-moi sur les exceptions python stp,EXERCISE_GENERATION,llm-generated
+exo rapide sur les dicts pk j'ai un DM demain,EXERCISE_GENERATION,llm-generated
+tu peux me donner un qcm python sur les OOP ?,EXERCISE_GENERATION,llm-generated
+j'ai besoin d'un petit exercice python pk j'ai rien compris hier,EXERCISE_GENERATION,llm-generated
+interroge-moi sur les décorateurs python stp,EXERCISE_GENERATION,llm-generated
+exo de code à corriger python ?,EXERCISE_GENERATION,llm-generated
+pk tu me fais pas un petit quiz python c koi la diff entre tuple et liste ?,EXERCISE_GENERATION,llm-generated
+tu peux me trainer des questions python histoire de réviser ?,EXERCISE_GENERATION,llm-generated
+j'ai trop besoin d'exercices python faciles pk j'suis perdu,EXERCISE_GENERATION,llm-generated
+"salut, j'ai tenté le exercice sur la recherche en IA, dis-moi si ma réponse est correcte ?",ANSWER_CORRECTION,llm-generated
+"voici mon code pour le problème des agents, j'espère que c'est bien parti",ANSWER_CORRECTION,llm-generated
+peut-on corriger mon raisonnement sur l'éthique en IA ? j'ai pas sûr de moi,ANSWER_CORRECTION,llm-generated
+"j'ai fini ma proposition pour le TP de logique, donne ton avis svp",ANSWER_CORRECTION,llm-generated
+"voici ce que j'ai écrit sur les agents intelligents, est-ce que c'est correct ?",ANSWER_CORRECTION,llm-generated
+"je bloque sur l'exo de recherche IA, pouvez-vous vérifier mon travail ?",ANSWER_CORRECTION,llm-generated
+"voici ma réponse sur les critères d'éthique, elle est correcte ?",ANSWER_CORRECTION,llm-generated
+"j'ai soumis mon code, il y a des erreurs selon toi ?",ANSWER_CORRECTION,llm-generated
+peux-tu regarder mon raisonnement sur la recherche non supervisée ?,ANSWER_CORRECTION,llm-generated
+"voici mon explication sur les agents basés sur l'utilité, j'espère que c'est correct",ANSWER_CORRECTION,llm-generated
+"j'ai fait un draft sur la logique floue en IA, est-ce correct comme ça ?",ANSWER_CORRECTION,llm-generated
+peux-tu valider mon exercice sur les critères de conception d'agents ?,ANSWER_CORRECTION,llm-generated
+"Bonjour, j'ai résolu l'exercice sur les réseaux de neurones convolutifs, mais je ne suis pas sûr que mon code soit correct. Pourriez-vous le passer en revue ?",ANSWER_CORRECTION,llm-generated
+"J'ai tenté de mettre en place un modèle LSTM pour la séquence, mais j'ai des doutes sur le choix de la fonction d'activation. Quel est votre avis ?",ANSWER_CORRECTION,llm-generated
+"J'ai fini mon code de descente de gradient stochastique, mais il y a une erreur que je ne retrouve pas. Pourriez-vous m'aider à la trouver ?",ANSWER_CORRECTION,llm-generated
+"J'ai créé un notebook pour entraîner un modèle de classification, mais les résultats ne me semblent pas concluants. Avez-vous le temps de jeter un œil ?",ANSWER_CORRECTION,llm-generated
+"J'ai fini mon implémentation de backpropagation, mais je ne suis pas sûr que les gradients soient correctement calculés. Pourriez-vous vérifier ?",ANSWER_CORRECTION,llm-generated
+"J'ai écrit un script d'entrainement, mais j'obtiens une erreur de forme de tenseur. Pourriez-vous m'aider à résoudre le problème ?",ANSWER_CORRECTION,llm-generated
+"J'ai essayé de comprendre l'initialisation des poids, mais mon modèle ne converge pas. Pourriez-vous m'expliquer où j'ai fait une erreur ?",ANSWER_CORRECTION,llm-generated
+"J'ai fini mon code d'évaluation du modèle, mais la précision est très faible. Avez-vous des suggestions pour l'améliorer ?",ANSWER_CORRECTION,llm-generated
+"J'ai essayé de coder la fonction de perte moi-même, mais le résultat semble bizarre. Pourriez-vous m'aider à déboguer ?",ANSWER_CORRECTION,llm-generated
+"J'ai entraîné un modèle sur des données non normalisées, mais les valeurs sont instables. Pourriez-vous regarder mon code et me dire ce qui cloche ?",ANSWER_CORRECTION,llm-generated
+"J'ai implémenté une fonction d'optimisation, mais j'ai l'impression que le modèle ne progresse pas. Pourriez-vous jeter un œil à mon implémentation ?",ANSWER_CORRECTION,llm-generated
+"J'ai fini un exercice sur le dropout, mais je ne suis pas sûr que mes paramètres soient optimaux. Pourriez-vous me donner votre avis ?",ANSWER_CORRECTION,llm-generated
+"Bonjour, j'ai fait mon devoir sur les réseaux de neurones profonds et j'ai hâte que vous regardiez mon code, j'ai l'impression d'avoir fait n'importe quoi...",ANSWER_CORRECTION,llm-generated
+"J'ai essayé de comprendre la rétropropagation tout seul, voici mon tentative de code, est-ce que c'est correct ou est-ce que j'ai complètement raté le concept ?",ANSWER_CORRECTION,llm-generated
+"C'est mon premier TP de Deep Learning, j'aiRender my model mais j'ai pas de résultats, pouvez-vous jeter un œil à mon script et me dire ce qui cloche ?",ANSWER_CORRECTION,llm-generated
+"J'ai rendu mon devoir sur les CNN, j'ai mis 3 heures dedans, j'espère que ce n'est pas trop brouillon, pouvez-vous me dire si c'est passable ?",ANSWER_CORRECTION,llm-generated
+"Prof, j'ai une question sur l'initialisation des poids que j'ai essayée de résoudre toute seule, mais je suis bloquée, pouvez-vous corriger mon raisonnement ?",ANSWER_CORRECTION,llm-generated
+"J'ai relu mes notes sur les fonctions d'activation trois fois, j'ai essayé d'appliquer ce que j'ai vu, voilà ce que j'ai sorti, est-ce que c'est correct ?",ANSWER_CORRECTION,llm-generated
+"J'ai codé un modèle de classification d'images mais il ne converge pas, j'ai honte de mon code, pouvez-vous m'aider à trouver l'erreur s'il vous plaît ?",ANSWER_CORRECTION,llm-generated
+"Bonjour, j'ai fait un résumé des architectures que l'on doit connaître, j'aimerais que vous regardiez si j'ai bien saisi le concept avant l'oral.",ANSWER_CORRECTION,llm-generated
+"J'ai coché tous les points du sujet mais je suis pas sûr d'avoir bien compris le trade-off biais/variance en Deep Learning, pouvez-vous valider mon raisonnement ?",ANSWER_CORRECTION,llm-generated
+"J'ai réessayé l'exercice sur le dropout trois fois de suite, j'ai l'impression d'être à côté de la plaque, pouvez-vous regarder mon approche s'il vous plaît ?",ANSWER_CORRECTION,llm-generated
+"C'est ma première fois que j'utilise PyTorch tout seul, j'ai suivi le tuto mais j'ai planté mon entraînement, pouvez-vous m'aider à corriger le cap ?",ANSWER_CORRECTION,llm-generated
+"J'ai hâte que vous regardiez mon projet de fin de semestre sur les transformers, j'ai mis le cœur à l'ouvrage mais j'ai peur de m'être trompé sur les hyperparamètres.",ANSWER_CORRECTION,llm-generated
+"Bonjour, j'ai résolu l'exercice sur les agents intelligents, auriez-vous le temps de vérifier mon code et de me dire s'il y a des améliorations à apporter ?",ANSWER_CORRECTION,llm-generated
+"J'ai tenté de résoudre le problème des trois entonnoirs en utilisant la recherche locale, mais je ne suis pas sûr du résultat. Pourriez-vous examiner mon raisonnement et me corriger si nécessaire ?",ANSWER_CORRECTION,llm-generated
+"Voici ma proposition de réponse concernant l'éthique de l'IA, j'aimerais savoir si elle est complète ou si j'ai manqué des points importants.",ANSWER_CORRECTION,llm-generated
+"J'ai rédigé un algorithme de recherche non informée pour le TP, auriez-vous le temps de le passer en revue pour vérifier sa justesse ?",ANSWER_CORRECTION,llm-generated
+"J'ai réfléchi au problème des agents rationnels et j'ai écrit une réponse, seriez-vous bienveillant pour me dire si mon raisonnement logique est correct ?",ANSWER_CORRECTION,llm-generated
+"J'ai travaillé sur le cas pratique d'apprentissage par renforcement, pouvez-vous jeter un œil à mon code et me dire s'il fonctionne correctement ou s'il y a des bugs ?",ANSWER_CORRECTION,llm-generated
+"J'ai tenté de formaliser le problème d'un jeu dans un environnement incertain, pourriez-vous vérifier mon raisonnement et me suggérer des corrections ?",ANSWER_CORRECTION,llm-generated
+"Voici mon essai sur les différentes approches de l'IA, pourriez-vous me dire si mes arguments sont cohérents et si j'ai couvert les bonnes notions ?",ANSWER_CORRECTION,llm-generated
+"J'ai essayé d'implémenter une recherche en largeur pour résoudre le TP, auriez-vous le temps de vérifier si le résultat est correct ou s'il y a des erreurs ?",ANSWER_CORRECTION,llm-generated
+"J'ai une question sur la formulation d'une fonction de récompense pour un agent, auriez-vous le temps de regarder mon raisonnement et de me guider si je m'égare ?",ANSWER_CORRECTION,llm-generated
+"J'ai soumis mes réponses concernant la logique floue en IA, pourriez-vous les examiner et me dire si mes justifications sont valides ?",ANSWER_CORRECTION,llm-generated
+"J'ai réfléchi au problème du voyageur de commerce en utilisant des heuristiques, pourriez-vous vérifier mon implémentation et me dire si le résultat est optimal ?",ANSWER_CORRECTION,llm-generated
+stp peux tu regarder mon code python sur la recherche en IA ? c koi selon toi ? pk j'suis perdu,ANSWER_CORRECTION,llm-generated
+"j'ai sorti mon exo sur les agents IA la semaine dernière, tu peux le checker ? il y a des trucs bizarres",ANSWER_CORRECTION,llm-generated
+"voici mon raisonnement sur le devoir d'IA, stp dis-moi si c juste ou si j'ai flippé",ANSWER_CORRECTION,llm-generated
+pk j'ai l'impression de pas avoir compris la logique des agents ? c koi le truc de ouf que j'ai manqué ?,ANSWER_CORRECTION,llm-generated
+"j'ai fait un brouillon rapide sur l'éthique en IA, stp tu regardes vite fait et tu me dis c koi qui ne va pas",ANSWER_CORRECTION,llm-generated
+"hé j'ai envoyé mon code sur le terminal, c koi le verdict ? trop nul ou correct ?",ANSWER_CORRECTION,llm-generated
+"stp j'ai un doute sur mon approche en logique floue en IA, tu peux m'éclairer ou me corriger ?",ANSWER_CORRECTION,llm-generated
+"voilà mon topo sur les agents rationnels, stp dis-moi si j'suis à la masse ou si c'est bon pk",ANSWER_CORRECTION,llm-generated
+"j'ai fini mon exercice sur les problèmes de recherche, stp tu jette un oeil et me dis c koi qui cloche ?",ANSWER_CORRECTION,llm-generated
+stp pk ma réponse sur l'utilité des agents IA elle paraît légère ? tu rectifies ou tu valide ?,ANSWER_CORRECTION,llm-generated
+"hé mon prof m'a donné cet exo sur l'apprentissage non supervisé en IA, j'ai essayé, stp k en penses tu ?",ANSWER_CORRECTION,llm-generated
+"j'ai réfléchi à un truc sur la représentation du savoir en IA, stp dis-moi si c koi ou si j'suis à côté de la plaque",ANSWER_CORRECTION,llm-generated
+"Ton code IA tourne, il est juste ?",ANSWER_CORRECTION,llm-generated
+Peux-tu checker mon raisonnement IA ?,ANSWER_CORRECTION,llm-generated
+"J'ai fini mon agent IA, ok ?",ANSWER_CORRECTION,llm-generated
+Corrige mes exercices IA s'il te plaît.,ANSWER_CORRECTION,llm-generated
+Est-ce que ma réponse IA est correcte ?,ANSWER_CORRECTION,llm-generated
+J'ai besoin d'aide pour mon code IA.,ANSWER_CORRECTION,llm-generated
+"Mon algorithme IA est buggé, aide-moi.",ANSWER_CORRECTION,llm-generated
+"J'ai soumis mon devoir IA, donne-moi votre avis.",ANSWER_CORRECTION,llm-generated
+Peux-tu regarder mon programme IA ?,ANSWER_CORRECTION,llm-generated
+Est-ce que j'ai bien compris l'IA ?,ANSWER_CORRECTION,llm-generated
+Montre-moi mes erreurs en IA.,ANSWER_CORRECTION,llm-generated
+Valide ma solution IA s'il te plaît.,ANSWER_CORRECTION,llm-generated
+"Code marche pas, tkt ?",ANSWER_CORRECTION,llm-generated
+"Résultat bizarre, aide-moi",ANSWER_CORRECTION,llm-generated
+"J'ai trouvé ça, c'est correct ?",ANSWER_CORRECTION,llm-generated
+Ma solution marche pas,ANSWER_CORRECTION,llm-generated
+Regarde mon code s'il te plaît,ANSWER_CORRECTION,llm-generated
+"J'ai avancé, qu'en penses-tu ?",ANSWER_CORRECTION,llm-generated
+"Bug ici, comment je fais ?",ANSWER_CORRECTION,llm-generated
+"Comparaison résultats, c'est normal ?",ANSWER_CORRECTION,llm-generated
+"J'ai appliqué le cours, validé ?",ANSWER_CORRECTION,llm-generated
+"Mauvais score, analyse ?",ANSWER_CORRECTION,llm-generated
+Peux corriger mon TP ?,ANSWER_CORRECTION,llm-generated
+"Idée reçue, comment la corriger ?",ANSWER_CORRECTION,llm-generated
+"Salut, j'ai un partiel demain et j'ai besoin d'un récapitulatif rapide sur les boucles for en Python, tu peux m'aider ?",COURSE_SUMMARY,llm-generated
+"Coucou, j'ai un peu peur de rater mon examen de Python vendredi, pourrais-tu faire un résumé des exceptions et comment les gérer ?",COURSE_SUMMARY,llm-generated
+"Hey, j'ai besoin d'une fiche de révision sur les décorateurs Python, j'ai lu que c'était au programme de l'oral, tu pourrais m'en faire un résumé des points essentiels ?",COURSE_SUMMARY,llm-generated
+"Bonjour, approche de l'examen, j'aimerais un récapitulatif sur la programmation orientée objet en Python, j'ai un peu de mal à saisir l'héritage",COURSE_SUMMARY,llm-generated
+"Salut, angoissé par le prochain TP, pourrais-tu synthétiser rapidement les différences entre une liste et un tuple en Python ?",COURSE_SUMMARY,llm-generated
+"Coucou, j'ai besoin d'aide pour réviser, pourrais-tu faire un résumé des bibliothèques incontournables pour la data science en Python ?",COURSE_SUMMARY,llm-generated
+"Salut, j'ai un examen dans deux jours, tu pourrais me faire un rapide récapitulatif sur les fonctions lambda et map/filter ?",COURSE_SUMMARY,llm-generated
+"Hey, angoissé par le partiel, pourrais-tu m'extraire les points clés sur la manipulation de fichiers (lecture/écriture) en Python ?",COURSE_SUMMARY,llm-generated
+"Salut, j'ai besoin de me remettre à niveau, pourrais-tu synthétiser les bases du décorateur @property ?",COURSE_SUMMARY,llm-generated
+"Coucou, approche de l'examens, j'aurais besoin d'un résumé sur la gestion des erreurs try/except en Python",COURSE_SUMMARY,llm-generated
+"Salut, angoissé par l'oral, pourrais-tu faire un récapitulatif sur les générateurs et le mot-clé yield ?",COURSE_SUMMARY,llm-generated
+"Hey, besoin de réviser rapidement, tu pourrais faire un résumé des bonnes pratiques (PEP8) en Python avant mon examen ?",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'aider à faire un résumé du chapitre 3 sur le Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'une synthèse des points clés du cours de Machine Learning.",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'envoyer un récapitulatif des concepts importants vus en cours sur le Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, avez-vous une fiche de révision sur le Machine Learning que je pourrais consulter ?",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous extraire les points essentiels du chapitre sur le Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un résumé des algorithmes de Machine Learning vus en classe.",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'aider à faire un point sur les notions fondamentales du Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'envoyer un résumé des méthodes d'évaluation en Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un condensé du cours de Machine Learning pour mes révisions.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous m'aider à identifier les points clés du chapitre Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous faire un topo des concepts importants du Machine Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un résumé des différentes étapes d'un projet de Machine Learning.",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'offrir un résumé des concepts fondamentaux du NLP que j'ai manqués hier ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un récapitulatif des algorithmes de prétraitement vu en cours.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous synthétiser les points clés sur les réseaux de neuraux pour le traitement du langage ?",COURSE_SUMMARY,llm-generated
+"Bonjour, seriez-vous en mesure de créer une fiche de révision sur les embedding de mots ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un résumé des différentes étapes du pipeline NLP, du nettoyage à la modélisation.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous m'envoyer un condensé des notions de tokenization et de stemming ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un résumé synthétique des méthodes d'évaluation des modèles NLP.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous m'élaborer un récapitulatif des différences entre NLP classique et deep learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un résumé des techniques de vectorisation des textes.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous synthétiser les points importants sur l'attention mechanism en NLP ?",COURSE_SUMMARY,llm-generated
+"Bonjour, seriez-vous capable de faire un résumé des modèles de langage les plus courants actuellement ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'un récapitulatif des défis principaux dans le traitement du langage naturel.",COURSE_SUMMARY,llm-generated
+Synthétise l'éthique IA en 3 points,COURSE_SUMMARY,llm-generated
+Fiche de révision IA recherche agents,COURSE_SUMMARY,llm-generated
+Résumé cours IA logique propositionnelle,COURSE_SUMMARY,llm-generated
+Points clés chapitre IA,COURSE_SUMMARY,llm-generated
+Synthèse IA : agents et environnement,COURSE_SUMMARY,llm-generated
+Récapitulatif IA éthique et société,COURSE_SUMMARY,llm-generated
+Fiche révision IA recherche,COURSE_SUMMARY,llm-generated
+Résumé rapide IA logique,COURSE_SUMMARY,llm-generated
+Points essentiels IA agents,COURSE_SUMMARY,llm-generated
+Synthèse IA éthique déontologie,COURSE_SUMMARY,llm-generated
+Résumé cours IA introduction,COURSE_SUMMARY,llm-generated
+Fiche révision IA complet,COURSE_SUMMARY,llm-generated
+"salut, saurais-tu me faire un resumé rapide du chapitre 3 sur les CNN ?",COURSE_SUMMARY,llm-generated
+peux tu me faire un rapide récapitulatif des gradients ? j'ai cours dans 10 minutes,COURSE_SUMMARY,llm-generated
+"j'ai pas compris le chapitre 5, peut tu me faire un recap des points clés svp ?",COURSE_SUMMARY,llm-generated
+peux tu me sortir les points essentiels du TP sur le backpropagation ?,COURSE_SUMMARY,llm-generated
+"j'suis perdu dans les hyperparamètres, fais moi un resume s'il te plait",COURSE_SUMMARY,llm-generated
+peux tu faire un résumé des différentes activation functions ?,COURSE_SUMMARY,llm-generated
+fais moi un résumé synthétique de la semaine dernière en DL,COURSE_SUMMARY,llm-generated
+j'ai besoin d'une fiche de révision rapide sur les réseaux de neurones,COURSE_SUMMARY,llm-generated
+peux tu me faire un topo des loss functions ?,COURSE_SUMMARY,llm-generated
+savais faire un résumé du cours sur les RNN stp ?,COURSE_SUMMARY,llm-generated
+j'ai besoin des clés de voûte du chapitre sur l'overfitting,COURSE_SUMMARY,llm-generated
+peux tu me sortir l'essentiel du cours sur le transfert d'apprentissage ?,COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'offrir un résumé concis du chapitre 3 sur les réseaux de neurones ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'une synthèse des points essentiels concernant la backpropagation.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous me fournir un récapitulatif des algorithmes d'optimisation abordés en cours ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aimerais une fiche de révision des différentes architectures de réseaux de neurones profonds.",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous m'expliquer les points clés à retenir sur le fonctionnement des couches convolutives ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'ai besoin d'un résumé des différentes fonctions d'activation utilisées en Deep Learning.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous faire un bilan des concepts importants du cours sur les réseaux de neurones artificiels ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aimerais un récapitulatif des méthodes de régularisation enseignées ce semestre.",COURSE_SUMMARY,llm-generated
+"Bonjour, pourriez-vous synthétiser les avantages et inconvénients des différentes architectures de Deep Learning ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'une liste des points clés concernant le prétraitement des données pour le Deep Learning.",COURSE_SUMMARY,llm-generated
+"Bonjour, pouvez-vous m'offrir un résumé des différentes techniques de normalisation des données vues en cours ?",COURSE_SUMMARY,llm-generated
+"Bonjour, j'aurais besoin d'une synthèse des applications réelles du Deep Learning présentées dans le chapitre 5.",COURSE_SUMMARY,llm-generated
+salut peux tu m'envoyer un récapitulatif sur les boucle en python ? merci,COURSE_SUMMARY,llm-generated
+"bonjour, j'aurais besoin d'un résumé rapide des classes et objets avant mon contrôle",COURSE_SUMMARY,llm-generated
+yo tuteur ! peux tu faire un point sur les exception à gérer en python ?,COURSE_SUMMARY,llm-generated
+"slt, besoin d'une fiche de révision sur les décorateurs python s'il te plait",COURSE_SUMMARY,llm-generated
+"salut, peut on avoir les points clés sur le modules datetime en python ?",COURSE_SUMMARY,llm-generated
+"bonjour, un résumé sur les list comprehension ça serait top merci",COURSE_SUMMARY,llm-generated
+"salut, peux tu synthétiser les notions de héritage en python ?",COURSE_SUMMARY,llm-generated
+"coucou, j'aurais voulu un topo sur les générateurs python",COURSE_SUMMARY,llm-generated
+"salut, besoin d'un résumé des bonnes pratiques en python svp",COURSE_SUMMARY,llm-generated
+"bonjour, peux tu faire un résumé des méthodes des chaînes de caractères ?",COURSE_SUMMARY,llm-generated
+"salut, un récapitulatif sur les context manager python stp",COURSE_SUMMARY,llm-generated
+"coucou, besoin d'aide pour réviser les librairies standards python",COURSE_SUMMARY,llm-generated
+Salut ! Comment ça va ?,OTHER,llm-generated
+"Merci pour le cours d'hier, c'était génial !",OTHER,llm-generated
+"Bonne soirée, à demain !",OTHER,llm-generated
+"Quel temps il fait dehors aujourd'hui, toi tu fais quoi ?",OTHER,llm-generated
+"J'ai raté mon but hier, quelle déception...",OTHER,llm-generated
+"Au revoir, profite bien de ta fin de journée.",OTHER,llm-generated
+Ça te dit de regarder un match ce week-end ?,OTHER,llm-generated
+"J'ai testé la nouvelle recette de lasagnes, c'était bon !",OTHER,llm-generated
+"Désolé d'être en retard, j'ai eu un imprévu.",OTHER,llm-generated
+Tu as vu le dernier épisode de cette série ?,OTHER,llm-generated
+"Bonne nuit, dors bien !",OTHER,llm-generated
+"J'ai gagné au loto, ouf !",OTHER,llm-generated
+Bonjour ! J'espère que vous allez bien aujourd'hui.,OTHER,llm-generated
+"Merci beaucoup pour la séance précédente, j'ai tout compris !",OTHER,llm-generated
+"Bonsoir, je voulais simplement vous dire à bientôt pour la prochaine session.",OTHER,llm-generated
+"Désolé de vous déranger, mais j'ai oublié mon mot de passe, comment fait-on pour le réinitialiser ?",OTHER,llm-generated
+Comment allez-vous ? J'espère que vous avez passé un bon week-end.,OTHER,llm-generated
+"Au revoir, merci encore pour votre aide, bonne soirée à vous !",OTHER,llm-generated
+"J'aime bien discuter avec vous, mais j'ai une question rapide sur la météo qu'est-ce qu'il fait dehors aujourd'hui ?",OTHER,llm-generated
+"Salut, content de vous revoir ! Dites-moi, vous aimez quoi comme sport vous personnellement ?",OTHER,llm-generated
+"Merci pour votre patience, c'était très clair.",OTHER,llm-generated
+"Dites, avez-vous regardé le match de foot hier soir ? Moi j'ai trouvé le résultat incroyable !",OTHER,llm-generated
+"Bonjour, je m'appelle [Prénom], ravi de vous rencontrer pour ce cours de soutien.",OTHER,llm-generated
+"Excusez-moi de vous poser cette question, mais le site ne charge pas correctement les documents, est-ce que je suis le seul ?",OTHER,llm-generated
+"Salut, comment ça va ? J'espère que tu passes une bonne journée !",OTHER,llm-generated
+"Merci encore pour la séance d'hier, j'ai beaucoup appris sur les circuits électriques.",OTHER,llm-generated
+"Du coup, j'ai prévu de faire du vélo ce weekend si la météo reste clémente, toi tu as des projets ?",OTHER,llm-generated
+"Au revoir pour aujourd'hui, à bientôt !",OTHER,llm-generated
+"Désolé de te déranger, mais j'ai un doute sur la marche à suivre pour valider mon inscription au cours suivant.",OTHER,llm-generated
+"J'ai trop hâte des vacances, enfin un break bien mérité après ce semestre intense.",OTHER,llm-generated
+Tu as vu le match de foot hier soir ? C'était incroyable !,OTHER,llm-generated
+"Bonjour, j'aurais besoin d'aide pour paramétrer mes notifications sur la plateforme.",OTHER,llm-generated
+"Ce plat que j'ai cuisiné hier soir était un désastre total, mais au moins j'ai ri !",OTHER,llm-generated
+"J'anxiété à l'idée de l'oral de demain, j'ai l'impression de ne pas être prêt du tout.",OTHER,llm-generated
+"Juste un petit mot pour te dire que j'ai réussi mon petit projet de code, merci pour ton aide précédente !",OTHER,llm-generated
+"Ah météo, j'espère que ça ne va pas pleuvoir pour le rendez-vous de ce soir, j'ai pas envie de mouiller mes cours.",OTHER,llm-generated
+Bonjour ! Comment allez-vous aujourd'hui ?,OTHER,llm-generated
+"Au revoir, bonne journée à vous !",OTHER,llm-generated
+"Quelle météo magnifique aujourd'hui, n'est-ce pas ?",OTHER,llm-generated
+"J'ai regardé le match de foot hier, quelle victoire !",OTHER,llm-generated
+Comment fait-on pour modifier son mot de passe sur ce site ?,OTHER,llm-generated
+"C'est Noël bientôt, avez-vous prévu des cadeaux ?",OTHER,llm-generated
+"J'aime beaucoup votre accent, d'où venez-vous exactement ?",OTHER,llm-generated
+Quelle est votre recette secrète pour un bon gâteau au chocolat ?,OTHER,llm-generated
+"Désolé d'être en retard, j'ai eu un imprévu important.",OTHER,llm-generated
+"J'espère que vous avez passé un bon week-end, vous ?",OTHER,llm-generated
+"Quelle est la capitale de l'Australie, au fait ?",OTHER,llm-generated
+Salut ! Comment tu vas aujourd'hui ?,OTHER,llm-generated
+"Merci beaucoup pour le cours d'hier, c'était super clair !",OTHER,llm-generated
+"Bonsoir, je voulais dire au revoir avant de partir.",OTHER,llm-generated
+"Quelle météo bizarre aujourd'hui, il pleut des cordes !",OTHER,llm-generated
+"J'ai trop hâte de ce weekend, tu viens au restau ce soir ?",OTHER,llm-generated
+"Désolé de te déranger, mais j'ai oublié mon mot de passe, comment je fait pour le reset ?",OTHER,llm-generated
+"Ça va ? J'ai regardé le match hier soir, quelle revanche !",OTHER,llm-generated
+"J'aime bien ta voix, tu devrais faire de la radio",OTHER,llm-generated
+"Salut, j'ai une question rapide sur la recette de tarte au citron que tu as mentionné",OTHER,llm-generated
+Bonne nuit ! Gros bisous,OTHER,llm-generated
+"Ouais merci de rien, ta blague m'avait fait rire l'autre fois",OTHER,llm-generated
+"J'suis en train de cuisiner, t'as des conseils pour les pâtes ?",OTHER,llm-generated
+salut ! c koi le programme aujourd'hui ?,OTHER,llm-generated
+pk tu n'as pas répondu à mon dernier mp ?,OTHER,llm-generated
+merci pour la leçon c était super clair 👍,OTHER,llm-generated
+j ai trop hâte du weekend !,OTHER,llm-generated
+coucou tu savais que il pleut des oiseaux dehors ?,OTHER,llm-generated
+exo n°3 c koi le truc à faire exactement ?,OTHER,llm-generated
+bjr j'ai un soucis avec mon compte est ce que qqun peut m'aider ?,OTHER,llm-generated
+allez gros bisous à tous !,OTHER,llm-generated
+trop hâte de voir le prof demain,OTHER,llm-generated
+stp j'ai oublié mon mot de passe help,OTHER,llm-generated
+ça fait trop chaud là outside,OTHER,llm-generated
+pk personne parle dans le chat ?,OTHER,llm-generated
+"Bonsoir, je vais bien, et vous ?",OTHER,llm-generated
+"Professeur, j'ai une question rapide sur la programmation",OTHER,llm-generated
+Quel temps fait-il aujourd'hui à Paris ?,OTHER,llm-generated
+"J'aime bien votre accent, d'où venez-vous ?",OTHER,llm-generated
+C'est quoi ce bruit en arrière-plan ?,OTHER,llm-generated
+"J'ai regardé le match hier soir, quelle équipe !",OTHER,llm-generated
+Petite question : comment puis-je changer mon mot de passe ?,OTHER,llm-generated
+Salut ! Qu'est-ce que vous recommandez comme restaurant ?,OTHER,llm-generated

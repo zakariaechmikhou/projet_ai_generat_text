@@ -1,0 +1,91 @@
+text,label
+c'est quoi un tuple en python,CONCEPT_DEFINITION
+définition de l'overfitting stp,CONCEPT_DEFINITION
+Que signifie le terme embedding ?,CONCEPT_DEFINITION
+c koi une fonction lambda,CONCEPT_DEFINITION
+Qu'est-ce que la précision en machine learning ?,CONCEPT_DEFINITION
+tu peux me donner la définition d'un CNN,CONCEPT_DEFINITION
+Que veut dire TF-IDF ?,CONCEPT_DEFINITION
+c'est quoi le dropout,CONCEPT_DEFINITION
+Définis-moi ce qu'est un agent intelligent.,CONCEPT_DEFINITION
+un dictionnaire en python c'est quoi exactement ?,CONCEPT_DEFINITION
+qu'appelle-t-on une heuristique admissible,CONCEPT_DEFINITION
+c quoi le rappel (recall),CONCEPT_DEFINITION
+Que désigne le mot « token » en NLP ?,CONCEPT_DEFINITION
+définition de la régularisation L2,CONCEPT_DEFINITION
+c'est quoi un LLM,CONCEPT_DEFINITION
+Comment fonctionne la rétropropagation ?,EXPLANATION
+pourquoi il faut normaliser les données avant un k-means,EXPLANATION
+explique moi le mécanisme d'attention dans les transformers,EXPLANATION
+Quelle est la différence entre une liste et un tuple ?,EXPLANATION
+comment marche une random forest en gros,EXPLANATION
+Pourquoi mon modèle marche bien sur le train mais pas sur le test ?,EXPLANATION
+je comprends pas comment l'algo A* choisit le prochain noeud,EXPLANATION
+Peux-tu m'expliquer à quoi sert la fonction softmax ?,EXPLANATION
+comment le RAG évite les hallucinations,EXPLANATION
+pk on utilise ReLU plutôt que sigmoid,EXPLANATION
+Explique la différence entre précision et rappel avec un exemple,EXPLANATION
+comment on gère les exceptions en python,EXPLANATION
+en quoi le LSTM résout le problème du gradient qui disparaît ?,EXPLANATION
+comment choisir le nombre de clusters,EXPLANATION
+explique-moi l'héritage en POO stp j'ai rien compris,EXPLANATION
+donne moi un QCM sur les listes python,EXERCISE_GENERATION
+Je voudrais un exercice sur la régression linéaire,EXERCISE_GENERATION
+teste-moi sur les réseaux convolutifs,EXERCISE_GENERATION
+Tu peux me poser 5 questions sur le NLP ?,EXERCISE_GENERATION
+génère un exo difficile sur les dictionnaires,EXERCISE_GENERATION
+interroge moi sur la validation croisée,EXERCISE_GENERATION
+Propose-moi une question ouverte sur l'éthique de l'IA.,EXERCISE_GENERATION
+j'ai besoin d'exercices pour réviser le chapitre sur les transformers,EXERCISE_GENERATION
+fais moi un quiz sur les fonctions,EXERCISE_GENERATION
+Donne-moi des exercices d'entraînement sur K-means.,EXERCISE_GENERATION
+je veux m'entraîner sur la POO tu me donnes un exo ?,EXERCISE_GENERATION
+pose moi une question sur le dropout pour voir si j'ai compris,EXERCISE_GENERATION
+un petit QCM facile sur les boucles svp,EXERCISE_GENERATION
+Crée un exercice de niveau moyen sur TF-IDF,EXERCISE_GENERATION
+évalue mes connaissances sur la rétropropagation,EXERCISE_GENERATION
+j'ai répondu B à la question sur les tuples c'est juste ?,ANSWER_CORRECTION
+Est-ce que ma réponse est correcte : une liste est immuable ?,ANSWER_CORRECTION
+corrige mon code : for i in range(10) print(i),ANSWER_CORRECTION
+Voici ma définition du surapprentissage : le modèle apprend trop bien le bruit. Est-ce bon ?,ANSWER_CORRECTION
+j'ai écrit que la sigmoïde sort entre -1 et 1 c'est faux ?,ANSWER_CORRECTION
+vérifie ma réponse stp : le rappel = VP / (VP + FP),ANSWER_CORRECTION
+Pouvez-vous corriger mon exercice sur la régression ?,ANSWER_CORRECTION
+mon raisonnement est-il correct si je dis que K-means trouve toujours l'optimum global,ANSWER_CORRECTION
+j'ai trouvé 0.8 pour la précision c'est le bon résultat ?,ANSWER_CORRECTION
+est ce que j'ai bon si je dis qu'un CNN utilise des convolutions pour partager les poids,ANSWER_CORRECTION
+Dis-moi si ma solution est juste : def carre(x): return x*2,ANSWER_CORRECTION
+je pense que la réponse est A ai-je raison,ANSWER_CORRECTION
+corrige ma réponse à la question 2 svp,ANSWER_CORRECTION
+Est-ce que mon explication de l'attention tient la route ?,ANSWER_CORRECTION
+j'ai mis que le dropout est actif pendant l'inférence c'est correct ?,ANSWER_CORRECTION
+résume moi le chapitre sur les CNN,COURSE_SUMMARY
+Fais-moi une synthèse du cours sur la régression.,COURSE_SUMMARY
+les points clés du chapitre transformers stp,COURSE_SUMMARY
+Je veux une fiche de révision sur les structures de données python,COURSE_SUMMARY
+résumé du cours sur l'éthique de l'IA,COURSE_SUMMARY
+tu peux me faire un récap de tout le chapitre sur la validation des modèles,COURSE_SUMMARY
+En bref que faut-il retenir du chapitre sur les agents ?,COURSE_SUMMARY
+donne moi l'essentiel du cours sur les word embeddings,COURSE_SUMMARY
+Résume en quelques lignes le chapitre sur la logique.,COURSE_SUMMARY
+fais un résumé des fonctions et modules,COURSE_SUMMARY
+récapitule les notions principales du chapitre RNN,COURSE_SUMMARY
+Quelles sont les idées principales du cours sur le prétraitement du texte ?,COURSE_SUMMARY
+synthèse rapide du chapitre sur l'apprentissage non supervisé,COURSE_SUMMARY
+je révise l'exam demain fais moi un résumé de la classification,COURSE_SUMMARY
+résume les fichiers et exceptions en python,COURSE_SUMMARY
+bonjour,OTHER
+merci beaucoup !,OTHER
+salut ça va ?,OTHER
+Quel temps fera-t-il demain à Rabat ?,OTHER
+ok super merci,OTHER
+Qui a gagné le match hier ?,OTHER
+tu es qui toi ?,OTHER
+comment je change mon mot de passe sur le site,OTHER
+Donne-moi une recette de tajine.,OTHER
+bonne nuit,OTHER
+c'est quoi la capitale du canada,OTHER
+peux-tu m'aider pour mon CV ?,OTHER
+lol,OTHER
+au revoir et merci pour ton aide,OTHER
+raconte moi une blague,OTHER

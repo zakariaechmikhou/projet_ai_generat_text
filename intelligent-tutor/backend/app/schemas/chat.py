@@ -26,6 +26,9 @@ class ChatResponse(BaseModel):
     citations_missing: bool
     latency_s: float
     level_used: str | None = None   # niveau d'explication appliqué (choisi ou déduit de la maîtrise)
+    mode: str = "grounded"          # grounded | out_of_scope | small_talk
+    intent: str | None = None       # intention détectée (phase 14)
+    intent_method: str | None = None  # rules | ml | default
 
 
 class MessageRead(BaseModel):

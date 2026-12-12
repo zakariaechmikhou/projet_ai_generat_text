@@ -1,0 +1,505 @@
+{
+  "date": "2026-12-12T13:59:14+00:00",
+  "model": null,
+  "grades": {
+    "q1a": {
+      "score": 2.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Mutabilité",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant indique correctement que la liste est mutable et le tuple immuable, en précisant qu'on ne peut pas changer ses éléments après création."
+        },
+        {
+          "criterion": "Cas d'usage du tuple",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant donne deux cas pertinents : des coordonnées (x, y) fixes et l'utilisation comme clé de dictionnaire."
+        }
+      ],
+      "feedback": "Tu as parfaitement répondu à la question. Tu as bien distingué la mutabilité et donné des cas d'usage concrets et justifiés pour le tuple."
+    },
+    "q1b": {
+      "score": 0.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Mutabilité",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant indique seulement la différence syntaxique (crochets vs parenthèses) mais n'évoque pas la notion de mutabilité (modifiabilité) des structures."
+        },
+        {
+          "criterion": "Cas d'usage du tuple",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant donne un motif vague (« quand on veut aller plus vite ») qui n'est pas un cas d'usage pertinent ni justifié par le barème (données fixes, clé de dictionnaire, retour multiple)."
+        }
+      ],
+      "feedback": "Tu as décrit la différence de forme (crochets vs parenthèses) mais pas la différence fondamentale de comportement. De plus, l'argument « aller plus vite » ne correspond à aucun cas d'usage attendu pour un tuple en Python."
+    },
+    "q1c": {
+      "score": 0.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Mutabilité",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant n'indique pas que la liste est modifiable et le tuple non. Il affirme même qu'il n'y a pas de différence réelle, ce qui est faux."
+        },
+        {
+          "criterion": "Cas d'usage du tuple",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant ne donne aucun cas d'usage pertinent du tuple. Il se contente d'une affirmation vague et fausse selon laquelle ce sont deux façons d'écrire un tableau sans différence."
+        }
+      ],
+      "feedback": "Ta réponse est trop vague et contient des erreurs fondamentales. Tu sembles ignorer la différence essentielle de mutabilité entre les listes et les tuples en Python. Il est important de bien comprendre ces concepts de base."
+    },
+    "q2a": {
+      "score": 3.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Définition",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant définit correctement le surapprentissage comme un modèle qui colle trop aux données d'entraînement avec une erreur très faible sur le train mais une mauvaise généralisation sur le test."
+        },
+        {
+          "criterion": "Deux remèdes",
+          "awarded": 2.0,
+          "max": 2.0,
+          "justification": "L'étudiant cite deux remèdes corrects : la régularisation L2 et l'early stopping en surveillant l'erreur de validation."
+        }
+      ],
+      "feedback": "Bonne définition du surapprentissage. Les deux remèdes cités (L2 regularisation et early stopping) sont corrects et bien choisis."
+    },
+    "q2b": {
+      "score": 0.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Définition",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant donne une définition vague (« apprend trop ») qui ne mentionne pas la mauvaise généralisation ni l'écart entre entraînement et validation. Le point n'est pas attribué."
+        },
+        {
+          "criterion": "Deux remèdes",
+          "awarded": 0.0,
+          "max": 2.0,
+          "justification": "La proposition avancée (« augmenter le nombre d'époques ») est fausse et n'est pas un moyen de réduire le surapprentissage. Aucun des deux points n'est attribué."
+        }
+      ],
+      "feedback": "La définition fournie est trop vague et incorrecte. L'idée d'apprendre « trop » ne suffit pas à définir le surapprentissage. De plus, la proposition de réduction (augmenter le nombre d'époques) est fausse et aggraverait le problème."
+    },
+    "q2c": {
+      "score": 1.0,
+      "max": 3,
+      "spread": 1.0,
+      "criteria": [
+        {
+          "criterion": "Définition",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant décrit un modèle sous-adapté (underfitting) au lieu d'un surapprentissage."
+        },
+        {
+          "criterion": "Deux remèdes",
+          "awarded": 1.0,
+          "max": 2.0,
+          "justification": "Le dropout est correctement identifié, mais l'ajout de couches et l'entraînement plus long sont erronés comme solutions."
+        }
+      ],
+      "feedback": "La définition du surapprentissage est incorrecte : tu décris un modèle sous-adapté (underfitting), pas un surapprentissage. Le surapprentissage correspond à un apprentissage par cœur des données d'entraînement, avec une très bonne performance sur l'entraînement mais une mauvaise généralisation sur de nouvelles données. Pour les remèdes, le dropout est correct, mais ajouter des couches et entraîner plus longtemps aggrave le problème, et non la solution. De plus, seule une piste sur deux est récompensée."
+    },
+    "q3a": {
+      "score": 3.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Précision",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant applique correctement la formule VP/(VP+FP) avec les valeurs données (40/(40+10)) et obtient la valeur exacte 0,8."
+        },
+        {
+          "criterion": "Rappel",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant applique correctement la formule VP/(VP+FN) avec les valeurs données (40/(40+20)) et obtient la valeur approchée 0,67, conforme au barème."
+        },
+        {
+          "criterion": "Comparaison",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant conclut correctement que le rappel est le plus faible, ce qui correspond à l'attendu du barème."
+        }
+      ],
+      "feedback": "Tu as parfaitement appliqué les formules de précision et de rappel ainsi que la comparaison entre les deux valeurs. Toutes les calculs sont exacts et la conclusion est juste."
+    },
+    "q3b": {
+      "score": 0.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Précision",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant inverse les dénominateurs : il calcule 40/(40+20) au lieu de 40/(40+10). La valeur 0,67 correspond au rappel correct, pas à la précision. La formule et le résultat sont donc erronés."
+        },
+        {
+          "criterion": "Rappel",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant calcule 40/(40+10) = 0,8 et l'attribue au rappel. Or, le rappel s'obtient par 40/(40+FN) = 40/60 ≈ 0,67. La formule est fausse et la valeur est inversée par rapport au rappel."
+        },
+        {
+          "criterion": "Comparaison",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant conclut que la précision est plus faible (0,67 < 0,8), mais à cause des erreurs précédentes, il compare des valeurs inversées. La bonne comparaison montrerait que le rappel (≈0,67) est plus faible que la précision (0,8)."
+        }
+      ],
+      "feedback": "Tu as inversé les dénominateurs dans les formules de précision et de rappel. La précision s'obtient avec les faux positifs (FP), et le rappel avec les faux négatifs (FN). Vérifie quelle partie du dénominateur correspond à quelle erreur."
+    },
+    "q3c": {
+      "score": 1.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Précision",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant a correctement calculé la précision : 40/50 = 0,8, ce qui correspond à la formule VP/(VP+FP)."
+        },
+        {
+          "criterion": "Rappel",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant n'a pas fourni la formule du rappel ni sa valeur. La réponse s'arrête à la précision et mentionne qu'il ne se souvient plus de la formule du rappel."
+        },
+        {
+          "criterion": "Comparaison",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "Aucune comparaison n'est possible car le rappel n'a pas été calculé. L'étudiant ne peut donc pas conclure sur lequel des deux indicateurs est le plus faible."
+        }
+      ],
+      "feedback": "Tu as correctement calculé la précision (0,8), mais tu n'as pas appliqué la formule du rappel. Il est important de bien distinguer les deux indicateurs : la précision mesure la justesse des prédictions positives, tandis que le rappel mesure la capacité à retrouver tous les positifs réels."
+    },
+    "q4a": {
+      "score": 2.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Rôle : non-linéarité",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne que la fonction d'activation rend le réseau non linéaire, ce qui correspond à l'introduction de non-linéarité attendue."
+        },
+        {
+          "criterion": "Conséquence sans activation",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant explique correctement que sans fonction d'activation, plusieurs couches linéaires restent équivalentes à une seule couche linéaire, empêchant l'apprentissage de frontières complexes."
+        }
+      ],
+      "feedback": "Tu as parfaitement répondu aux deux critères du barème. Tu as bien identifié le rôle des fonctions d'activation et les conséquences de leur absence."
+    },
+    "q4b": {
+      "score": 0.5,
+      "max": 2,
+      "spread": 0.5,
+      "criteria": [
+        {
+          "criterion": "Rôle : non-linéarité",
+          "awarded": 0.5,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne que la fonction décide si un neurone est activé, ce qui touche au concept de seuil, mais il n'explicite pas l'introduction de non-linéarité dans la fonction globale."
+        },
+        {
+          "criterion": "Conséquence sans activation",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant indique simplement que le réseau marcherait moins bien, sans préciser l'équivalence mathématique à un modèle linéaire ou l'impossibilité de modéliser des relations complexes."
+        }
+      ],
+      "feedback": "Tu as correctement identifié le rôle pratique des fonctions d'activation (activer/désactiver les neurones), mais tu as omis d'expliquer pourquoi elles sont mathématiques nécessaires (non-linéarité). Sans activation, un réseau profond reste limité."
+    },
+    "q4c": {
+      "score": 0.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Rôle : non-linéarité",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant n'a pas mentionné l'introduction de non-linéarité. Il a attribué ce rôle à l'initialisation des poids, ce qui est incorrect."
+        },
+        {
+          "criterion": "Conséquence sans activation",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant n'a pas évoqué la conséquence de l'absence de fonction d'activation (rétention d'un modèle linéaire). Sa réponse sur l'initialisation des poids ne permet pas d'aborder ce point."
+        }
+      ],
+      "feedback": "L'étudiant semble avoir mal compris la question. La fonction d'activation n'a pas pour rôle d'initialiser les poids, mais d'introduire de la non-linéarité dans le modèle."
+    },
+    "q5a": {
+      "score": 3.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Définition",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant définit correctement la tokenisation comme le découpage du texte en tokens."
+        },
+        {
+          "criterion": "Intérêt des sous-mots",
+          "awarded": 2.0,
+          "max": 2.0,
+          "justification": "L'étudiant explique que le vocabulaire reste de taille raisonnable et qu'un mot inconnu peut être représenté par des morceaux connus, couvrant ainsi les deux points du barème (taille du vocabulaire et gestion des mots rares/inconnus)."
+        }
+      ],
+      "feedback": "Tu as bien défini la tokenisation et expliqué l'intérêt des sous-mots en mentionnant la taille du vocabulaire et la gestion des mots inconnus. C'est clair et précis."
+    },
+    "q5b": {
+      "score": 1.0,
+      "max": 3,
+      "spread": 1.0,
+      "criteria": [
+        {
+          "criterion": "Définition",
+          "awarded": 0.5,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne le découpage du texte en morceaux, ce qui touche à l'idée de tokens, mais la formulation est trop vague pour valider la définition complète (1 pt)."
+        },
+        {
+          "criterion": "Intérêt des sous-mots",
+          "awarded": 0.5,
+          "max": 2.0,
+          "justification": "L'étudiant évoque que c'est 'plus moderne et plus précis', ce qui est une opinion sans fondement technique. Il n'y a aucune mention du vocabulaire limité ni de la gestion des mots rares/inconnus, qui sont pourtant les deux points clés du critère (2 pts)."
+        }
+      ],
+      "feedback": "Tu as donné une définition très succincte de la tokenisation et une justification des sous-mots qui repose sur des impressions ('plus moderne, plus précise') plutôt que sur des faits techniques. Il est essentiel de comprendre les mécanismes sous-jacents."
+    },
+    "q5c": {
+      "score": 0.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Définition",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant définit la tokenisation comme la transformation des mots en vecteurs avec Word2Vec, ce qui est inexact. La réponse ne décrit pas le découpage du texte en unités (tokens)."
+        },
+        {
+          "criterion": "Intérêt des sous-mots",
+          "awarded": 0.0,
+          "max": 2.0,
+          "justification": "L'étudiant indique que les sous-mots servent à corriger l'orthographe, ce qui est faux. Il n'a pas mentionné le vocabulaire limité ni la gestion des mots rares ou inconnus."
+        }
+      ],
+      "feedback": "La réponse contient des concepts erronés. La tokenisation n'est pas l'étape de transformation en vecteurs (celle-ci intervient après), mais le découpage initial du texte. De plus, l'utilité des sous-mots n'est pas la correction orthographique mais la gestion du vocabulaire et des mots rares."
+    },
+    "q6a": {
+      "score": 3.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Principe",
+          "awarded": 2.0,
+          "max": 2.0,
+          "justification": "L'étudiant décrit correctement le principe : découpage en k parties, entraînement sur k-1 parties et test sur la partie restante à chaque tour, suivi de la moyenne des k scores. Tous les éléments du critère sont présents."
+        },
+        {
+          "criterion": "Intérêt",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne la fiabilité et la dépendance réduite au hasard par rapport à un seul split, ce qui correspond à l'intérêt attendu."
+        }
+      ],
+      "feedback": "Tu as bien saisi le principe de la validation croisée k-fold : découpage en k parties, entraînement sur k-1 et test sur la restante, puis moyenne. Tu as également correctement identifié l'intérêt principal par rapport à un seul découpage."
+    },
+    "q6b": {
+      "score": 1.0,
+      "max": 3,
+      "spread": 0.5,
+      "criteria": [
+        {
+          "criterion": "Principe",
+          "awarded": 1.0,
+          "max": 2.0,
+          "justification": "L'étudiant mentionne la division en k parties et l'entraînement k fois, ce qui correspond partiellement au premier point (k parties). Il omet complètement l'aspect crucial du rôle de chaque partie en validation et de la moyenne des scores, qui constitue le second point du barème."
+        },
+        {
+          "criterion": "Intérêt",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant se contente de dire « meilleur modèle », ce qui est vague et ne mentionne aucun des intérêts énoncés dans le barème (fiabilité, utilisation de toutes les données, moins dépendant du hasard)."
+        }
+      ],
+      "feedback": "Tu as bien identifié le principe de base (division en k parties), mais ta réponse est trop succincte. Tu as oublié d'expliquer le mécanisme de validation (entraînement sur k-1 parties, test sur la partie restante) et la nécessité de moyenniser les résultats. Pour l'intérêt, dire « meilleur modèle » ne suffit pas : il faut expliquer pourquoi cette méthode est statistiquement plus robuste qu'un simple découpage entraînement/test."
+    },
+    "q6c": {
+      "score": 0.0,
+      "max": 3,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Principe",
+          "awarded": 0.0,
+          "max": 2.0,
+          "justification": "L'étudiant ne décrit pas le principe de la validation croisée à k plis. Il évoque un test sur les données d'entraînement, ce qui est faux et ne correspond en rien au barème (k parties, entraînement sur k-1, validation sur la partie restante, moyenne des scores)."
+        },
+        {
+          "criterion": "Intérêt",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant ne mentionne aucun intérêt de la validation croisée. Sa réponse est hors sujet par rapport au critère attendu."
+        }
+      ],
+      "feedback": "Ta réponse est incorrecte. La validation croisée à k plis ne consiste pas à tester le modèle sur les données d'entraînement, mais à évaluer sa capacité de généralisation en le testant sur des données qui n'ont pas servi à l'entraînement. Il faut relire la définition du principe."
+    },
+    "q7a": {
+      "score": 2.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Pondération du contexte",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant explique que chaque mot regarde les autres et leur donne un poids, ce qui correspond à la définition du mécanisme d'attention pondérant le contexte."
+        },
+        {
+          "criterion": "Avantage",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne le calcul parallèle et la capture de relations lointaines par rapport aux RNN, et fait référence implicite aux composants Q, K, V."
+        }
+      ],
+      "feedback": "Votre réponse est correcte et bien structurée. Vous avez bien identifié le rôle de l'attention ainsi que ses avantages par rapport aux RNN."
+    },
+    "q7b": {
+      "score": 0.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Pondération du contexte",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant ne décrit pas comment chaque token pondère l'importance des autres tokens ni comment la représentation dépend du contexte. Il se contente d'évoquer l'importance du mécanisme sans expliquer son fonctionnement technique."
+        },
+        {
+          "criterion": "Avantage",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne l'impact historique (GPT, BERT, révolution du NLP) mais n'identifie aucun avantage technique propre au mécanisme d'attention (dépendances longues, parallélisme, QKV)."
+        }
+      ],
+      "feedback": "Votre réponse est trop générale. Vous expliquez l'importance historique du mécanisme mais vous omettez complètement de décrire comment il fonctionne concrètement (pondération des tokens, dépendances, QKV). Pour obtenir des points, il faut expliquer le mécanisme technique, pas seulement son impact."
+    },
+    "q7c": {
+      "score": 0.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Pondération du contexte",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant indique que l'attention sert à réduire la taille du vocabulaire en supprimant les mots peu importants. Cela est faux : le mécanisme d'attention ne supprime pas les mots ni ne réduit le vocabulaire, mais permet à chaque token de pondérer l'importance des autres tokens pour construire sa représentation contextuelle."
+        },
+        {
+          "criterion": "Avantage",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant ne mentionne pas les dépendances longues ni le calcul parallèle, ni les composantes Q, K, V. Sa réponse est hors sujet par rapport aux critères définis."
+        }
+      ],
+      "feedback": "Ta réponse est incorrecte. L'attention ne sert pas à réduire la taille du vocabulaire ni à supprimer des mots, mais à permettre à chaque token de pondérer l'importance des autres tokens en fonction du contexte."
+    },
+    "q8a": {
+      "score": 2.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Explication",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant explique correctement qu'il s'agit d'une liste en compréhension qui garde les x pairs entre 0 et 4 et met leur carré."
+        },
+        {
+          "criterion": "Sortie exacte",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant donne la sortie exacte [0, 4, 16] qui correspond au résultat du code."
+        }
+      ],
+      "feedback": "La réponse est correcte et complète. L'étudiant a bien identifié la structure (liste en compréhension), le filtre (x pairs) et la plage (0 à 4), aboutissant à la bonne sortie."
+    },
+    "q8b": {
+      "score": 0.0,
+      "max": 2,
+      "spread": 0.0,
+      "criteria": [
+        {
+          "criterion": "Explication",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant décrit une opération sur tous les nombres (0 à 4) sans mentionner le filtre de sélection des pairs, ce qui est incorrect par rapport au code fourni."
+        },
+        {
+          "criterion": "Sortie exacte",
+          "awarded": 0.0,
+          "max": 1.0,
+          "justification": "L'étudiant donne comme sortie [0, 1, 4, 9, 16], qui correspond à tous les carrés de 0 à 4, alors que la bonne sortie est [0, 4, 16] suite au filtrage des pairs."
+        }
+      ],
+      "feedback": "Tu as omis la condition de filtrage qui ne garde que les nombres pairs. La liste ne contient donc pas les carrés de tous les nombres de 0 à 4."
+    },
+    "q8c": {
+      "score": 1.5,
+      "max": 2,
+      "spread": 0.5,
+      "criteria": [
+        {
+          "criterion": "Explication",
+          "awarded": 0.5,
+          "max": 1.0,
+          "justification": "L'étudiant mentionne la sortie mais n'explique pas le fonctionnement de la liste en compréhension ni le filtre sur les nombres pairs."
+        },
+        {
+          "criterion": "Sortie exacte",
+          "awarded": 1.0,
+          "max": 1.0,
+          "justification": "L'étudiant donne correctement la sortie attendue : [0, 4, 16]."
+        }
+      ],
+      "feedback": "La réponse mentionne correctement la sortie, mais l'explication est trop brève. Tu as simplement indiqué le résultat sans détailler le mécanisme de la liste en compréhension ni le filtre sur les nombres pairs."
+    }
+  },
+  "failures": {}
+}

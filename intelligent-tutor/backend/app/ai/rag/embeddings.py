@@ -1,8 +1,7 @@
 """Calcul des embeddings (vecteurs) des passages de cours et des questions.
 
 Une interface commune `EmbeddingProvider` permet de changer de fournisseur dans .env
-(EMBEDDING_PROVIDER) sans toucher au reste du code. Implémenté : API NVIDIA NIM.
-Le fournisseur local (sentence-transformers) sera ajouté en phase 15 pour la comparaison.
+(EMBEDDING_PROVIDER) sans toucher au reste du code. Implémentés : API NVIDIA NIM (par défaut) et modèle local sentence-transformers (phase 15).
 
 Les modèles d'embeddings « asymétriques » encodent différemment une question (query)
 et un passage (passage) : il faut toujours utiliser embed_query pour la question de
@@ -111,6 +110,37 @@ class NvidiaEmbeddingProvider(EmbeddingProvider):
         return self._post([text], "query")[0]
 
 
+class LocalEmbeddingProvider(EmbeddingProvider):
+    """Embeddings calculés SUR LA MACHINE avec sentence-transformers (aucune API, aucune donnée envoyée).
+
+    Modèle par défaut : intfloat/multilingual-e5-base (Transformer XLM-R, 278 M paramètres, 768 dimensions).
+    Les modèles E5 attendent les préfixes « query: » (question) et « passage: » (passage).
+    Sur CPU (pas de CUDA) : ~0,2 s par passage à indexer, ~30 ms par question.
+    """
+
+    def __init__(self, model: str = "intfloat/multilingual-e5-base", dim: int | None = None,
+                 batch_size: int = 16) -> None:
+        from sentence_transformers import SentenceTransformer  # import tardif : bibliothèque lourde
+
+        self.model_name = model
+        self._model = SentenceTransformer(model, device="cpu")
+        self.dim = dim or (getattr(self._model, "get_embedding_dimension", None) or self._model.get_sentence_embedding_dimension)()
+        self.batch_size = batch_size
+        self._e5 = "e5" in model.lower()
+
+    def _encode(self, texts: list[str], prefix: str) -> list[list[float]]:
+        if self._e5:
+            texts = [f"{prefix}: {t}" for t in texts]
+        vectors = self._model.encode(texts, batch_size=self.batch_size, normalize_embeddings=True)
+        return [v.tolist() for v in vectors]
+
+    def embed_passages(self, texts: list[str]) -> list[list[float]]:
+        return self._encode(texts, "passage")
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._encode([text], "query")[0]
+
+
 def get_embedding_provider(settings: Settings | None = None) -> EmbeddingProvider:
     """Fabrique le fournisseur configuré dans .env."""
     s = settings or get_settings()
@@ -122,8 +152,5 @@ def get_embedding_provider(settings: Settings | None = None) -> EmbeddingProvide
             base_url=s.nvidia_base_url,
         )
     if s.embedding_provider == "local":
-        raise EmbeddingError(
-            "Le fournisseur local (sentence-transformers) sera implémenté en phase 15. "
-            "Utiliser EMBEDDING_PROVIDER=nvidia."
-        )
+        return LocalEmbeddingProvider(model=s.local_embed_model, dim=s.embedding_dim)
     raise EmbeddingError(f"EMBEDDING_PROVIDER inconnu : {s.embedding_provider!r}")

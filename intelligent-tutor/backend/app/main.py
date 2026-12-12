@@ -26,7 +26,13 @@ logger = logging.getLogger("app")
 
 settings = get_settings()
 
+PRODUCTION = settings.app_env == "production"
+
 app = FastAPI(
+    # Documentation interactive (/docs) désactivée en production : elle décrit toute la surface d'attaque.
+    docs_url=None if PRODUCTION else "/docs",
+    redoc_url=None if PRODUCTION else "/redoc",
+    openapi_url=None if PRODUCTION else "/openapi.json",
     title=settings.app_name,
     version="0.2.0",
     description="API du Tuteur Pédagogique Intelligent (PFE EMSI) : chat RAG, exercices, correction.",
@@ -39,6 +45,21 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    """En-têtes de sécurité (phase 17) sur toutes les réponses de l'API JSON."""
+    response = await call_next(request)
+    if request.url.path.startswith("/api"):
+        response.headers["X-Content-Type-Options"] = "nosniff"        # pas d'interprétation du type de contenu
+        response.headers["X-Frame-Options"] = "DENY"                  # pas d'affichage dans une iframe
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"                # données personnelles : jamais en cache
+    return response
+
 
 API = "/api"
 app.include_router(health_router, prefix=API)

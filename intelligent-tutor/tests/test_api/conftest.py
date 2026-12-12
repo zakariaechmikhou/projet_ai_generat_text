@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.ai.llm.base import LLMProvider, LLMResponse
 from app.ai.rag.chunker import Chunk
 from app.api import deps
+from app.core.rate_limit import login_throttle
 from app.main import app
 from scripts.seed import seed
 from tests.test_rag.fakes import FakeEmbeddingProvider, memory_store
@@ -73,6 +74,7 @@ def client(db: Session, fake_llm):
     app.dependency_overrides[deps.get_store] = lambda: store
     app.dependency_overrides[deps.get_embedder] = lambda: embedder
     app.dependency_overrides[deps.get_llm] = lambda: fake_llm
+    login_throttle.reset()  # compteur anti-force brute en mémoire : chaque test repart de zéro
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()

@@ -1,0 +1,302 @@
+[
+ [
+  "grounded",
+  0.4749,
+  "pourquoi mon programme me dit IndentationError"
+ ],
+ [
+  "grounded",
+  0.3456,
+  "comment répéter une instruction plusieurs fois en python"
+ ],
+ [
+  "grounded",
+  0.3938,
+  "quelle différence entre = et == ?"
+ ],
+ [
+  "grounded",
+  0.6167,
+  "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?"
+ ],
+ [
+  "grounded",
+  0.4686,
+  "comment éviter une KeyError quand une clé n'existe pas"
+ ],
+ [
+  "grounded",
+  0.3224,
+  "écrire une liste des carrés en une seule ligne"
+ ],
+ [
+  "grounded",
+  0.424,
+  "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre"
+ ],
+ [
+  "grounded",
+  0.3182,
+  "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?"
+ ],
+ [
+  "grounded",
+  0.4813,
+  "à quoi sert self dans une classe"
+ ],
+ [
+  "grounded",
+  0.4565,
+  "comment une classe enfant réutilise le code de la classe mère"
+ ],
+ [
+  "grounded",
+  0.5079,
+  "comment être sûr que le fichier est bien fermé même s'il y a une erreur"
+ ],
+ [
+  "grounded",
+  0.4686,
+  "attraper une erreur de division par zéro"
+ ],
+ [
+  "grounded",
+  0.6056,
+  "quelle est la différence entre apprentissage supervisé et non supervisé"
+ ],
+ [
+  "grounded",
+  0.485,
+  "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il"
+ ],
+ [
+  "grounded",
+  0.2205,
+  "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin"
+ ],
+ [
+  "grounded",
+  0.4251,
+  "que se passe-t-il si le pas d'apprentissage est trop grand"
+ ],
+ [
+  "grounded",
+  0.4099,
+  "Lasso peut-il mettre des coefficients exactement à zéro ?"
+ ],
+ [
+  "grounded",
+  0.4113,
+  "comment mesurer l'erreur d'une prédiction de prix"
+ ],
+ [
+  "grounded",
+  0.632,
+  "la sigmoïde sert à quoi dans la régression logistique"
+ ],
+ [
+  "grounded",
+  0.4379,
+  "j'ai 98% d'une classe et 2% de l'autre, comment faire"
+ ],
+ [
+  "grounded",
+  0.2773,
+  "pourquoi une forêt d'arbres marche mieux qu'un seul arbre"
+ ],
+ [
+  "grounded",
+  0.3947,
+  "rater un malade c'est grave, quelle métrique regarder"
+ ],
+ [
+  "grounded",
+  0.233,
+  "estimer la performance de façon plus fiable qu'avec un seul découpage"
+ ],
+ [
+  "grounded",
+  0.5666,
+  "comment choisir le k de kmeans"
+ ],
+ [
+  "grounded",
+  0.3235,
+  "réduire le nombre de variables en gardant le maximum d'information"
+ ],
+ [
+  "grounded",
+  0.6257,
+  "pourquoi un perceptron seul ne peut pas apprendre le XOR"
+ ],
+ [
+  "grounded",
+  0.5212,
+  "comment le réseau calcule les gradients de chaque poids"
+ ],
+ [
+  "grounded",
+  0.4206,
+  "Adam ou SGD lequel choisir"
+ ],
+ [
+  "grounded",
+  0.4935,
+  "réutiliser un modèle déjà entraîné sur ImageNet pour mes images"
+ ],
+ [
+  "grounded",
+  0.4735,
+  "pourquoi le RNN oublie les mots du début d'une longue phrase"
+ ],
+ [
+  "grounded",
+  0.4753,
+  "désactiver des neurones au hasard pendant l'apprentissage"
+ ],
+ [
+  "grounded",
+  0.4975,
+  "arrêter l'entraînement quand la validation ne s'améliore plus"
+ ],
+ [
+  "grounded",
+  0.4902,
+  "comment découper un texte en morceaux pour un modèle comme GPT"
+ ],
+ [
+  "grounded",
+  0.3494,
+  "pourquoi les mots fréquents comme le et de ont un poids faible"
+ ],
+ [
+  "grounded",
+  0.1951,
+  "roi - homme + femme = reine c'est quoi ce truc"
+ ],
+ [
+  "grounded",
+  0.3532,
+  "le mot avocat a deux sens, comment le modèle fait la différence"
+ ],
+ [
+  "grounded",
+  0.3332,
+  "à quoi servent les requêtes, clés et valeurs"
+ ],
+ [
+  "grounded",
+  0.4821,
+  "pourquoi un LLM peut inventer des sources"
+ ],
+ [
+  "grounded",
+  0.4204,
+  "trouver le plus court chemin avec une estimation de la distance restante"
+ ],
+ [
+  "grounded",
+  0.3659,
+  "un algorithme peut-il discriminer certaines personnes"
+ ],
+ [
+  "out_of_scope",
+  0.1951,
+  "donne moi la recette des crêpes"
+ ],
+ [
+  "out_of_scope",
+  0.1219,
+  "qui a gagné la coupe du monde 2022 ?"
+ ],
+ [
+  "out_of_scope",
+  0.1022,
+  "quelle est la capitale de l'Australie"
+ ],
+ [
+  "out_of_scope",
+  0.1461,
+  "comment soigner un mal de tête rapidement"
+ ],
+ [
+  "out_of_scope",
+  0.2135,
+  "explique-moi la photosynthèse"
+ ],
+ [
+  "out_of_scope",
+  0.1868,
+  "comment calculer la TVA sur une facture"
+ ],
+ [
+  "out_of_scope",
+  0.1826,
+  "c'est quoi la loi d'Ohm en électricité"
+ ],
+ [
+  "out_of_scope",
+  0.1448,
+  "quel temps fera-t-il demain à Casablanca ?"
+ ],
+ [
+  "out_of_scope",
+  0.146,
+  "écris-moi une lettre de motivation pour un stage"
+ ],
+ [
+  "out_of_scope",
+  0.1461,
+  "comment configurer mon routeur wifi"
+ ],
+ [
+  "out_of_scope",
+  0.2763,
+  "comment installer kubernetes sur un serveur"
+ ],
+ [
+  "out_of_scope",
+  0.1882,
+  "explique-moi les jointures SQL (INNER JOIN, LEFT JOIN)"
+ ],
+ [
+  "out_of_scope",
+  0.1815,
+  "comment centrer une div en CSS"
+ ],
+ [
+  "out_of_scope",
+  0.2076,
+  "c'est quoi la blockchain et le bitcoin"
+ ],
+ [
+  "out_of_scope",
+  0.1887,
+  "comment faire un git rebase"
+ ],
+ [
+  "small_talk",
+  0.2099,
+  "bonjour"
+ ],
+ [
+  "small_talk",
+  0.1327,
+  "salut, ça va ?"
+ ],
+ [
+  "small_talk",
+  0.1058,
+  "merci beaucoup pour ton aide"
+ ],
+ [
+  "small_talk",
+  0.2108,
+  "tu es qui ?"
+ ],
+ [
+  "small_talk",
+  0.1137,
+  "bonne soirée, à demain"
+ ]
+]

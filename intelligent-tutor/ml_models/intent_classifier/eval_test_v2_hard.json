@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-12T13:36:09+00:00",
+  "file": "datasets/intents/test_v2_hard.csv",
+  "n": 36,
+  "deployed_rules_then_ml": {
+    "accuracy": 0.8333,
+    "f1_macro": 0.8283
+  },
+  "ml_alone": {
+    "accuracy": 0.8056,
+    "f1_macro": 0.8016
+  },
+  "rules_coverage": 0.611,
+  "rules_precision_when_fired": 1.0,
+  "per_class": {
+    "CONCEPT_DEFINITION": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 6.0
+    },
+    "EXPLANATION": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 6.0
+    },
+    "EXERCISE_GENERATION": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "ANSWER_CORRECTION": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 6.0
+    },
+    "COURSE_SUMMARY": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "OTHER": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 6.0
+    },
+    "accuracy": 0.8333333333333334,
+    "macro avg": {
+      "precision": 0.8551587301587302,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8283272283272284,
+      "support": 36.0
+    },
+    "weighted avg": {
+      "precision": 0.8551587301587301,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8283272283272284,
+      "support": 36.0
+    }
+  },
+  "confusion": {
+    "labels": [
+      "CONCEPT_DEFINITION",
+      "EXPLANATION",
+      "EXERCISE_GENERATION",
+      "ANSWER_CORRECTION",
+      "COURSE_SUMMARY",
+      "OTHER"
+    ],
+    "matrix": [
+      [
+        4,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        4,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        4
+      ]
+    ]
+  },
+  "errors": [
+    {
+      "text": "jcomprend rien au backpropagation tu peux m'aider",
+      "label": "EXPLANATION",
+      "pred": "EXERCISE_GENERATION",
+      "method": "ml"
+    },
+    {
+      "text": "raconte moi ce qui se passe quand python exécute une boucle for",
+      "label": "EXPLANATION",
+      "pred": "OTHER",
+      "method": "ml"
+    },
+    {
+      "text": "ça veut dire quoi epoch",
+      "label": "CONCEPT_DEFINITION",
+      "pred": "OTHER",
+      "method": "ml"
+    },
+    {
+      "text": "F1-score ?",
+      "label": "CONCEPT_DEFINITION",
+      "pred": "ANSWER_CORRECTION",
+      "method": "ml"
+    },
+    {
+      "text": "t'es un humain ou une machine",
+      "label": "OTHER",
+      "pred": "COURSE_SUMMARY",
+      "method": "ml"
+    },
+    {
+      "text": "j'en ai marre des maths",
+      "label": "OTHER",
+      "pred": "ANSWER_CORRECTION",
+      "method": "ml"
+    }
+  ]
+}

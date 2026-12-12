@@ -14,16 +14,20 @@
 
 import re
 import time
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from app.ai.llm.base import ChatMessage, LLMProvider
 from app.ai.rag.embeddings import EmbeddingProvider
 from app.ai.rag.prompts import (
+    DOMAIN_LINE_RE,
+    OFF_DOMAIN_MESSAGE,
     OUT_OF_SCOPE_PREFIX,
     PROMPT_VERSION,
     build_grounded_messages,
     build_out_of_scope_messages,
+    build_small_talk_messages,
 )
 from app.ai.rag.vector_store import QdrantVectorStore, SearchResult
 from app.core.config import get_settings
@@ -50,6 +54,10 @@ class SourceRef(BaseModel):
 class RAGAnswer(BaseModel):
     answer: str
     grounded: bool  # True : réponse fondée sur les cours ; False : question hors cours
+    # grounded : réponse tirée des cours ; out_of_scope : question hors cours (avertissement) ;
+    # small_talk : salutation / remerciement / bavardage (intention OTHER sans passage pertinent)
+    mode: Literal["grounded", "out_of_scope", "small_talk"] = "grounded"
+    off_domain: bool = False  # hors cours ET hors informatique (classé par le LLM) → refus imposé par le code
     sources: list[SourceRef] = Field(default_factory=list)  # passages effectivement cités
     context: list[SourceRef] = Field(default_factory=list)  # passages fournis au LLM
     citations_missing: bool = False  # réponse fondée mais sans aucune citation
@@ -113,7 +121,8 @@ class RAGPipeline:
         return results, {"embedding_s": round(t1 - t0, 3), "search_s": round(t2 - t1, 3)}
 
     def answer(self, question: str, subject: str | None = None, chapter: str | None = None,
-               level: str | None = None, history: list[ChatMessage] | None = None) -> RAGAnswer:
+               level: str | None = None, history: list[ChatMessage] | None = None,
+               intent: str | None = None, intent_method: str | None = None) -> RAGAnswer:
         t_start = time.perf_counter()
         question = question.strip()
         history = (history or [])[-MAX_HISTORY_MESSAGES:]
@@ -122,8 +131,16 @@ class RAGPipeline:
         best = results[0].score if results else None
         grounded = best is not None and best >= self.min_score
 
+        # Conversation seulement si OTHER vient des RÈGLES (salutations, remerciements : précises).
+        # OTHER deviné par le ML (« capitale de l'Australie ») → hors cours avec avertissement forcé :
+        # mesuré en phase 16, le LLM répondait sur le fond (et faux) malgré la consigne du prompt.
+        small_talk = intent == "OTHER" and intent_method != "ml"
+        mode = "grounded" if grounded else ("small_talk" if small_talk else "out_of_scope")
         if grounded:
             messages = build_grounded_messages(question, results, level, history)
+        elif mode == "small_talk":
+            results = []
+            messages = build_small_talk_messages(question, history)
         else:
             results = []
             messages = build_out_of_scope_messages(question, history)
@@ -132,6 +149,7 @@ class RAGPipeline:
         timings["llm_s"] = response.latency_s
 
         context = [_ref(i, r) for i, r in enumerate(results, start=1)]
+        off_domain = False
         if grounded:
             text, cited, invalid = check_citations(response.content, len(results))
             sources = [ref for ref in context if ref.number in cited]
@@ -139,7 +157,14 @@ class RAGPipeline:
         else:
             # Hors cours : aucune citation autorisée, et l'avertissement doit être présent.
             text, _, invalid = check_citations(response.content, 0)
-            if not text.startswith(OUT_OF_SCOPE_PREFIX):
+            if mode == "out_of_scope":
+                domain = DOMAIN_LINE_RE.match(text)
+                if domain:
+                    text = text[domain.end():].lstrip()
+                    off_domain = domain.group(1).lower() == "autre"
+                if off_domain:  # le code remplace TOUTE la réponse : aucune information hors domaine
+                    text = f"{OUT_OF_SCOPE_PREFIX}\n\n{OFF_DOMAIN_MESSAGE}"
+            if mode == "out_of_scope" and not text.startswith(OUT_OF_SCOPE_PREFIX):
                 text = f"{OUT_OF_SCOPE_PREFIX}\n\n{text}"
             sources, missing = [], False
 
@@ -147,6 +172,8 @@ class RAGPipeline:
         return RAGAnswer(
             answer=text,
             grounded=grounded,
+            mode=mode,
+            off_domain=off_domain,
             sources=sources,
             context=context,
             citations_missing=missing,

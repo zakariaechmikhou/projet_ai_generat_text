@@ -51,8 +51,9 @@ class Settings(BaseSettings):
     # RAG
     rag_top_k: int = 5
     # Seuil de pertinence du meilleur passage : en dessous, la question est jugée hors cours.
-    # Calibré le 2026-12-11 : questions du cours ≥ 0,387, questions hors cours ≤ 0,345.
-    rag_min_score: float = 0.35
+    # Calibré le 2026-12-11 sur 18 questions : 0,35. RECALIBRÉ le 2026-12-12 (phase 16, 60 messages) :
+    # 10 questions du cours sur 40 étaient refusées ; hors cours ≤ 0,276, cours ≥ 0,318 sauf 4 → 0,30.
+    rag_min_score: float = 0.30
     # Seuil des passages complémentaires ajoutés au contexte (après le meilleur).
     rag_context_min_score: float = 0.28
 

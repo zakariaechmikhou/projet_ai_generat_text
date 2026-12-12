@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { ErrorBoundary } from './ErrorBoundary'
@@ -84,7 +84,10 @@ export function Layout() {
         <div className="mx-auto max-w-6xl">
           {/* key = page : la barrière se réinitialise quand on change de page */}
           <ErrorBoundary key={location.pathname}>
-            <Outlet />
+            {/* Pages chargées à la demande (phase 17) : le menu reste affiché pendant le chargement */}
+            <Suspense fallback={<Spinner label="Chargement de la page…" />}>
+              <Outlet />
+            </Suspense>
           </ErrorBoundary>
         </div>
       </main>

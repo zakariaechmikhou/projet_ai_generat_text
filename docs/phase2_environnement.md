@@ -78,6 +78,8 @@ cd "D:\s5\AI GENERATIF TEXTUELE\projet\intelligent-tutor"; docker compose up -d
 # Terminal 2 — backend
 cd "D:\s5\AI GENERATIF TEXTUELE\projet\intelligent-tutor\backend"
 .\.venv\Scripts\Activate.ps1
+# Scrutation des fichiers : la détection native des modifications est peu fiable sur cette machine
+$env:WATCHFILES_FORCE_POLLING="true"
 uvicorn app.main:app --reload
 
 # Terminal 3 — frontend

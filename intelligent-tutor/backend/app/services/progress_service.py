@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from app.ai.ml.mastery_model import get_mastery_model
 from app.models import (
     Attempt,
     Chapter,
@@ -198,6 +199,7 @@ def get_chapters_progress(db: Session, user_id: uuid.UUID, only_started: bool = 
         by_chapter[row[0]].append(row)
     progress = {p.chapter_id: p for p in db.scalars(select(Progress).where(Progress.user_id == user_id))}
     chapters = db.execute(select(Chapter, Subject).join(Subject).order_by(Subject.id, Chapter.position)).all()
+    ml = _ml_predictions(rows, by_chapter)
 
     result = []
     for ch, subj in chapters:
@@ -215,8 +217,25 @@ def get_chapters_progress(db: Session, user_id: uuid.UUID, only_started: bool = 
             avg_score=p.avg_score if p and p.exercises_done else None,
             weak_concepts=[c for c in concepts if c.success_rate < WEAK_CONCEPT_RATE and c.answers >= WEAK_CONCEPT_MIN_ANSWERS],
             updated_at=p.updated_at if p else None,
+            ml_success_probability=ml.get(ch.id),
         ))
     return result
+
+
+def _ml_predictions(rows, by_chapter) -> dict[int, float]:
+    """P(réussite de la prochaine réponse) par chapitre commencé, avec le modèle de la phase 14.
+
+    Le modèle a été entraîné au niveau d'une compétence ASSISTments ; on l'applique au niveau du
+    chapitre (historique binaire juste/faux), et à l'historique global de l'étudiant.
+    """
+    model = get_mastery_model()
+    if model is None or not rows:
+        return {}
+    as_binary = lambda rs: [int(_is_correct(c.grader, c.score, q.max_points)) for _, _, q, c, _ in rs]  # noqa: E731
+    user_history = as_binary(rows)
+    chapter_ids = list(by_chapter)
+    probs = model.predict_many([(as_binary(by_chapter[cid]), user_history) for cid in chapter_ids])
+    return dict(zip(chapter_ids, probs))
 
 
 def get_subjects_progress(db: Session, user_id: uuid.UUID) -> list[SubjectProgress]:

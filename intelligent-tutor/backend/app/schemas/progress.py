@@ -30,6 +30,9 @@ class ChapterProgress(BaseModel):
     avg_score: float | None      # moyenne des pourcentages des tentatives (0..100)
     weak_concepts: list[ConceptStat]
     updated_at: datetime | None
+    # Phase 14 : probabilité de réussir la prochaine question (Random Forest entraîné sur ASSISTments) ;
+    # None si le modèle n'est pas disponible ou si le chapitre n'est pas commencé
+    ml_success_probability: float | None = None
 
 
 class SubjectProgress(BaseModel):

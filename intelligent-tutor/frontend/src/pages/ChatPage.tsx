@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { Markdown } from '../components/Markdown'
 import { Badge, Button, ErrorBox, Spinner } from '../components/ui'
 import { inputClass } from '../components/styles'
 import { useAsync } from '../hooks/useAsync'
 import { errorMessage, getConversation, getConversations, getSubjects, sendChat } from '../services/api'
-import { LEVEL_LABELS, type Level, type SourceRef } from '../types/api'
+import { LEVEL_LABELS, type Intent, type Level, type SourceRef } from '../types/api'
 
 interface UiMessage {
   id: string
@@ -13,6 +14,35 @@ interface UiMessage {
   sources?: SourceRef[] | null
   grounded?: boolean
   level?: Level | null
+  mode?: 'grounded' | 'out_of_scope' | 'small_talk'
+  intent?: Intent | null
+}
+
+/** Action proposée selon l'intention détectée (phase 14 : classifieur d'intentions). */
+function IntentAction({ intent, subject }: { intent?: Intent | null; subject: string }) {
+  const generator = `/exercices/nouveau${subject ? `?subject=${subject}` : ''}`
+  if (intent === 'EXERCISE_GENERATION') {
+    return (
+      <Link to={generator} className="mt-3 inline-block">
+        <Button className="px-3 py-1 text-xs">✨ Générer cet exercice (QCM ou question ouverte, avec correction)</Button>
+      </Link>
+    )
+  }
+  if (intent === 'ANSWER_CORRECTION') {
+    return (
+      <p className="mt-3 text-xs text-slate-500">
+        💡 Pour une correction <strong>notée</strong> et suivie dans ta progression, <Link to={generator} className="text-turquoise-600 underline">génère un exercice</Link> et soumets tes réponses.
+      </p>
+    )
+  }
+  if (intent === 'COURSE_SUMMARY') {
+    return (
+      <p className="mt-3 text-xs text-slate-500">
+        📚 Le cours complet est dans la <Link to="/cours" className="text-turquoise-600 underline">bibliothèque</Link>.
+      </p>
+    )
+  }
+  return null
 }
 
 const SUGGESTIONS = [
@@ -84,7 +114,7 @@ export function ChatPage() {
     setBusy(true)
     try {
       const r = await sendChat({ message, conversation_id: conversationId, subject: subject || null, level: level || null })
-      setMessages((m) => [...m, { id: r.message_id, role: 'assistant', content: r.answer, sources: r.sources, grounded: r.grounded, level: r.level_used }])
+      setMessages((m) => [...m, { id: r.message_id, role: 'assistant', content: r.answer, sources: r.sources, grounded: r.grounded, level: r.level_used, mode: r.mode, intent: r.intent }])
       if (!conversationId) {
         setConversationId(r.conversation_id)
         conversations.reload()
@@ -162,14 +192,15 @@ export function ChatPage() {
             ) : (
               <div key={m.id} className="flex justify-start">
                 <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
-                  {(m.grounded === false || (m.level && !level)) && (
+                  {(m.mode === 'out_of_scope' || (m.level && !level)) && (
                     <div className="mb-2 flex flex-wrap gap-1.5">
-                      {m.grounded === false && <Badge tone="amber">Hors cours</Badge>}
+                      {m.mode === 'out_of_scope' && <Badge tone="amber">Hors cours</Badge>}
                       {m.level && !level && <Badge tone="turquoise">Niveau adapté à ta progression : {LEVEL_LABELS[m.level]}</Badge>}
                     </div>
                   )}
                   <Markdown>{m.content}</Markdown>
                   {m.sources && <Sources sources={m.sources} />}
+                  <IntentAction intent={m.intent} subject={subject} />
                 </div>
               </div>
             ),

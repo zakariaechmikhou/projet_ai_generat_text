@@ -4,7 +4,7 @@
 
 ## Phase en cours
 
-**PHASE 13 — Suivi de progression** — ✅ terminée : [phase13_suivi_progression.md](phase13_suivi_progression.md). **🎯 MVP TERMINÉ** (phases 1 à 13). Prochaine : **phase 14 — ML avancé** (classifieur d'intentions, prédiction de maîtrise).
+**PHASE 17 — Sécurisation et optimisation** — ✅ terminée (en attente de validation) : [phase17_securite.md](phase17_securite.md) (force brute, en-têtes, audit 0 vulnérabilité, reset_password, JS 942 → 335 Ko). Phase 16 ✅ validée (notes humaines 16.3 facultatives, à venir). Prochaine : **phase 18 — Docker et déploiement**.
 
 ## État des phases
 
@@ -23,10 +23,10 @@
 | 11 | API FastAPI | ✅ Validée | 2026-12-11 |
 | 12 | Frontend React | ✅ Validée (testée par l'étudiant, bug Chat corrigé) | 2026-12-11 |
 | 13 | Suivi des performances | ✅ Terminée — **fin du MVP** | 2026-12-11 |
-| 14 | Intégration ML avancée | ⏳ À faire | |
-| 15 | Expérimentations Deep Learning | ⏳ À faire | |
-| 16 | Tests et évaluation scientifique | ⏳ À faire | |
-| 17 | Sécurisation et optimisation | ⏳ À faire | |
+| 14 | Intégration ML avancée | ✅ Terminée | 2026-12-12 |
+| 15 | Expérimentations Deep Learning | ✅ Validée | 2026-12-12 |
+| 16 | Tests et évaluation scientifique | ✅ Validée (notes humaines 16.3 à venir) | 2026-12-12 |
+| 17 | Sécurisation et optimisation | ✅ Terminée (en attente de validation) | 2026-12-12 |
 | 18 | Docker et déploiement | ⏳ À faire | |
 | 19 | Documentation technique et rapport PFE | ⏳ À faire | |
 
@@ -75,6 +75,24 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 | 2026-12-11 | Maîtrise (règle) = EWMA α = 0,3 × confiance n/(n+2) ; seuils 40 % / 70 % | Modèle de référence transparent, comparé au ML en phase 14 |
 | 2026-12-11 | Recommandations par règles (notions faibles, chapitres faibles, chapitre suivant), recalculées après chaque tentative, 5 max | Simples, explicables |
 | 2026-12-11 | Niveau du chat « automatique » déduit de la maîtrise | Adaptation au niveau de l'étudiant |
+| 2026-12-12 | Données de maîtrise : **ASSISTments 2009-2010** (option 2, choix de l'étudiant), non versionnées, téléchargées par script avec vérification SHA-256 | Données réelles et publiques ; dépôt public |
+| 2026-12-12 | Variables limitées à celles disponibles dans le tuteur ; une seule définition (pandas + Python pur, testées identiques) | Éviter l'écart entraînement/production |
+| 2026-12-12 | Découpage par élève (GroupShuffleSplit) + validation croisée par élève | Pas de fuite entre entraînement et test |
+| 2026-12-12 | Modèle retenu : Random Forest (AUC 0,723 contre 0,656 pour la règle) ; statut affiché toujours par la règle, probabilité ML affichée à côté | Règle explicable = maîtrise ; ML = P(réussite prochaine) |
+| 2026-12-12 | Intentions : test de 90 questions écrites à la main (avant génération) ; entraînement de 498 questions semi-synthétiques (LLM) ; choix du modèle par validation croisée | Mesure honnête de la généralisation |
+| 2026-12-12 | Stratégie déployée : règles d'abord (+ salutations, v2), puis SVM TF-IDF mots + caractères ; F1 0,944 (optimiste : choisie après le test) | ML seul 0,854 < règles 0,912 : données générées par LLM → surestimation |
+| 2026-12-12 | Mode de réponse `small_talk` pour l'intention OTHER sans passage pertinent | « bonjour » ne reçoit plus l'avertissement « hors cours » |
+| 2026-12-12 | Reranker cross-encoder **non intégré** | Mesuré sur 40 questions : bge-v2-m3 +0,001 de MRR pour 14,5 s contre 0,2 s par question ; mMiniLM dégrade les résultats (0,810) |
+| 2026-12-12 | `LocalEmbeddingProvider` (e5-base) disponible en option, NVIDIA reste par défaut | MRR 0,660 contre 0,844 ; utile hors ligne (seuils RAG à recalibrer : scores e5 tassés autour de 0,8) |
+| 2026-12-12 | Intentions : on garde règles + SVM TF-IDF ; CamemBERT affiné non déployé, poids non conservés | Combiné : SVM 0,944 ≥ e5 0,932 ≥ CamemBERT 0,918 ; pas de PyTorch en production. Essai 1 (4 époques) sous-entraîné ; essai 2 (10 époques) choisi sur la validation |
+| 2026-12-12 | Base de test séparée `tutor_db_test` (créée + migrée + seed par pytest ; garde-fou `_test`) ; Playwright sur ses propres serveurs (8001/5174) et sur la base de test, navigateur Edge du système | Tests indépendants de la base de dev ; pas de téléchargement de navigateur |
+| 2026-12-12 | Seuil RAG 0,35 → **0,30** | Mesuré sur 60 messages : 10/40 questions du cours refusées ; hors cours ≤ 0,276, cours ≥ 0,318 sauf 4 (choisi sur le jeu de test → optimiste) |
+| 2026-12-12 | Bavardage seulement si OTHER vient des règles ; hors cours : le LLM classe le domaine (prompt rag-v4) et le code impose le refus hors informatique | Le LLM répondait sur le fond (et faux : coupe du monde) malgré la consigne ; 7/9 refus imposés, 0/6 faux refus |
+| 2026-12-12 | Correction LLM vs humaine à l'aveugle : grille sans notes LLM, copies numérotées au hasard | Ne pas influencer le correcteur humain |
+| 2026-12-12 | Anti-force brute en mémoire : 5 échecs / 15 min par (IP, email), 20 par IP → 429 | Pas de blocage global d'un email (déni de service) ; Redis si plusieurs instances ; `--proxy-headers` en phase 18 |
+| 2026-12-12 | Jeton JWT conservé en localStorage (pas de cookie httpOnly) + CSP stricte en phase 18 | Le cookie n'empêche pas les actions d'une XSS et impose la gestion du CSRF ; on supprime l'XSS à la source |
+| 2026-12-12 | Pages React chargées à la demande (React.lazy) | Premier téléchargement 942 → 335 Ko |
+| 2026-12-12 | Serveurs de dev en scrutation (WATCHFILES_FORCE_POLLING, Vite usePolling) | Détection native peu fiable sur cette machine (3 incidents) |
 
 ## Problèmes ouverts / à faire
 
@@ -82,12 +100,18 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 - [ ] 🔒 Régénérer les clés NVIDIA et HF (collées dans le chat, donc présentes dans l'historique) et les remplacer dans `.env`
 - [x] Clé NVIDIA embeddings dans `.env`, testée OK
 - [ ] Donner la date de soutenance pour recaler le planning
-- [ ] Choisir la piste pour le jeu de données de maîtrise (§ 9.3)
+- [x] Jeu de données de maîtrise : ASSISTments (option 2)
+- [ ] Perspective : valider le modèle de maîtrise sur de vraies données du tuteur (changement de domaine maths → informatique)
 - [ ] Relire les 25 cours (au moins un par matière) et passer `reviewed: true` après vérification
 - [ ] Exercices générés : relecture humaine nécessaire (fautes et incohérences de chiffres observées) → espace enseignant + évaluation en phase 16
-- [ ] Phase 16 : comparer les notes LLM à des notes humaines (MAE, RMSE) ; sévérité observée ; signaler les copies à `score_spread` élevé
-- [ ] Phase 16 : base de données de TEST séparée (les tests tournent aujourd'hui sur la base de dev) ; compléter les tests frontend (Vitest) + Playwright
-- [ ] Phase 17 : découper le paquet JS (938 Ko) ; jeton en cookie httpOnly ?
+- [ ] Phase 16.3 : **noter les 24 copies** (`ml_models/grading_eval/human_grades.csv`) puis `python -m scripts.ml.eval_grading compare`
+- [x] Phase 16 : base de données de TEST séparée (`tutor_db_test`, créée, migrée et remplie automatiquement par pytest)
+- [x] Phase 16 : Playwright (7 tests de bout en bout)
+- [x] Phase 17 : paquet JS découpé (335 Ko) ; jeton : localStorage conservé (décision documentée)
+- [ ] Phase 18 : uvicorn `--proxy-headers` derrière nginx (anti-force brute) ; CSP stricte sur le frontend ; APP_ENV=production
+- [x] Phase 16 : nouveau jeu d'intentions (36 messages difficiles, écrits par l'assistant → limite) : F1 0,828
+- [ ] (Recommandé) Messages d'intention écrits par une personne extérieure ; relecture de fidélité (`ml_models/rag_eval/faithfulness_review.csv`)
+- [ ] Phase 16 : agrandir le jeu de test de recherche (40 questions, un seul annotateur) ; mesurer la variance (plusieurs graines) pour CamemBERT
 - [ ] Plus tard : reformuler la question avec l'historique pour la recherche (relances du type « et pour les tuples ? »)
 
 ## Journal des sessions
@@ -110,3 +134,9 @@ Légende : ⏳ À faire · 🔄 En cours · ✅ Validée
 - **2026-12-11** : phase 12 — 12 pages React (auth, tableau de bord, chat, bibliothèque, chapitre, génération, résolution, correction, résultats, profil, admin), route GET /api/chapters/{id} ; 5 avertissements du linter corrigés ; build OK ; 137 tests backend OK.
 - **2026-12-11** : bug signalé par l'étudiant (page Chat blanche) → ErrorBoundary ajoutée → message « destroy is not a function » → cause : effet renvoyant la Promise de scrollIntoView (Chromium récent) + StrictMode. Corrigé ; test de non-régression en StrictMode (échoue avec l'ancien code). Vitest installé (`npm test`).
 - **2026-12-11** : phase 13 — progress_service (maîtrise EWMA × confiance, notions faibles, recommandations), 5 routes, niveau du chat adaptatif, tableau de bord refait + page Ma progression ; bug « chapitre suivant » corrigé ; serveurs Vite/uvicorn figés → redémarrés ; essai réel OK ; 151 tests backend + 3 frontend. **MVP terminé.**
+- **2026-12-12** : phase 14 partie B — ASSISTments téléchargé (259 399 réponses, 4 163 élèves après nettoyage) ; variables partagées entraînement/application (test d'identité) ; LR AUC 0,715, **RF AUC 0,723**, règle 0,656 ; RF intégré (`ml_success_probability`, colonne « Prochaine question (IA) ») ; 160 tests backend + 3 frontend.
+- **2026-12-12** : phase 14 partie A — jeu de test écrit à la main (90), jeu d'entraînement généré par LLM (498), règles (bug d'apostrophe corrigé) 0,912, SVM 0,854, règles d'abord + ML 0,931 → + salutations 0,944 ; mode small_talk ; intention dans le chat ; serveurs en scrutation ; 179 tests backend. **Phase 14 terminée.**
+- **2026-12-12** : phase 15 — PyTorch CPU + sentence-transformers ; e5 local (LocalEmbeddingProvider) ; métriques de recherche (5 tests) ; jeu de test de recherche (40) ; RAG : TF-IDF 0,587 / e5 0,660 / NVIDIA 0,844 / rerankers 0,810 et 0,845 (MRR) → reranker non intégré ; intentions : e5 + LR 0,899, CamemBERT affiné (2 essais : sous-apprentissage, puis 10 époques) 0,850 ; 184 tests backend + 3 frontend.
+- **2026-12-12** : phase 15 validée par l'étudiant. Phase 16.1 — base de test séparée `tutor_db_test` (création + migrations + seed au lancement de pytest, garde-fou sur le nom `_test`) ; 184 tests OK.
+- **2026-12-12** : phase 16 — base de test séparée ; intentions difficiles F1 0,828 ; évaluation RAG de bout en bout (60 messages) → 3 défauts corrigés (seuil 0,30, bavardage limité aux règles, refus hors domaine imposé par le code) : bon mode 0,733 → 0,917, 0 citation inventée ; Playwright 7 tests ; grille de correction humaine à l'aveugle prête (24 copies) ; 190 tests backend + 3 Vitest + 7 e2e.
+- **2026-12-12** : phase 16 validée. Phase 17 — anti-force brute (429), en-têtes de sécurité, /docs coupé en production, pip-audit + npm audit (setuptools mis à jour → 0 vulnérabilité), scripts.reset_password, React.lazy (JS 942 → 335 Ko), décision sur le stockage du jeton ; 197 tests backend + 3 Vitest + 7 e2e.

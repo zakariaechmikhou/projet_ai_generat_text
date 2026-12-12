@@ -228,3 +228,14 @@ def test_progress_is_private(client):
     assert client.get("/api/progress", headers=h2).json()["attempts"] == 0
     assert client.get("/api/recommendations", headers=h2).json() == []
     assert client.post(f"/api/recommendations/{rec_id}/done", headers=h2).status_code == 404
+
+
+# ----- Phase 14 : intention dans le chat -----
+
+def test_chat_returns_and_stores_intent(client, db):
+    from app.models import Message
+    h = register_and_login(client)
+    r = client.post("/api/chat", json={"message": "c'est quoi une classe python ?"}, headers=h).json()
+    assert r["intent"] == "CONCEPT_DEFINITION" and r["intent_method"] == "rules" and r["mode"] == "grounded"
+    stored = db.scalar(select(Message).where(Message.content == "c'est quoi une classe python ?"))
+    assert stored.intent == "CONCEPT_DEFINITION"

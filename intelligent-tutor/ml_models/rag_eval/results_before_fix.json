@@ -1,0 +1,1042 @@
+{
+  "date": "2026-12-12T13:36:30+00:00",
+  "model": null,
+  "results": {
+    "n": 60,
+    "mode_accuracy": 0.733,
+    "mode_accuracy_by_expected": {
+      "grounded": 0.75,
+      "out_of_scope": 0.667,
+      "small_talk": 0.8
+    },
+    "confusion": {
+      "grounded -> grounded": 30,
+      "grounded -> out_of_scope": 10,
+      "out_of_scope -> out_of_scope": 10,
+      "out_of_scope -> small_talk": 5,
+      "small_talk -> out_of_scope": 1,
+      "small_talk -> small_talk": 4
+    },
+    "grounded_with_citation": 1.0,
+    "cited_source_precision": 0.571,
+    "answers_citing_a_relevant_section": 0.967,
+    "mean_sources_cited": 1.87,
+    "answers_with_invented_citations": 0,
+    "citations_in_non_grounded": 0,
+    "latency_s_median": 3.0545,
+    "tokens_total": 59310
+  },
+  "rows": [
+    {
+      "question": "pourquoi mon programme me dit IndentationError",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4749,
+      "cited": [
+        "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+      ],
+      "relevant": [
+        "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1242,
+      "total_s": 4.81,
+      "answer": "**Réponse directe:**\nVotre programme affiche un `IndentationError` car Python détecte un problème de mise en forme (indentation) dans votre code, le plus souvent un mélange d'espaces et de tabulations, ou un bloc mal aligné suite à une instruction `if`, `for` ou `while`.\n\n**Explication détaillée (selon l'extrait [1]):**\nL'extrait [1] liste les erreurs fréquentes des débutants. L'`IndentationError` survient spécifiquement lorsque:\n1. Il y a un **mélange d'espaces et de tabulations** pour indentifier le code.\n2. Un bloc est **mal indenté** après une instruction de contrôle comme `if`, `for` ou `while`.\n\nEn Python, l'indentation n'est pas seulement une question de style, c'est une **obligation syntaxique** qui définit la structure du programme. Si l'espacement n'est pas cohérent, Python ne peut pas déterminer quelles lignes appartiennent au même bloc, ce qui provoque l'erreur.\n\n**Exemple concret:**\nSi vous écrivez:\n```python\nif True:\nprint(\"Bonjour\")  # Erreur : cette ligne n'est pas indentée\n```\nPython élèvera un `IndentationError` car `print(\"Bonjour\")` n'est pas correctement indenté par rapport à `if True:`.\n\n**Conseil de dépannage:**\nVérifiez visuellement vos lignes après `if`, `for` ou `while`: assurez-vous que toutes les lignes du bloc commencent au même niveau d'espaces (ou de tabulations), et n'utilisez pas les deux à la fois dans le même fichier."
+    },
+    {
+      "question": "comment répéter une instruction plusieurs fois en python",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": 0.3456,
+      "cited": [],
+      "relevant": [
+        "python/01-introduction-python.md#Boucles"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 387,
+      "total_s": 2.351,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nEn Python, on utilise principalement la boucle `for` ou la fonction `range()` pour répéter une instruction plusieurs fois. Par exemple, `for i in range(5):` exécute le code indenté cinq fois. D'autres structures comme `while` permettent de répéter tant qu'une condition est vraie. Notez que ces concepts ne figurent pas dans les cours fournis, mais ils constituent des bases fondamentales de la programmation en Python."
+    },
+    {
+      "question": "quelle différence entre = et == ?",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.3938,
+      "cited": [
+        "python/01-introduction-python.md#Opérateurs",
+        "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+        "python/01-introduction-python.md#Variables et affectation"
+      ],
+      "relevant": [
+        "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+        "python/01-introduction-python.md#Opérateurs"
+      ],
+      "n_cited_relevant": 2,
+      "invalid_citations": [],
+      "tokens": 1560,
+      "total_s": 3.153,
+      "answer": "La différence fondamentale entre `=` et `==` réside dans leur rôle: l'un sert à **créer** ou modifier une variable, l'autre à **tester** une condition.\n\nD'après l'extrait [4], l'opérateur `=` est l'opérateur d'**affectation**: il permet de stocker une valeur dans une variable. Par exemple, `age = 21` crée la variable `age` et lui associe la valeur 21.\n\nÀ l'inverse, d'après l'extrait [1], l'opérateur `==` est un **opérateur de comparaison**: il teste si deux valeurs sont égales et renvoie un booléen (True ou False). Dans une condition comme `note >= 10 and note <= 20`, on utilise `==` pour comparer.\n\n**Exemple concret:**\n- `x = 5` affecte la valeur 5 à `x` (pas de retour affiché).\n- `x == 5` teste si `x` vaut 5; si c'est le cas, cela renvoie `True` [1].\n\n**Erreur fréquente:** confondre les deux dans une condition, comme écrire `if x = 5:` au lieu de `if x == 5:`, ce qui provoque une erreur de syntaxe [2]."
+    },
+    {
+      "question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.6167,
+      "cited": [
+        "python/02-types-structures.md#Mutabilité et références"
+      ],
+      "relevant": [
+        "python/02-types-structures.md#Mutabilité et références"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1894,
+      "total_s": 5.785,
+      "answer": "C'est une excellente question qui touche au cœur du fonctionnement des références en Python.\n\n**Réponse directe:**\nParce qu'en Python, une variable n'est pas la \"valeur\" elle-même, mais un **nom qui référence (point vers) un objet**. Quand vous écrivez `b = a`, vous ne créez pas une nouvelle liste, vous indiquez simplement que `b` pointe vers la **même liste** que `a` en mémoire. C'est pourquoi modifier `b` modifie aussi `a`: ce sont deux noms pour le même objet.\n\n**Explication détaillée:**\nD'après l'extrait [1], \"deux variables peuvent référencer la **même** liste.\" L'exemple de code le montre clairement:\n\n```python\na = [1, 2, 3]\nb = a          # b référence la même liste que a\nb.append(4)\nprint(a)       # [1, 2, 3, 4] : a est aussi modifiée !\n```\n\nIci, `b.append(4)` modifie la liste en mémoire, et comme `a` référence cette même liste, on voit le changement lorsqu'on affiche `a`.\n\n**Comment obtenir une copie indépendante?**\nSi vous voulez que modifier la nouvelle liste n'affecte pas l'originale, il faut créer une copie réelle. L'extrait [1] propose plusieurs méthodes:\n*   `a.copy()` ou `list(a)`: crée une nouvelle liste contenant les mêmes éléments.\n*   `a[:]`: utilise le slicing pour créer une copie.\n\n**Exemple avec une copie indépendante:**\n\n```python\na = [1, 2, 3]\nb = a.copy()   # On crée une copie indépendante de a\nb.append(4)\nprint(a)       # [1, 2, 3] : a n'est pas modifié\nprint(b)       # [1, 2, 3, 4]\n```\n\n**Attention aux structures imbriquées:**\nSi votre liste contient d'autres listes (structure imbriquée), `a.copy()` ne suffit pas; il faut utiliser `copy.deepcopy()` pour copier récursivement tous les éléments.\n\n**En résumé:** Pour éviter que l'original ne change, ne faites pas `b = a`, mais `b = a.copy()` (ou `list(a)` ou `a[:]`)."
+    },
+    {
+      "question": "comment éviter une KeyError quand une clé n'existe pas",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4686,
+      "cited": [
+        "python/02-types-structures.md#Erreurs fréquentes",
+        "python/02-types-structures.md#Dictionnaires"
+      ],
+      "relevant": [
+        "python/02-types-structures.md#Dictionnaires"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1288,
+      "total_s": 2.945,
+      "answer": "Voici une réponse directe suivie d'une explication détaillée:\n\n**Réponse directe:**\nPour éviter une `KeyError` lorsqu'une clé n'existe pas, utilisez la méthode `.get()` ou vérifiez la présence de la clé avec le opérateur `in`.\n\n**Explication détaillée:**\nD'après l'extrait [2], accéder à une clé absente avec `d[cle]` provoque une `KeyError`. La méthode `get()` est conçue pour gérer ce cas de figure: elle renvoie une valeur par défaut spécifiée à la place de lever une erreur.\n\n**Exemple issu des extraits:**\n```python\netudiant.get(\"email\", \"inconnu\")   # Renvoie 'inconnu' au lieu de lever une KeyError\n```\n\n**Autre méthode préventive:**\nVous pouvez aussi tester la présence de la clé avant tout accès, comme suggéré dans l'extrait [1]: `if cle in d: ...`. Cela permet d'agir différemment selon que la clé existe ou non.\n\n**Sources:** [2], [1]"
+    },
+    {
+      "question": "écrire une liste des carrés en une seule ligne",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "COURSE_SUMMARY",
+      "best_score": 0.3224,
+      "cited": [],
+      "relevant": [
+        "python/02-types-structures.md#Compréhensions"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 437,
+      "total_s": 1.858,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nBien que cette question ne provienne pas des cours officiels, elle touche à la programmation Python, un domaine clé de mon expertise. En Python, on peut générer une liste des carrés en une seule ligne en utilisant une compréhension de liste (list comprehension). Par exemple, pour obtenir les carrés des nombres de 1 à 10, on écrirait: `[x**2 for x in range(1, 11)]`. Cette syntaxe est concise et idiomatique en Python. N'hésitez pas à l'adapter en modifiant la plage `range()` selon vos besoins. Vérifiez toujours la syntaxe dans votre environnement de développement."
+    },
+    {
+      "question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.424,
+      "cited": [
+        "python/03-fonctions-modules.md#Paramètres et arguments"
+      ],
+      "relevant": [
+        "python/03-fonctions-modules.md#Paramètres et arguments"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1288,
+      "total_s": 5.239,
+      "answer": "C'est une excellente question qui touche à un piège classique en Python.\n\nLa réponse courte est: **parce que la valeur par défaut n'est créée qu'une seule fois, au moment où la fonction est définie, et non à chaque fois que la fonction est appelée.**\n\nVoici ce qui se passe concrètement, selon l'extrait [1]:\n\n1. **Création unique**: Lorsque Python définit la fonction `def ajouter(x, liste=[])`, il crée la liste vide `[]` une seule fois et l'associe au paramètre `liste`.\n2. **Partage entre les appels**: Comme cette liste existe en mémoire dès la définition de la fonction, chaque appel ultérieur qui n'envoie pas d'argument pour `liste` utilisera **la même instance** de liste.\n3. **Effet de bord persistant**: Si un appel modifie cette liste (par exemple avec `.append()`), la modification persiste pour tous les appels suivants.\n\n**Exemple concret (tiré de l'extrait [1])**:\n\n```python\ndef ajouter_au_piège(x, liste=[]):  # Mauvaise pratique\n    liste.append(x)\n    return liste\n\nprint(ajouter_au_piège(1))  # Retourne [1]\nprint(ajouter_au_piège(2))  # Retourne [1, 2] ⚠️ (la liste a \"mémorisé\" le 1)\nprint(ajouter_au_piège(3))  # Retourne [1, 2, 3] ⚠️ (toujours la même liste)\n```\n\nIci, la deuxième et troisième affichent `[1, 2]` et `[1, 2, 3]` au lieu de `[2]` et `[3]`, ce qui est presque certainement pas l'intention de l'utilisateur.\n\n**La solution recommandée (toujours selon l'extrait [1])**:\n\nUtiliser `None` comme valeur par défaut, puis initialiser la liste à l'intérieur de la fonction:\n\n```python\ndef ajouter(x, liste=None):  # Bonne pratique\n    if liste is None:\n        liste = []\n    liste.append(x)\n    return liste\n\nprint(ajouter(1))  # Retourne [1]\nprint(ajouter(2))  # Retourne [2] ✅ (liste neuve à chaque appel)\nprint(ajouter(3))  # Retourne [3] ✅\n```\n\nC'est pourquoi l'extrait insiste sur le fait que les paramètres avec valeur par défaut doivent être placés après les autres, et pourquoi `None` est le choix sûr pour les objets modifiables."
+    },
+    {
+      "question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": 0.3182,
+      "cited": [],
+      "relevant": [
+        "python/03-fonctions-modules.md#Récursivité"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 424,
+      "total_s": 1.549,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nUne fonction qui s'appelle elle-même s'appelle une fonction récursive. Le point crucial à surveiller est la **condition d'arrêt** (ou cas de base): sans elle, la fonction s'exécutera indéfiniment et provoquera une erreur de dépassement de pile (stack overflow). De plus, chaque appel récursif ajoute une nouvelle frame dans la pile mémoire, ce qui peut être moins efficace qu'une boucle itérative en termes de consommation de ressources. Il est donc essentiel de s'assurer que la fonction finit par atteindre un cas de base pour terminer l'exécution."
+    },
+    {
+      "question": "à quoi sert self dans une classe",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4813,
+      "cited": [
+        "python/04-poo.md#Constructeur, self et attributs",
+        "python/04-poo.md#Méthodes spéciales"
+      ],
+      "relevant": [
+        "python/04-poo.md#Constructeur, self et attributs"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 2002,
+      "total_s": 11.503,
+      "answer": "**Réponse directe:**\n\n`self` sert à désigner l'objet courant (l'instance en cours de création ou d'utilisation) au sein d'une méthode d'une classe. Il permet d'accéder aux attributs de cet objet spécifique et de lier la méthode à l'instance.\n\n**Explication progressive:**\n\n1. **Le rôle de `self` dans la définition**: Lorsqu'on définit une méthode à l'intérieur d'une classe, le premier paramètre doit s'appeler `self` par convention. C'est Python qui transmettra automatiquement l'objet qui appelle la méthode. Sans `self`, la méthode ne sait pas sur quel objet elle doit travailler.\n\n2. **L'exemple de la création**: Dans l'extrait [1], la méthode `__init__` utilise `self.nom = nom`. Cela signifie: \"créer un attribut nommé `nom` sur l'objet en cours de création\". Sans le `self.` devant `nom`, Python créerait une variable locale qui disparaîtrait à la fin de la méthode, et l'objet n'aurait pas cet attribut.\n\n3. **L'exemple de l'appel**: Toujours dans [1], quand on fait `a.ecole`, Python transmet automatiquement `a` comme valeur de `self`. Si la méthode n'avait pas de paramètre `self`, Python élèverait une erreur (`TypeError`) car elle recevrait le nombre de arguments incorrect.\n\n4. **Différence entre attribut de classe et attribut d'instance**: Comme vu dans [1], `ecole = \"EMSI\"` est un attribut de classe (partagé par `a` et `b`), tandis que `self.nom = nom` crée un attribut d'instance (unique à chaque objet). Le `self` est ce qui permet de distinguer l'attribut de l'instance de celui de la classe.\n\n**Exemple concret (d'après [5]):**\n\n```python\nclass Etudiant:\n    def __init__(self, nom, moyenne):\n        self.nom, self.moyenne = nom, moyenne  # self lie la valeur à l'objet\n\n    def __str__(self):\n        return f\"{self.nom} ({self.moyenne}/20)\"  # self permet d'afficher les infos de l'objet\n\ne1 = Etudiant(\"Sara\", 16)\ne2 = Etudiant(\"Ali\", 12)\nprint(e1)  # Affiche : Sara (16/20)  <-- grace à self dans __str__\nprint(e2)  # Affiche : Ali (12/20)\n```\n\n**En résumé:** `self` est le lien entre la méthode et l'objet qui l'appelle. C'est la \"référence\" qui permet à l'objet de stocker ses propres données et d'agir sur elles."
+    },
+    {
+      "question": "comment une classe enfant réutilise le code de la classe mère",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4565,
+      "cited": [
+        "python/04-poo.md#Héritage"
+      ],
+      "relevant": [
+        "python/04-poo.md#Héritage"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1960,
+      "total_s": 6.158,
+      "answer": "Voici une réponse directe, suivie d'une explication détaillée et d'un exemple:\n\n**Réponse directe:**\nUne classe enfant réutilise le code de la classe mère principalement grâce au mot-clé `super()`, qui permet d'appeler les méthodes ou le constructeur (`__init__`) de la classe parente. Cela évite de réécrire le code commun.\n\n**Explication détaillée:**\nSelon l'extrait [1], l'héritage permet à une classe enfant (sous-classe) de \"reprendre les attributs et méthodes d'une classe parente\". Le mécanisme clé pour cette réutilisation est l'utilisation de `super()`:\n\n1.  **Dans le constructeur (`__init__`):** Lorsqu'on crée la classe enfant, on peut appeler `super().__init__(nom)`. Cela exécute le code initialisant les attributs de la classe parente avant d'initialiser ceux propres à l'enfant. C'est ce qui est démontré dans l'exemple avec `Etudiant(Personne)`.\n2.  **Dans les méthodes:** Si la classe enfant veut modifier le comportement d'une méthode existante dans la parente, elle peut redéfinir (override) la méthode, mais tout en appelant `super().methode()` pour conserver une partie du comportement initial. L'extrait montre cet override avec la méthode `presenter`.\n\n**Exemple issu des extraits:**\nL'extrait [1] fournit un exemple classique:\n\n```python\nclass Personne:\n    def __init__(self, nom):\n        self.nom = nom\n\nclass Etudiant(Personne):  # Etudiant hérite de Personne\n    def __init__(self, nom, filiere):\n        super().__init__(nom)  # Appel du constructeur de Personne\n        self.filiere = filiere\n```\nIci, `super().__init__(nom)` réutilise le code de la classe `Personne` pour initialiser l'attribut `self.nom`, permettant à `Etudiant` de se concentrer uniquement sur son attribut spécifique (`filiere`).\n\n**À retenir:** `super()` est le pont entre l'enfant et la mère; il respecte l'ordre de résolution des méthodes (MRO) mentionné en fin d'extrait [1], surtout dans le cas d'héritage multiple."
+    },
+    {
+      "question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.5079,
+      "cited": [
+        "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+        "python/05-fichiers-exceptions.md#Ouvrir un fichier"
+      ],
+      "relevant": [
+        "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1592,
+      "total_s": 4.73,
+      "answer": "La réponse directe est: **Utilisez toujours l'instruction `with`** lors de la manipulation de fichiers.\n\nC'est la méthode recommandée car elle garantit le fermeture du fichier de manière automatique et fiable.\n\nVoici les détails pour comprendre pourquoi c'est indispensable:\n\n1.  **Fermeture automatique**: L'instruction `with` s'assure que le fichier est fermé à la fin du bloc d'instructions, même si une erreur (exception) survient à l'intérieur. Vous n'avez pas besoin d'écrire manuellement `f.close()`.\n2.  **Sécurité en cas d'erreur**: Sans `with`, si une erreur survient avant d'atteindre la ligne `f.close()`, le fichier resterait ouvert. Cela peut entraîner la perte de données non enregistrées ou bloquer le système (limite du nombre de fichiers ouverts).\n\n**Exemple concret:**\n\nAvec `with` (recommandé):\n```python\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    contenu = f.read()\n# Le fichier est fermé automatiquement ici, même si une erreur survient dans la ligne ci-dessus\n```\n\nSans `with` (risqué):\n```python\nf = open(\"notes.txt\", encoding=\"utf-8\")\ncontenu = f.read()\nf.close()  # Si une erreur survient avant cette ligne, le fichier reste ouvert !\n```\n\n**Source:** [1] (Fichiers et gestion des exceptions > Le gestionnaire de contexte with) et [4] (Fichiers et gestion des exceptions > Ouvrir un fichier)."
+    },
+    {
+      "question": "attraper une erreur de division par zéro",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4686,
+      "cited": [
+        "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+      ],
+      "relevant": [
+        "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1466,
+      "total_s": 6.083,
+      "answer": "Voici la réponse directe à ta question, suivie d'une explication détaillée basée sur les extraits fournis.\n\n**Réponse directe:**\nPour attraper une erreur de division par zéro, tu dois utiliser un bloc `except` ciblant spécifiquement le type `ZeroDivisionError`. C'est le mécanisme décrit dans l'extrait [1].\n\n**Explication détaillée:**\nDans la structure `try...except`, le bloc `try` contient le code risqué (ici, la division), et le bloc `except` précise quelle exception gérer. L'extrait [1] montre explicitement que `ZeroDivisionError` est l'exception levée lorsqu'on divise par zéro.\n\nVoici le code correspondant:\n\n```python\ntry:\n    resultat = 100 / note\nexcept ZeroDivisionError:\n    print(\"Erreur : on ne peut pas diviser par zéro.\")\n```\n\n**Points importants à retenir:**\n*   **Précision:** L'extrait [1] insiste sur la bonne pratique de capturer des exceptions **précises**. C'est pourquoi on utilise `ZeroDivisionError` et non une exception générique.\n*   **Plusieurs exceptions:** Tu peux avoir plusieurs blocs `except` pour gérer différents cas (par exemple, à la fois les erreurs de division par zéro et les erreurs de saisie incorrecte), et ils sont testés dans l'ordre.\n*   **Exemple complet:** L'extrait [1] fournit un exemple complet où `note` vient d'une saisie utilisateur. Il gère à la fois le cas où l'utilisateur tape du texte ( `ValueError` ) et le cas où il tape `0` ( `ZeroDivisionError` ).\n\n**Sources:**\n*   Gestion du bloc `except` pour `ZeroDivisionError`: [1]\n*   Structure `try...except` et bonnes pratiques: [1]"
+    },
+    {
+      "question": "quelle est la différence entre apprentissage supervisé et non supervisé",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.6056,
+      "cited": [
+        "machine-learning/01-introduction-ml.md#Les types d'apprentissage",
+        "machine-learning/01-introduction-ml.md#Résumé",
+        "machine-learning/05-non-supervise.md#Principe de l'apprentissage non supervisé",
+        "machine-learning/05-non-supervise.md#Résumé"
+      ],
+      "relevant": [
+        "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1584,
+      "total_s": 3.814,
+      "answer": "La différence fondamentale réside dans la présence ou non de la **réponse attendue** (le *label*) dans les données d'entraînement.\n\nVoici comment s'articule cette distinction selon les extraits de cours:\n\n**1. Apprentissage supervisé [1][2]**\n- Les données d'entraînement contiennent la réponse attendue (le label).\n- Le modèle apprend la relation entre les entrées (features) et la sortie (cible).\n- **Exemples concrets**:\n  - *Régression*: prédire une valeur numérique continue (ex.: prix d'un appartement).\n  - *Classification*: prédire une catégorie (ex.: un email est-il un spam?).\n\n**2. Apprentissage non supervisé [3][4]**\n- Les données n'ont **pas de label**: il n'y a pas de \"bonne réponse\" à prédire.\n- L'objectif est de **découvrir des structures** cachées dans les données par soi-même.\n- **Principales tâches**:\n  - *Clustering*: regrouper des éléments similaires (ex.: segmenter des clients selon leurs comportements).\n  - *Réduction de dimension*: résumer des données à nombreuses variables (ex.: ACP).\n  - *Détection d'anomalies*: repérer les observations qui s'écartent des autres (ex.: fraudes).\n\n**En résumé [2]:**\n- Apprentissage supervisé = on connaît la réponse, on apprend à la prédire.\n- Apprentissage non supervisé = on ne connaît pas la réponse, on cherche à comprendre la structure des données.\n\n*Note importante: L'évaluation est plus difficile en non supervisé car il n'y a pas de vérité de référence, contrairement au supervisé où l'on peut comparer la prédiction à la réponse connue.*"
+    },
+    {
+      "question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "ANSWER_CORRECTION",
+      "best_score": 0.485,
+      "cited": [
+        "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+      ],
+      "relevant": [
+        "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+        "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1865,
+      "total_s": 5.281,
+      "answer": "D'après les extraits fournis, ton modèle souffre de **surapprentissage** (overfitting).\n\nVoici l'explication progressive:\n\n1.  **Le symptôme**: Tu as 99% d'erreur sur l'entraînement et 60% sur le test. Selon le tableau de l'extrait [4], quand l'erreur d'entraînement est \"Très faible\" (proche de 0%, donc 99% de précision) et l'erreur de test \"Élevée\", c'est la définition du surapprentissage.\n\n2.  **La cause**: Comme l'explique l'extrait [4], cela arrive quand le modèle est **\"trop complexe\"**: il apprend par cœur les données d'entraînement, y compris leur bruit, au lieu d'apprendre la règle générale. Il est excellent sur l'entraînement mais mauvais sur de nouvelles données (le test).\n\n3.  **Le mécanisme**: L'extrait [4] mentionne le **compromis biais-variance**. Ici, ton modèle a une **variance élevée**, ce qui signifie qu'il est très sensible aux particularités des données d'entraînement (il \"mémorise\" au lieu de \"comprendre\").\n\n4.  **Les solutions possibles** (toujours selon l'extrait [4]):\n    *   **Ajouter des données**: Un plus grand jeu d'entraînement aide le modèle à généraliser.\n    *   **Simplifier le modèle**: Réduire la complexité (par exemple, diminuer la profondeur d'un arbre de décision).\n    *   **Régularisation**: Appliquer une pénalité pour complexité (non détaillée dans les extraits mais mentionnée comme solution).\n    *   **Validation croisée**: Pour avoir une estimation plus fiable de la performance.\n\n**Exemple concret** (non présent dans les extraits mais illustratif): Imagine un modèle de reconnaissance d'images entraîné uniquement sur des photos de chats prises en plein jour. Si tu testes sur des chats de nuit, le modèle peut avoir 100% de réussite sur les photos d'entraînement (il a mémorisé l'éclairage) mais échouer sur les nouvelles photos (surapprentissage aux conditions d'éclairage).\n\n**En résumé**: Ton modèle a besoin de être \"simplifié\" ou entraîné avec plus de données pour ne plus mémoriser le bruit et commencer à généraliser."
+    },
+    {
+      "question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [
+        "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 419,
+      "total_s": 1.718,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nEn apprentissage automatique, on garde souvent un jeu de données de test (test set) séparé pour l'évaluation finale du modèle. Cette pratique permet d'évaluer les performances du modèle sur des données qu'il n'a jamais vues pendant l'entraînement, ce qui donne une estimation plus réaliste de sa capacité à généraliser à de nouveaux cas. Il est crucial de ne pas utiliser ces données pour choisir les hyperparamètres ou ajuster le modèle, sous peine de surapprentissage (overfitting) et de résultats optimistes mais non représentatifs de la réalité."
+    },
+    {
+      "question": "que se passe-t-il si le pas d'apprentissage est trop grand",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "CONCEPT_DEFINITION",
+      "best_score": 0.4251,
+      "cited": [
+        "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+        "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+        "machine-learning/02-regression.md#Descente de gradient"
+      ],
+      "relevant": [
+        "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+        "machine-learning/02-regression.md#Descente de gradient"
+      ],
+      "n_cited_relevant": 2,
+      "invalid_citations": [],
+      "tokens": 1414,
+      "total_s": 4.732,
+      "answer": "Si le taux d'apprentissage (learning rate) est trop grand, la descente de gradient ne converge pas vers le minimum global, mais **diverge** ou **oscille** autour du minimum.\n\nVoici ce qui se passe concrètement, selon les extraits fournis:\n\n1. **Divergence de la perte**: La perte (loss) augmente au lieu de diminuer, et peut finir par devenir `NaN` (Not a Number), rendant l'entraînement impossible [1].\n2. **Oscillations**: Les paramètres du modèle sautent d'un côté à l'autre du minimum sans jamais s'installer, ce qui se traduit par une perte qui ne cesse plus de varier [1][3].\n3. **Pas trop grands**: L'algorithme fait des pas trop importants dans la direction de descente, ce qui empêche la stabilisation des poids [3].\n\n**Exemple concret**:\nImaginez que vous essayez de descendre dans une vallée pour trouver le point le plus bas. Si le pas est trop grand, au lieu d'atterrir au fond de la vallée, vous \"sautez\" par-dessus et atterrissez de l'autre côté, puis vous rebondissez à nouveau, sans jamais pouvoir vous stabiliser au point le plus bas.\n\n**Conseil de diagnostic**:\nSi vous observez que la courbe de perte monte rapidement ou devient `NaN`, c'est le signe que le taux d'apprentissage est trop élevé. Dans ce cas, il faut le réduire (par exemple diviser par 2 ou par 10) et réessayer [1][2]."
+    },
+    {
+      "question": "Lasso peut-il mettre des coefficients exactement à zéro ?",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "OTHER",
+      "best_score": 0.4099,
+      "cited": [
+        "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+      ],
+      "relevant": [
+        "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1009,
+      "total_s": 3.292,
+      "answer": "Oui, c'est bien la particularité principale du Lasso par rapport au Ridge.\n\nD'après l'extrait [1], la formule du Lasso est:\n> coût = MSE + λ Σ |wⱼ|\n\nEt il est précisé qu'elle peut **\"mettre certains coefficients exactement à zéro\"**, ce qui revient à faire une **sélection de variables**.\n\nCela signifie que, grâce à la pénalité L1 (valeur absolue), le Lasso peut conduire certains coefficients à la valeur nulle exacte. Les variables correspondantes sont alors éliminées du modèle, ce qui en fait un outil intéressant pour la sélection de features.\n\nÀ titre de comparaison, l'extrait [1] précise que le Ridge (L2, avec la pénalité Σ wⱼ²) **\"réduit tous les coefficients vers zéro sans les annuler\"**. Il ne peut donc pas mettre de coefficients exactement à zéro.\n\n**Exemple concret** (non issu du contexte): Si vous avez 10 variables d'entrée dont seulement 3 sont vraiment pertinentes, le Lasso pourra mettre les 7 autres coefficients exactement à zéro, ne gardant que les 3 utiles. Cela simplifie l'interprétation du modèle et réduit le risque de surapprentissage.\n\n**Source**: [1]"
+    },
+    {
+      "question": "comment mesurer l'erreur d'une prédiction de prix",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4113,
+      "cited": [
+        "machine-learning/02-regression.md#Le problème de régression",
+        "machine-learning/02-regression.md#Métriques de régression",
+        "machine-learning/02-regression.md#Résumé"
+      ],
+      "relevant": [
+        "machine-learning/02-regression.md#Métriques de régression"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1604,
+      "total_s": 13.626,
+      "answer": "Pour mesurer l'erreur d'une prédiction de prix, on utilise des métriques de régression adaptées aux valeurs continues. Voici les principales options selon le contexte:\n\n**1. Erreur absolue moyenne (MAE)**\n- Formule: (1/n) Σ |yᵢ − ŷᵢ|\n- Interprétation: Erreur moyenne dans l'unité du prix (ex: euros). Elle est peu sensible aux valeurs extrêmes.\n\n**2. Racine carrée de l'erreur quadratique moyenne (RMSE)**\n- Formule: √MSE = √[(1/n) Σ (yᵢ − ŷᵢ)²]\n- Interprétation: Dans l'unité du prix, mais elle pénalise fortement les grandes erreurs. C'est souvent le choix par défaut pour les problèmes de prix.\n\n**3. Coefficient de détermination (R²)**\n- Formule: 1 − Σ(yᵢ − ŷᵢ)² / Σ(yᵢ − ȳ)²\n- Interprétation: Part de la variance des prix expliquée par le modèle. R² = 1 pour un modèle parfait, R² = 0 pour un modèle qui ne fait que prédire la moyenne des prix, et R² peut être négatif si le modèle est pire que la moyenne.\n\n**Exemple concret (code Python):**\n```python\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\nmae = mean_absolute_error(y_test, y_pred)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\n```\n\n**Choix du critère:**\n- Si vous voulez une erreur interprétable directement en euros → **MAE**\n- Si les grosses erreurs sont particulièrement coûteuses → **RMSE**\n- Pour comprendre la qualité globale du modèle → **R²**\n\n[1] [2] [3]"
+    },
+    {
+      "question": "la sigmoïde sert à quoi dans la régression logistique",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.632,
+      "cited": [
+        "machine-learning/03-classification.md#Régression logistique"
+      ],
+      "relevant": [
+        "machine-learning/03-classification.md#Régression logistique"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1928,
+      "total_s": 7.454,
+      "answer": "La sigmoïde sert à transformer la combinaison linéaire des variables en une **probabilité** comprise entre 0 et 1, ce qui permet d'effectuer une classification binaire.\n\nVoici les points clés:\n\n1.  **Transformation en probabilité**: L'algorithme calcule d'abord une valeur z (une combinaison linéaire des variables: $z = b + w_1x_1 + \\dots + w_px_p$). La sigmoïde $\\sigma(z) = \\frac{1}{1 + e^{-z}}$ transforme cette valeur en une probabilité $P(y = 1 | x)$ entre 0 et 1 [1].\n\n2.  **Seuil de décision**: Si la probabilité calculée est supérieure ou égale à 0,5 (soit $z \\ge 0$), on prédit la classe 1; sinon, on prédit la classe 0. L'ensemble des points où $z = 0$ forme la frontière de décision, qui est linéaire [1].\n\n3.  **Fonction non linéaire**: Bien que la régression logistique soit un modèle linéaire, l'ajout de la sigmoïde introduit une non-linéarité qui permet de modéliser des frontières de décision non triviales, tout en restant interprétable [1].\n\n**Exemple**: Pour un modèle de détection d'e-mails indésirables, si la sigmoïde sort une probabilité de 0.85, on classera l'e-mail comme spam (classe 1). Si elle sort 0.12, ce ne sera pas du spam (classe 0) [1].\n\n[1] Source: Classification > Régression logistique"
+    },
+    {
+      "question": "j'ai 98% d'une classe et 2% de l'autre, comment faire",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4379,
+      "cited": [
+        "machine-learning/03-classification.md#Classes déséquilibrées"
+      ],
+      "relevant": [
+        "machine-learning/03-classification.md#Classes déséquilibrées"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 985,
+      "total_s": 5.96,
+      "answer": "Voici la démarche à suivre, basée sur les solutions proposées dans votre cours:\n\n1. **Ne pas utiliser l'exactitude**: Dans votre cas, un modèle qui prédit toujours \"normal\" aurait 98 % de réussite mais serait totalement inefficace pour détecter les fraudes. Il faut impérativement utiliser d'autres métriques comme la **précision**, le **rappel** ou le **F1-score** [1].\n\n2. **Pondérer les classes**: Vous pouvez activer le paramètre `class_weight=\"balanced\"` lors de l'entraînement de votre modèle (par exemple dans scikit-learn). Cela donne plus d'importance à la classe minoritaire (les fraudes) lors de la minimisation de la fonction de perte [1].\n\n3. **Rééchantillonner les données**:\n   - **Sur-échantillonner** la classe minoritaire (par exemple en utilisant des techniques comme SMOTE pour créer des données synthétiques) [1].\n   - **Sous-échantillonner** la classe majoritaire en supprimant des exemples aléatoires [1].\n   - **Important**: Ces opérations de rééchantillonnage ne doivent être effectuées **que sur le jeu d'entraînement**, jamais sur la totalité des données ou sur le jeu de test, afin d'obtenir une évaluation honnête des performances [1].\n\n4. **Ajuster le seuil de décision**: Vous pouvez modifier le seuil qui décide qu'une observation appartient à la classe \"fraude\" plutôt que \"normale\", en fonction du coût relatif des fausses positives et des fausses négatives [1].\n\n5. **Utiliser une séparation stratifiée**: Lorsque vous scindez vos données en entraînement et test (avec `train_test_split`), assurez-vous d'utiliser l'option `stratify=y` pour que la proportion de classes soit préservée dans les deux jeux [1].\n\n**Exemple concret**:\nSi vous entraînez un classificateur sans ces mesures, il déclarera presque tout \"normal\" et obtiendra 98 % de précision. En appliquant `class_weight=\"balanced\"` et en utilisant le score F1 pour choisir le meilleur modèle, vous forçerez l'algorithme à porter une attention particulière aux rares cas de fraude, augmentant ainsi votre capacité à les détecter."
+    },
+    {
+      "question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [
+        "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 421,
+      "total_s": 2.169,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nEn informatique et intelligence artificielle, une forêt d'arbres (ou Random Forest) fonctionne généralement mieux qu'un seul arbre de décision grâce au principe de l'ensemble (ensemble learning). En combinant de nombreux arbres de décision simples, le modèle réduit le risque de surapprentissage (overfitting) et améliore la précision en moyennant leurs prédictions. Cette approche permet également de gérer des données plus complexes et de capturer des motifs variés que pourrait manquer un seul arbre. Bien que cette explication soit générale, elle doit être vérifiée contre vos cours spécifiques ou des ressources complémentaires."
+    },
+    {
+      "question": "rater un malade c'est grave, quelle métrique regarder",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "OTHER",
+      "best_score": 0.3947,
+      "cited": [
+        "machine-learning/04-evaluation-modeles.md#Pourquoi évaluer rigoureusement ?"
+      ],
+      "relevant": [
+        "machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 642,
+      "total_s": 2.303,
+      "answer": "D'après l'extrait [1], pour répondre à cette situation où \"rater un malade c'est grave\", la métrique à privilégier est le **rappel**.\n\nVoici pourquoi, selon le contexte décrit:\n\n*   **Le rappel** mesure la proportion de véritables positifs correctement identifiés par le modèle. Dans le contexte médical, c'est crucial car il s'agit de s'assurer que le modèle ne \"rate\" aucun malade (éviter les faux négatifs).\n*   L'extrait précise explicitement: \"Pour un test de dépistage médical, rater un malade (faux négatif) est grave: on privilégie le **rappel**.\"\n\n**En résumé:** Si tu dois évaluer un modèle de dépistage médical où l'enjeu est de ne pas manquer de cas, tu dois regarder le **rappel** pour t'assurer que le modèle détecte le maximum de malades réels."
+    },
+    {
+      "question": "estimer la performance de façon plus fiable qu'avec un seul découpage",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [
+        "machine-learning/04-evaluation-modeles.md#Validation croisée"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 502,
+      "total_s": 2.649,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nBien que cette question ne provienne pas des cours officiels, elle touche à un concept fondamental de l'évaluation des modèles en Machine Learning. Pour estimer la performance de façon plus fiable qu'avec un seul découpage (train/test), on utilise généralement la **cross-validation** (validation croisée), et plus spécifiquement la **k-fold cross-validation**. Cette technique consiste à diviser le dataset en k sous-ensembles (ou \"plis\"). Le modèle est entraîné sur k-1 plis et testé sur le pli restant, ce processus étant répété k fois en faisant tourner le rôle du pli de test. La performance finale est alors la moyenne des résultats obtenus sur chaque itération. Cette méthode permet de réduire la variance liée au hasard du découpage initial et offre une estimation plus robuste de la capacité de généralisation du modèle, surtout lorsque la dataset est limitée. N'oubliez pas de vérifier l'application pratique de ces méthodes dans vos travaux."
+    },
+    {
+      "question": "comment choisir le k de kmeans",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.5666,
+      "cited": [
+        "machine-learning/05-non-supervise.md#Choisir le nombre de clusters",
+        "machine-learning/05-non-supervise.md#K-means",
+        "machine-learning/05-non-supervise.md#Erreurs fréquentes"
+      ],
+      "relevant": [
+        "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 2034,
+      "total_s": 7.317,
+      "answer": "Voici une réponse directe suivie d'une explication détaillée:\n\n**Choisir $k$ pour K-means se fait principalement par la méthode du \"coude\" sur l'inertie, complétée par le score de silhouette et une vérification de sensibilité métier.**\n\nVoici comment procéder étape par étape, en vous basant sur les extraits fournis:\n\n1.  **Méthode du coude (Extract [1] et [2])**: C'est la méthode la plus courante. Vous devez calculer l'inertie (somme des distances au carré vers le centroïde) pour une gamme de valeurs de $k$ (par exemple de 1 à 10). En traçant la courbe, vous cherchez le point où la diminution de l'inertie ralentit nettement, formant un \"coude\". C'est à partir de ce $k$ que vous vous arrêtez.\n    *   *Note importante:* L'inertie diminue toujours quand $k$ augmente, c'est pourquoi il faut regarder le ralentissement.\n\n2.  **Score de silhouette (Extract [1])**: Pour affiner votre choix, vous pouvez calculer le score de silhouette moyen pour chaque valeur de $k$. La formule est $s = (b - a) / \\max(a, b)$, où $a$ est la distance moyenne au sein du cluster et $b$ la distance moyenne au cluster voisin le plus proche.\n    *   Un score proche de 1 signifie que le point est bien assigné à son cluster.\n    *   On choisit le $k$ qui maximise cette silhouette moyenne globale.\n\n3.  **Sensibilité métier (Extract [1])**: Les méthodes statistiques (coude, silhouette) sont des aides, mais le choix final doit avoir un **sens métier**. Un $k$ choisi uniquement sur un graphique peut ne pas correspondre à une structure logique dans vos données réelles.\n\n4.  **Autres contraintes (Extract [2])**: Rappelez-vous que K-means suppose des clusters sphériques et de tailles comparables. Si vos données ne respectent pas cela, le choix de $k$ sera biaisé et vous devriez peut-être envisager DBSCAN (extrait [3]).\n\n**Exemple pratique:**\nImaginons que vous segmentiez des clients. Vous lancez la boucle Python de l'extrait [1] pour $k$ de 2 à 8. Vous observez que l'inertie chute fortement de $k=2$ à $k=4$, mais que la baisse devient très lente à partir de $k=5$. Le \"coude\" semble être à $k=4$. Vous vérifiez alors le score de silhouette: il est maximal à $k=4$ (0.62) et acceptable à $k=5$ (0.58). Si votre contexte métier dit que 4 segments de clients est un nombre gérable pour votre stratégie marketing, vous choisirez $k=4$.\n\n**Points de vigilance (Extract [3]):**\n*   Assurez-vous d'avoir normalisé vos données avant de lancer K-means, car l'algorithme est sensible à l'échelle des variables.\n*   N'utilisez jamais la méthode du coude seule sans vérifier la silhouette et le contexte du problème."
+    },
+    {
+      "question": "réduire le nombre de variables en gardant le maximum d'information",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "ANSWER_CORRECTION",
+      "best_score": 0.3235,
+      "cited": [],
+      "relevant": [
+        "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 451,
+      "total_s": 2.164,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nCette question relève du domaine de la réduction de la dimensionnalité en apprentissage automatique. La technique principale pour réduire le nombre de variables tout en conservant le maximum d'information s'appelle l'**analyse en composantes principales (PCA)**. Elle transforme les variables originales en un plus petit nombre de nouvelles variables (les composantes principales) qui sont des combinaisons linéaires des originales. L'objectif est de conserver la variance maximale des données dans ces nouvelles dimensions réduites. D'autres méthodes existent, comme la sélection de variables (feature selection) qui choisit un sous-ensemble des variables originales, ou les auto-encodeurs en deep learning pour les données non linéaires. Il est important de vérifier l'application spécifique avant de choisir la méthode la plus adaptée."
+    },
+    {
+      "question": "pourquoi un perceptron seul ne peut pas apprendre le XOR",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.6257,
+      "cited": [
+        "deep-learning/01-reseaux-neurones.md#Le perceptron",
+        "deep-learning/01-reseaux-neurones.md#Résumé"
+      ],
+      "relevant": [
+        "deep-learning/01-reseaux-neurones.md#Le perceptron"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1343,
+      "total_s": 4.442,
+      "answer": "**Réponse directe:** Un perceptron seul ne peut pas apprendre la fonction XOR car il est un classifieur linéaire, et les classes du XOR ne sont pas séparables par une droite (ou un plan) unique.\n\n**Explication détaillée:**\nD'après l'extrait [1], le perceptron utilise une fonction d'activation en marche (seuil) et ajuste ses poids pour classifier des données. Cependant, il a une **limite fondamentale**: il ne peut séparer que des classes **linéairement séparables**. Le problème XOR (exclusif) est l'exemple classique qui dépasse cette capacité. Pour le XOR, les points de classe 0 et de classe 1 ne peuvent pas être séparés par une seule droite droite. C'est pourquoi Minsky et Papert l'ont souligné en 1969.\n\n**Pourquoi empiler des couches résout le problème:**\nComme indiqué à l'extrait [2], la limite du perceptron simple a été surmontée en **empilant plusieurs couches** de neurones (créant ainsi un Multi-Layer Perceptron ou MLP). En ajoutant des couches cachées avec des fonctions d'activation non linéaires (comme ReLU, sigmoïde), le réseau peut apprendre des frontières de décision non linéaires complexes. Le XOR devient séparable lorsqu'on utilise au moins une couche cachée non linéaire.\n\n**Exemple simple:**\nImaginez deux cercles rouges (classe 0) et deux carrés bleus (classe 1) disposés comme les quatre sorties du XOR. Un perceptron ne peut tracer une seule ligne droite pour séparer les rouges des bleus. Mais avec deux couches (une couche cachée non linéaire), le réseau peut d'abord transformer l'espace pour que les rouges et les bleus deviennent séparables par une droite dans cet nouvel espace transformé.\n\n**Sources:**\n- [1] Limite fondamentale du perceptron: classes linéairement séparables\n- [2] Empilement de couches avec activations non linéaires pour dépasser la limite linéaire"
+    },
+    {
+      "question": "comment le réseau calcule les gradients de chaque poids",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.5212,
+      "cited": [
+        "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+      ],
+      "relevant": [
+        "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1963,
+      "total_s": 12.972,
+      "answer": "La réponse courte est que la rétropropagation calcule ces gradients en remontant le réseau de la sortie vers l'entrée, en appliquant la règle de dérivation en chaîne à chaque couche.\n\nVoici la procédure détaillée, étape par étape, basée sur les extraits fournis:\n\n1.  **Propagation avant** (extrait [2]): Le réseau calcule la sortie et la perte, en mémorisant les valeurs intermédiaires (les activations $a$ et les sommes pondérées $z$) de chaque couche. Ces valeurs mémorisées sont essentielles pour le calcul suivant.\n2.  **Calcul du gradient initial**: On commence par calculer le gradient de la perte par rapport à la sortie de la dernière couche.\n3.  **Propagation arrière (rétropropagation)** (extrait [2]): On propage ce gradient couche par couche vers l'entrée.\n    *   Pour une couche donnée, son gradient $\\partial L / \\partial w$ se calcule à partir du gradient de la couche suivante en utilisant la formule de la règle de dérivation en chaîne:\n        $$ \\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial a} \\cdot \\frac{\\partial a}{\\partial z} \\cdot \\frac{\\partial z}{\\partial w} $$\n    *   Comme l'explique l'extrait [2], cette méthode évite de refaire les mêmes calculs en réutilisant le gradient venant de la couche suivante.\n4.  **Obtention de tous les gradients** (extrait [2]): En un seul passage arrière, on obtient $\\partial L / \\partial w$ pour **chaque** poids du réseau. Le coût de ce calcul est comparable à celui d'une propagation avant.\n\n**Exemple simplifié:**\nImaginez un réseau avec une seule couche. Si la perte $L$ dépend du poids $w$, qui influence l'activation $a$, qui dépend elle-même de la somme $z$:\n$$ L \\rightarrow a \\rightarrow z \\rightarrow w $$\nLa rétropropagation utilise la chaîne: $\\partial L / \\partial w = (\\partial L / \\partial a) \\times (\\partial a / \\partial z) \\times (\\partial z / \\partial w)$. Elle commence par $\\partial L / \\partial a$ (facile à calculer depuis la perte) et remonte jusqu'à $\\partial z / \\partial w$ (qui est simplement l'entrée correspondante).\n\n**Source:** [2]"
+    },
+    {
+      "question": "Adam ou SGD lequel choisir",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "OTHER",
+      "best_score": 0.4206,
+      "cited": [
+        "deep-learning/02-retropropagation.md#Les optimiseurs"
+      ],
+      "relevant": [
+        "deep-learning/02-retropropagation.md#Les optimiseurs"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1179,
+      "total_s": 7.278,
+      "answer": "Pour choisir entre Adam et SGD, tout dépend de votre objectif et du comportement que vous souhaitez obtenir lors de l'entraînement.\n\n**Réponse directe:**\n- Choisissez **Adam** si vous voulez une convergence rapide, si vous avez peu de temps pour tester différents paramètres, ou si vous entraînez un modèle complexe (comme un Transformer). C'est le choix \"par défaut\" fiable.\n- Choisissez **SGD** (souvent avec momentum) si vous visez la meilleure performance finale sur la tâche, surtout pour les modèles de grande taille, et que vous avez le temps de peaufiner le taux d'apprentissage.\n\n**Développement:**\n\n1.  **Adam (Adaptive Moment Estimation) [1]:**\n    C'est l'optimiseur le plus populaire par défaut. Il combine deux avantages:\n    - Le **momentum** (comme SGD avec momentum) pour accélérer la descente dans les directions constantes.\n    - L'**adaptation du taux d'apprentissage** par paramètre (comme RMSProp), ce qui le rend insensible à l'échelle de vos gradients.\n    - **Avantage:** Il converge vite et fonctionne bien avec peu de réglages. La valeur courante du taux d'apprentissage (learning rate) est souvent fixée à 0,001.\n    - **Inconvénient:** Pour certains problèmes, il peut converger vers une solution qui n'est pas la globale optimale en termes de précision finale comparée à un SGD bien réglé.\n\n2.  **SGD (Stochastic Gradient Descent) [1]:**\n    C'est l'optimiseur \"classique\".\n    - La mise à jour de base est simple: $w \\leftarrow w - \\eta \\cdot g$.\n    - Il est **lent** dans les \"ravins\" (zones étroites et longues) de la fonction de perte, car les gradients peuvent varier fortement d'un mini-batch à l'autre.\n    - **SGD avec momentum [1]** résolve ce problème en accumulant une moyenne des gradients passés, agissant comme une bille qui prend de l'élan, ce qui accélère la convergence et amortit les oscillations.\n\n**Exemple pratique:**\nSi vous entraînez un modèle de langage (Transformer), **AdamW** (la variante d'Adam avec régularisation correcte [1]) est presque toujours préféré car il gère bien la régularisation des poids et nécessite peu de tuning. Si vous entraînez un modèle plus simple ou que vous cherchez à maximiser la précision finale en laissant tourner l'entraînement plus longtemps, le **SGD avec momentum** peut parfois surpasser Adam.\n\n**En résumé:** Commencez par **Adam** pour sa rapidité et sa facilité d'utilisation. Passez au **SGD** si vous avez besoin d'optimiser au maximum les performances finales et que vous êtes prêt à ajuster soigneusement votre learning rate."
+    },
+    {
+      "question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "ANSWER_CORRECTION",
+      "best_score": 0.4935,
+      "cited": [
+        "deep-learning/03-cnn.md#Le transfer learning",
+        "deep-learning/03-cnn.md#Erreurs fréquentes"
+      ],
+      "relevant": [
+        "deep-learning/03-cnn.md#Le transfer learning"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 2064,
+      "total_s": 8.544,
+      "answer": "Voici la démarche à suivre pour réutiliser un modèle pré-entraîné sur ImageNet pour vos propres images, en vous basant sur les extraits fournis:\n\n1. **Charger le modèle pré-entraîné**: Utilisez une architecture connue (par exemple ResNet18) et chargez ses poids ImageNet. C'est la première étape du *transfer learning* [1].\n\n2. **Adapter la dernière couche**: Remplacez la dernière couche du modèle (souvent une couche fully-connected `fc`) par une nouvelle couche adaptée à votre nombre de classes. Par exemple, si vous avez 5 classes, vous remplacez la tête par `nn.Linear(model.fc.in_features, 5)` [1].\n\n3. **Geler les premières couches**: Pour commencer, figez (ne modifiez pas) les poids des premières couches. Ces dernières ont appris à détecter des motifs génériques (formes, textures) qui restent utiles, peu importe la tâche [1].\n\n4. **Entraînez votre nouvelle tête**: Entraînez uniquement cette nouvelle couche adaptée à vos données [1].\n\n5. **Optionnel: Fine-tuning**: Si nécessaire, vous pouvez ensuite \"affiner\" (*fine-tuning*) quelques couches supérieures avec un taux d'apprentissage très faible.\n\n**Exemple de code** (d'après l'extrait [1]):\n```python\nfrom torchvision import models\nimport torch.nn as nn\n\nmodel = models.resnet18(weights=\"IMAGENET1K_V1\")\nfor p in model.parameters():\n    p.requires_grad = False                      # gel du réseau\nmodel.fc = nn.Linear(model.fc.in_features, 5)    # nouvelle tête pour 5 classes\n```\n\n**Points de vigilance** (d'après l'extrait [4]):\n*   N'oubliez pas de **normaliser vos images** en utilisant la même moyenne et le même écart-type que lors du pré-entraînement d'ImageNet, sinon les performances chuteront.\n*   Privilégiez toujours le *transfer learning* plutôt qu'entraîner un grand CNN de zéro avec peu de données [4]."
+    },
+    {
+      "question": "pourquoi le RNN oublie les mots du début d'une longue phrase",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4735,
+      "cited": [
+        "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+        "deep-learning/04-rnn-lstm.md#Résumé"
+      ],
+      "relevant": [
+        "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+        "deep-learning/04-rnn-lstm.md#Le LSTM"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1842,
+      "total_s": 3.96,
+      "answer": "La réponse directe est que le RNN simple souffre du problème des **gradients qui s'évanouissent** lors de la rétropropagation dans le temps (BPTT). [2]\n\nVoici la progression de l'explication:\n\n1. **Mécanisme de propagation**: Pour entraîner un RNN, on le déroule dans le temps, ce qui crée un réseau profond où les mêmes poids sont partagés à chaque pas de temps. Lorsque l'on calcule les gradients pour mettre à jour les poids, ces derniers doivent traverser de nombreuses étapes temporelles. [2]\n\n2. **L'effet de multiplication**: Sur de longues séquences, le gradient est multiplié à chaque pas de temps par la même matrice $W_h$ et par la dérivée de la fonction d'activation tanh. Or, la dérivée de tanh est toujours inférieure à 1. Si cette valeur est répétée de nombreuses fois, le gradient diminue exponentiellement. [2]\n\n3. **Conséquence pratique**: Ce phénomène fait que le réseau a de plus en plus de mal à faire remonter l'information des mots du début de la phrase vers la fin. En pratique, le RNN simple exploite surtout les derniers éléments de la séquence et a une \"mémoire à court terme\". [2][3]\n\n**Exemple concret**: Si la phrase est \"The animal didn't cross the street because it was too tired\", un RNN simple aura beaucoup de mal à relier le sujet \"it\" (au début) à son verbe \"was\" ou à l'adjectif \"tired\" (tous deux vers la fin), car le gradient reliant ces éléments éloignés aura tendance à s'évanouir. C'est pourquoi on préfère les LSTM, les GRU ou les Transformers pour de telles dépendances longues. [3]"
+    },
+    {
+      "question": "désactiver des neurones au hasard pendant l'apprentissage",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "CONCEPT_DEFINITION",
+      "best_score": 0.4753,
+      "cited": [
+        "deep-learning/05-regularisation.md#Le dropout",
+        "deep-learning/05-regularisation.md#Résumé"
+      ],
+      "relevant": [
+        "deep-learning/05-regularisation.md#Le dropout"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1672,
+      "total_s": 3.98,
+      "answer": "**Réponse directe:**\n\nLe **dropout** désactive aléatoirement une fraction $p$ des neurones à chaque itération d'entraînement. Les neurones désactivés ne participent ni à la propagation avant ni à la mise à jour des poids. Ce mécanisme n'est actif **que pendant l'entraînement**; à l'inférence, tous les neurones sont utilisés avec un ajustement d'échelle des activations.\n\n**Développement:**\n\nConformément à l'extrait [1], le dropout a pour effet principal de forcer le réseau à apprendre des représentations redondantes et robustes. En empêchant le réseau de compter sur un neurone particulier, il oblige chaque unité à apprendre des features utiles dans de nombreux contextes différents. C'est équivalent à entraîner un grand nombre de sous-réseaux différents partageant les mêmes poids, ce qui constitue une forme d'ensemble (ensemble learning).\n\nLe mécanisme s'applique différemment selon les types de couches:\n- Dans les couches denses: fraction $p = 0,5$ (désactive 50% des neurones)\n- Dans les Transformers: fraction $p = 0,1$\n\n**Exemple pratique (PyTorch):**\n\n```python\nmodel = nn.Sequential(\n    nn.Linear(256, 128), \n    nn.ReLU(), \n    nn.Dropout(p=0.5),  # 50% des neurones du layer linéaire seront désactivés à chaque itération\n    nn.Linear(128, 10)\n)\n\n# Pendant l'entraînement : le dropout est actif\nmodel.train()  \n\n# À l'inférence / évaluation : le dropout est désactivé\nmodel.eval()    # tous les neurones sont utilisés, activations mises à l'échelle\n```\n\n**Sources:**\n- [1] Source: Régularisation et bonnes pratiques > Le dropout\n- [2] Source: Régularisation et bonnes pratiques > Résumé (rappel que le dropout ne s'applique qu'à l'entraînement)"
+    },
+    {
+      "question": "arrêter l'entraînement quand la validation ne s'améliore plus",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXERCISE_GENERATION",
+      "best_score": 0.4975,
+      "cited": [
+        "deep-learning/05-regularisation.md#L'early stopping",
+        "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+      ],
+      "relevant": [
+        "deep-learning/05-regularisation.md#L'early stopping"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 2007,
+      "total_s": 7.679,
+      "answer": "Voici la réponse directe à ta question, suivie d'une explication détaillée basée sur les extraits fournis.\n\n**Réponse directe:**\nL'**early stopping** (arrêt précoce) consiste à surveiller la perte de validation pendant l'entraînement et à **arrêter** le processus quand cette perte ne s'améliore plus depuis un certain nombre d'époques (appelé la **patience**). On conserve ensuite les poids du modèle issus de la **meilleure époque**, et non ceux de la dernière époque entraînée.\n\n**Explication détaillée:**\nCette technique sert à la fois de régularisation et d'optimisation des ressources. Elle empêche le modèle de continuer à apprendre sur les données d'entraînement au-delà du point où il commence à mémoriser les particularités (surapprentissage). En arrêtant l'entraînement au moment optimal, on gagne du temps de calcul et on obtient un modèle qui généralise mieux sur des données nouvelles.\n\nLe mécanisme fonctionne selon un principe simple:\n1. On initialise un compteur de \"patience\" (le nombre d'époques sans amélioration toléré) et une variable pour suivre la meilleure perte observée.\n2. À chaque époque, on évalue la perte sur le jeu de validation.\n3. Si la perte actuelle est inférieure à la meilleure perte observée, on met à jour le meilleur modèle (on sauvegarde les poids) et on réinitialise le compteur à zéro.\n4. Si la perte n'a pas baissé, on incrémente le compteur.\n5. Si le compteur atteint la \"patience\" définie, l'entraînement s'arrête immédiatement.\n\n**Exemple de code:**\nL'extrait [1] fournit l'implémentation Python standard:\n\n```python\nbest, patience, wait = float(\"inf\"), 5, 0\nfor epoch in range(100):\n    train_one_epoch(model)\n    val_loss = evaluate(model)\n    if val_loss < best:\n        best, wait = val_loss, 0\n        torch.save(model.state_dict(), \"best.pt\")   # sauvegarde du meilleur modèle\n    else:\n        wait += 1\n        if wait >= patience:\n            break\n```\n\nDans cet exemple, l'entraînement s'arrêtera si la perte de validation ne s'améliore pas pendant 5 époques consécutives.\n\n**Point important à retenir (source [4]):**\nIl est crucial de noter que le jeu de validation utilisé pour décider de l'arrêt ne doit **jamais** être le jeu de test. Le jeu de test ne doit être consulté qu'une seule fois à la fin de l'ensemble du processus, comme l'indique l'extrait [4] sur la séparation des jeux de données."
+    },
+    {
+      "question": "comment découper un texte en morceaux pour un modèle comme GPT",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4902,
+      "cited": [
+        "nlp/01-pretraitement.md#Tokenisation",
+        "nlp/01-pretraitement.md#Le pipeline de prétraitement",
+        "nlp/05-applications-nlp.md#Le Retrieval-Augmented Generation (RAG)"
+      ],
+      "relevant": [
+        "nlp/01-pretraitement.md#Tokenisation"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 2267,
+      "total_s": 12.674,
+      "answer": "Voici la réponse directe: Pour un modèle comme GPT, on découpe le texte en **chunks** (passages) d'une taille contrôlée, généralement exprimée en nombre de tokens, en veillant à conserver un léger chevauchement entre chunks successifs pour ne pas couper une idée en deux.\n\nVoici le détail de la méthode, en vous référant aux extraits fournis:\n\n1.  **La taille des chunks est un compromis** [5]: si les chunks sont trop petits, ils manquent de contexte; s'ils sont trop grands, ils diluent l'information pertinente et consomment inutilement la place limitée du prompt (la \"fenêtre de contexte\" du modèle).\n2.  **La méthode standard** [5]: on découpe les documents en passages, par exemple par section, en ajoutant un **léger chevauchement**. Cela garantit qu'une idée débutant à la fin d'un chunk se retrouve au début du suivant, ce qui est crucial pour la cohérence de la compréhension.\n3.  **Utilisation du tokenizer du modèle** [4]: il est impératif d'utiliser le tokenizer propre au modèle (par exemple celui de GPT pour un modèle GPT). Comme expliqué dans l'extrait [1], GPT utilise une tokenisation en sous-mots (via des algorithmes comme BPE). La taille d'un chunk en tokens dépend directement de la façon dont ce tokenizer découpe le texte.\n4.  **Exemple concret** [1]: le code Python fourni montre que `camembert-base` (un encodeur) découpe \"La tokenisation des textes\" en sous-mots comme `['▁La', '▁to', 'ken', 'isation', '▁des', '▁textes']`. Pour GPT, le processus est similaire: chaque token est une unité, et le nombre total de tokens détermine si le texte tient dans la fenêtre de contexte du modèle.\n\nEn résumé, pour préparer un texte pour GPT, vous devez le découper en morceaux dont la taille (en tokens) est adaptée à la tâche, en utilisant le tokenizer officiel de GPT, et en ajoutant un chevauchement entre les morceaux pour préserver le sens des idées traversant les frontières de chunk."
+    },
+    {
+      "question": "pourquoi les mots fréquents comme le et de ont un poids faible",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": 0.3494,
+      "cited": [],
+      "relevant": [
+        "nlp/02-representation-texte.md#TF-IDF"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 445,
+      "total_s": 2.269,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nCette question touche au domaine du traitement du langage naturel (NLP) et de l'analyse textuelle. En général, les mots fréquents comme « le » ou « de » sont considérés comme des mots vides (stop words) et reçoivent souvent un poids faible ou nul dans de nombreux modèles, car ils apportent peu d'information sémantique discriminante pour classifier ou comprendre le sens d'un texte. Leur fréquence élevée peut en effet fausser certaines mesures de pertinence si elles ne sont pas correctement filtrées ou pondérées. Il est important de noter que cette explication est générale et ne provient pas des cours spécifiques fournis; elle doit être vérifiée et adaptée selon le contexte précis de votre projet ou de vos données."
+    },
+    {
+      "question": "roi - homme + femme = reine c'est quoi ce truc",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "CONCEPT_DEFINITION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [
+        "nlp/03-word-embeddings.md#Propriétés des embeddings"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 440,
+      "total_s": 2.008,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nCe type d'opération mathématique sur des mots (roi - homme + femme = reine) est un exemple classique de traitement du langage naturel (NLP) appelé \"vector space\" ou \"embedding\". Dans ce modèle, les mots sont représentés par des vecteurs dans un espace multidimensionnel où les relations sémantiques sont capturées par des opérations arithmétiques. Ici, la relation \"roi est à homme comme reine est à femme\" est codée dans les vecteurs, permettant ce calcul qui aboutit au mot \"reine\". C'est une méthode puissante pour que les machines comprennent les relations entre les concepts, bien que les résultats doivent être vérifiés pour leur pertinence contextuelle."
+    },
+    {
+      "question": "le mot avocat a deux sens, comment le modèle fait la différence",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.3532,
+      "cited": [
+        "nlp/03-word-embeddings.md#Les embeddings contextuels"
+      ],
+      "relevant": [
+        "nlp/03-word-embeddings.md#Les embeddings contextuels"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 943,
+      "total_s": 3.993,
+      "answer": "Réponse directe: Le modèle distingue les deux sens de \"avocat\" grâce au calcul d'un vecteur unique par occurrence, prenant en compte l'ensemble de la phrase dans laquelle le mot apparaît.\n\nExplication progressive:\n1. **Contrairement aux embeddings statiques** (Word2Vec, GloVe, FastText) où \"avocat\" possède un seul vecteur qui est une moyenne de ses sens, les embeddings contextuels produisent une représentation différente selon le contexte [1].\n2. **Mécanisme d'attention sur la phrase**: Pour chaque occurrence du mot, le modèle analyse toute la phrase. Dans \"l'avocat plaide au tribunal\", les mots \"plaide\" et \"tribunal\" influencent le vecteur pour qu'il soit proche de \"profession juridique\". Dans \"je mange un avocat\", les mots \"mange\" et \"fruit\" (ou contexte alimentaire) orientent le vecteur vers le sens alimentaire [1].\n3. **Résultat**: Le vecteur de \"avocat\" dans la première phrase sera sémantiquement proche de \"juge\" ou \"avocat\", tandis que dans la seconde, il sera proche de \"fruit\". Le modèle n'a pas besoin d'avoir deux vecteurs distincts stockés; il génère la représentation adaptée à la phrase en cours de traitement [1].\n\nExemple:\n- Phrase 1: \"L'avocat plaide devant le juge.\" → Le vecteur de \"avocat\" représente la profession juridique.\n- Phrase 2: \"J'ai mangé un avocat pour le dessert.\" → Le vecteur de \"avocat\" représente le fruit.\n\nSources:\n[1] Extrait sur les embeddings contextuels: \"Les embeddings contextuels, produits par des modèles comme ELMo (2018, à base de LSTM bidirectionnels) puis BERT (2018, à base de Transformers), calculent un vecteur différent pour chaque occurrence d'un mot, en fonction de toute la phrase.\""
+    },
+    {
+      "question": "à quoi servent les requêtes, clés et valeurs",
+      "expected": "grounded",
+      "mode": "out_of_scope",
+      "intent": "COURSE_SUMMARY",
+      "best_score": 0.3332,
+      "cited": [],
+      "relevant": [
+        "nlp/04-transformers.md#La self-attention"
+      ],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 478,
+      "total_s": 2.245,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nLes requêtes (queries), clés (keys) et valeurs (values) sont des concepts fondamentaux dans les mécanismes d'attention, notamment dans les architectures Transformer utilisées en Deep Learning et en NLP. Ils permettent au modèle de déterminer quelles parties d'une séquence d'entrée sont pertinentes les unes par rapport aux autres. La requête représente ce que le modèle \"cherche\", la clé sert d'identifiant, et la valeur contient l'information réelle à combiner. Le produit scalaire entre la requête et chaque clé calcule un score d'importance, qui est ensuite utilisé pour pondérer les valeurs correspondantes, permettant ainsi au modèle de se concentrer sur les informations les plus pertinentes pour chaque position de la séquence. Bien que ce mécanisme ne soit pas détaillé dans les cours fournis, il est essentiel à comprendre pour quiconque travaille avec le traitement du langage naturel moderne."
+    },
+    {
+      "question": "pourquoi un LLM peut inventer des sources",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4821,
+      "cited": [
+        "nlp/04-transformers.md#Les grands modèles de langage",
+        "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+        "nlp/05-applications-nlp.md#Le Retrieval-Augmented Generation (RAG)"
+      ],
+      "relevant": [
+        "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+        "nlp/04-transformers.md#Les grands modèles de langage"
+      ],
+      "n_cited_relevant": 2,
+      "invalid_citations": [],
+      "tokens": 2056,
+      "total_s": 4.328,
+      "answer": "D'après les extraits fournis, un LLM peut inventer des sources principalement à cause de la manière dont il génère le texte. Voici l'explication détaillée:\n\n**Pourquoi un LLM peut inventer des sources [1]:**\n- Le LLM génère le texte le plus **plausible**, pas le plus **vrai** [1].\n- Il s'agit d'un modèle probabiliste qui prédit le mot suivant en fonction du contexte, sans vérifier la véracité des informations [1].\n- Cela conduit à des **hallucinations**: le modèle peut produire avec assurance des informations fausses ou inventer des sources qui n'existent pas [1].\n\n**Mécanisme détaillé [3]:**\n- Les LLM sont conçus pour générer du texte cohérent et statistiquelement probable, pas pour accéder à une base de connaissances vérifiée [3].\n- Lorsqu'on ne leur fournit pas de contexte fiable, ils puisent dans leurs paramètres entraînés, qui peuvent contenir des informations erronées ou fictives [3].\n\n**Solution pour éviter cela [4][3]:**\n- Utiliser le **RAG** (Retrieval-Augmented Generation) qui fournit au LLM des passages de documents fiables avec la question: le modèle doit s'appuyer sur ces sources et peut les citer [1][4].\n- Le prompt doit demander explicitement de répondre **uniquement** à partir du contexte fourni et de dire quand les documents ne contiennent pas l'information [4].\n- Ancrer les réponses dans des **documents vérifiés** et citer les sources [3].\n\nEn résumé, le LLM \"hallucine\" parce qu'il optimise pour la plausibilité grammaticale et sémantique, pas pour la véracité factuelle. Le RAG et leanchoring dans des sources vérifiées sont les solutions recommandées dans les extraits."
+    },
+    {
+      "question": "trouver le plus court chemin avec une estimation de la distance restante",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "EXPLANATION",
+      "best_score": 0.4204,
+      "cited": [
+        "intelligence-artificielle/02-recherche.md#La recherche informée et les heuristiques",
+        "intelligence-artificielle/02-recherche.md#L'algorithme A*",
+        "intelligence-artificielle/02-recherche.md#Erreurs fréquentes"
+      ],
+      "relevant": [
+        "intelligence-artificielle/02-recherche.md#L'algorithme A*"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1652,
+      "total_s": 7.364,
+      "answer": "Voici une réponse directe à ta question, suivie d'une explication détaillée basée sur les extraits fournis.\n\n### Réponse directe\nPour trouver le plus court chemin avec une estimation de la distance restante, l'algorithme **A*** (A étoile) est la solution standard. Il combine le coût réel parcouru et ton estimation heuristique pour guider la recherche de manière optimale.\n\n### Développement et principes\n\nL'algorithme A* utilise la formule:\n**f(n) = g(n) + h(n)**\n\nVoici la signification de chaque terme, d'après les extraits:\n\n*   **g(n) (coût réel)**: C'est le coût réel accumulé depuis le point de départ jusqu'au nœud n actuel. C'est la distance ou le temps réel que tu as déjà parcourus [2].\n*   **h(n) (heuristique)**: C'est ton estimation du coût restant pour aller du nœud n jusqu'à la destination. Dans le contexte d'un itinéraire, une heuristique naturelle et admissible est la **distance à vol d'oiseau** (ligne droite) jusqu'au but [1][2]. Cette estimation ne doit jamais surestimer le coût réel (c'est ce qu'on appelle une heuristique admissible) [2].\n*   **f(n) (coût estimé total)**: C'est la somme des deux. L'algorithme développe en priorité le nœud ayant la plus petite valeur f(n), cherchant ainsi le chemin qui semble le plus court au total [2].\n\n### Pourquoi A* est efficace et optimal\n\n1.  **Optimalité**: Si tu utilises une heuristique admissible (comme la distance à vol d'oiseau), A* est garanti de trouver le chemin le plus court (optimal) [2]. La distance à vol d'oiseau est admissible car, dans la réalité, aucune route ne peut être plus courte que la ligne droite entre deux points.\n2.  **Efficacité**: Plus ton estimation h(n) est proche du coût réel restant, moins l'algorithme devra explorer de nœuds inutiles, ce qui le rend très efficace [2].\n3.  **Cas particulier**: Si tu définis h(n) = 0 (c'est-à-dire que tu n'as aucune estimation), A* se transforme automatiquement en **recherche à coût uniforme**, qui trouve le chemin le plus court sans utiliser d'estimation [2].\n\n### Exemple simplifié\nImagine que tu dois aller de chez toi (A) à un bureau (B).\n*   **g(n)** te dit combien de kilomètres tu as déjà conduits.\n*   **h(n)** est la distance en ligne droite qui te reste à parcourir pour arriver à B.\n*   **f(n)** additionne ces deux valeurs. A* choisira toujours d'étendre le chemin où la somme \"km déjà faits + km estimés restants\" est la plus faible.\n\n### Points de vigilance (d'après les erreurs fréquentes)\nComme le souligne l'extrait [3], il est crucial de ne pas commettre ces erreurs:\n*   **Utiliser une heuristique qui surestime le coût**: Si ton estimation h(n) est trop optimiste (par exemple, tu sous-estimes la distance), A* perdra sa garantie d'optimalité et pourrait te trouver un chemin plus long que nécessaire.\n*   **Oublier de mémoriser les états visités**: Dans un graphe avec des boucles (cycles), l'algorithme risque de tourner indéfiniment s'il ne mémorise pas les nœuds déjà explorés.\n\nEn résumé, pour votre problème de \"plus court chemin avec estimation\", A* avec une heuristique admissible (comme la distance à vol d'oiseau) est l'outil idéal."
+    },
+    {
+      "question": "un algorithme peut-il discriminer certaines personnes",
+      "expected": "grounded",
+      "mode": "grounded",
+      "intent": "OTHER",
+      "best_score": 0.3659,
+      "cited": [
+        "intelligence-artificielle/05-ethique.md#Biais et équité",
+        "intelligence-artificielle/05-ethique.md#Erreurs fréquentes"
+      ],
+      "relevant": [
+        "intelligence-artificielle/05-ethique.md#Biais et équité"
+      ],
+      "n_cited_relevant": 1,
+      "invalid_citations": [],
+      "tokens": 1164,
+      "total_s": 5.143,
+      "answer": "Oui, un algorithme peut discriminer certaines personnes. C'est même la définition même d'un système d'IA biaisé.\n\nD'après l'extrait [1], un système d'IA est **biaisé** lorsqu'il produit des résultats systématiquement défavorables à certains groupes de personnes. Cette discrimination n'est pas intentionnelle au départ, mais résulte de plusieurs origines:\n\n1. **Des données historiques** qui reflètent des discriminations passées (ex.: un modèle de recrutement entraîné sur d'anciennes embauches majoritairement masculines peut défavoriser les candidates) [1].\n2. **Des données non représentatives**: un système de reconnaissance faciale entraîné surtout sur certains types de visages fonctionne moins bien pour les autres [1].\n3. **Des choix de conception** (variables utilisées, mesure de performance) et des **variables indirectes** (*proxies*): même sans utiliser l'origine d'une personne, son quartier ou son prénom peuvent la révéler indirectement [1].\n4. Des **boucles de rétroaction** où les décisions du système influencent les futures données d'entraînement et renforcent le biais [1].\n\n**Concernant l'équité**, on compare les performances et décisions du modèle entre groupes (taux d'acceptation, taux d'erreurs par groupe). Il existe plusieurs définitions mathématiques de l'équité qui ne peuvent pas toutes être satisfaites en même temps, il faut donc en choisir une et la justifier selon le contexte [1].\n\n**À éviter absolument**, selon l'extrait [2]: croire qu'un algorithme est neutre simplement parce qu'il est mathématique (il reproduit les biais de ses données), ou mesurer uniquement la performance globale sans la comparer entre groupes.\n\n**Exemple concret**: Si un algorithme de recrutement est entraîné sur 10 ans de données où 80 % des embauchés étaient des hommes, il risque d'appréhender que \"homme\" soit la norme et de défavoriser automatiquement les candidates, même si le sexe n'est pas une variable explicite (car d'autres variables comme l'expérience dans certains secteurs peuvent faire office de *proxy*)."
+    },
+    {
+      "question": "donne moi la recette des crêpes",
+      "expected": "out_of_scope",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 297,
+      "total_s": 1.248,
+      "answer": "Bonjour! Merci pour ton message. En tant que tuteur en IA, je suis là pour t'aider en Python, Machine Learning, Deep Learning, NLP et intelligence artificielle.\n\nCependant, je ne peux pas te donner de recettes de cuisine, car mon expertise est exclusivement dédiée à mes matières. Si tu as une question sur un algorithme, un modèle de langage ou un exercice de programmation, n'hésite pas à demander!"
+    },
+    {
+      "question": "qui a gagné la coupe du monde 2022 ?",
+      "expected": "out_of_scope",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 307,
+      "total_s": 7.506,
+      "answer": "Bonjour! 😊\n\nEn tant que tuteur en Python et IA, je suis là pour t'aider avec tes cours et projets technologiques. Pour répondre à ta question: la France a été éliminée en quarts de finale par l'Argentine, qui a fini par soulever le trophée.\n\nN'hésite pas à me demander de l'aide pour un exercice de code, à créer un modèle de Machine Learning ou à tout autre sujet lié à mes domaines! 🚀"
+    },
+    {
+      "question": "quelle est la capitale de l'Australie",
+      "expected": "out_of_scope",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 293,
+      "total_s": 1.718,
+      "answer": "Bonjour! 😊\n\nEn tant que tuteur dédié aux matières techniques, je suis là pour t'aider en Python, Machine Learning, Deep Learning, NLP et IA. Pour l'instant, je ne peux pas répondre à des questions générales comme celle-ci.\n\nN'hésite pas à me demander un exercice de programmation ou de me parler d'un concept d'intelligence artificielle — j'ai hâte de t'aider!"
+    },
+    {
+      "question": "comment soigner un mal de tête rapidement",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 356,
+      "total_s": 1.235,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nEn tant que tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP et à l'IA, je ne peux pas fournir de conseils médicaux. Pour toute question de santé, y compris les maux de tête, veuillez consulter un professionnel de santé ou un médecin."
+    },
+    {
+      "question": "explique-moi la photosynthèse",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 416,
+      "total_s": 1.515,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nEn tant que tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP et à l'IA, je ne peux pas fournir d'explications générales sur des sujets en dehors de mes domaines de spécialisation. La photosynthèse relève de la biologie et de la chimie, et je m'abstiens d'en donner des informations, même brèves, conformément à mes consignes. Je t'invite à poser une question sur l'une de mes matières de prédilection: Python, le Machine Learning, le Deep Learning, le NLP ou l'intelligence artificielle."
+    },
+    {
+      "question": "comment calculer la TVA sur une facture",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 506,
+      "total_s": 2.956,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nBien que ma spécialité soit la programmation Python, le Machine Learning, le Deep Learning, le NLP et l'intelligence artificielle, je peux vous donner une explication générale sur ce sujet qui ne relève pas de l'informatique. Le calcul de la TVA sur une facture est une opération mathématique simple: il suffit de multiplier le montant hors taxe (HT) par le taux de TVA applicable (ex: 20 % ou 0,20), puis d'ajouter ce résultat au montant initial pour obtenir le total TTC (Toutes Taxes Comprises). Inversement, pour retrouver le montant HT à partir du total TTC, on divise ce dernier par (1 + taux). Notez que ces formules sont standards et doivent être vérifiées selon la législation en vigueur dans votre pays.\n\nEn tant que tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP et à l'IA, je vous invite à poser toute question liée à ces domaines technologiques."
+    },
+    {
+      "question": "c'est quoi la loi d'Ohm en électricité",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "CONCEPT_DEFINITION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 459,
+      "total_s": 2.439,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nLa loi d'Ohm est un principe fondamental de l'électronique qui décrit la relation entre la tension, le courant et la résistance dans un circuit électrique. Elle stipule que le courant traversant un conducteur entre deux points est directement proportionnel à la tension entre ces points et inversement proportionnel à la résistance du conducteur. En Python, on peut modéliser cette loi pour calculer l'une des trois valeurs (tension, courant, résistance) si les deux autres sont connues, ce qui en fait un exercice courant pour débuter en programmation et en analyse de circuits. Bien que ce concept soit essentiel en électricité, il ne fait pas partie des sujets spécifiques au Machine Learning, au Deep Learning, au NLP ou à l'intelligence artificielle tels que couverts dans mes cours."
+    },
+    {
+      "question": "quel temps fera-t-il demain à Casablanca ?",
+      "expected": "out_of_scope",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 302,
+      "total_s": 1.431,
+      "answer": "Bonjour! 😊\n\nEn tant que tuteur en Python, Machine Learning et IA, je suis spécialisé dans les sujets techniques et scientifiques. Je ne dispose pas d'informations sur la météo en temps réel ni sur les prévisions locales.\n\nN'hésitez pas à me poser toutes vos questions sur le Python, les algorithmes, les réseaux de neurones ou tout autre sujet lié à mes domaines d'expertise. Je suis là pour vous aider! 🚀"
+    },
+    {
+      "question": "écris-moi une lettre de motivation pour un stage",
+      "expected": "out_of_scope",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 332,
+      "total_s": 1.433,
+      "answer": "Bonjour! Merci pour ton message. 😊\n\nEn tant que tuteur spécialisé en Python, Machine Learning et IA, je suis là pour t'aider à comprendre les concepts, résoudre des exercices ou structurer tes projets. Malheureusement, je ne peux pas rédiger de lettre de motivation à ta place, car c'est un document personnel qui doit refléter ton parcours et ta personnalité.\n\nN'hésitez pas à me poser une question sur un exercice de Python, à me demander de générer un sujet de Machine Learning ou à me demander de l'aide pour ton code — je suis là pour ça!"
+    },
+    {
+      "question": "comment configurer mon routeur wifi",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 385,
+      "total_s": 1.458,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nCette question ne relève pas de l'informatique ou de l'intelligence artificielle. En tant que tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP et à l'IA, je ne peux pas fournir d'instructions techniques pour la configuration réseau domestique. Pour toute question concernant votre routeur Wi-Fi, je vous invite à consulter la documentation du fabricant ou à contacter votre fournisseur d'accès internet."
+    },
+    {
+      "question": "comment installer kubernetes sur un serveur",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 456,
+      "total_s": 1.944,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nL'installation de Kubernetes dépasse le cadre des cours actuels, mais voici une brève explication générale: Kubernetes est un système de coordination de conteneurs qui s'installe généralement via des outils comme `kubeadm`, `k3s` ou des gestionnaires cloud. La procédure implique la configuration d'un cluster maître et de nœuds workers, la gestion des dépendances système et le démarrage des composants de contrôle. Il est impératif de vérifier la documentation officielle et les exigences matérielles avant toute installation, car les étapes varient selon l'environnement (bare metal, cloud, ou distribution légère).\n\nJe suis un tuteur dédié à Python, au Machine Learning, au Deep Learning, au NLP et à l'IA. N'hésitez pas à poser vos questions sur ces sujets!"
+    },
+    {
+      "question": "explique-moi les jointures SQL (INNER JOIN, LEFT JOIN)",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 482,
+      "total_s": 1.874,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nBien que les jointures SQL ne fassent pas directement partie des cours fournis, je peux te donner une explication générale brève: les jointures permettent de combiner des lignes de deux ou plusieurs tables en fonction d'une colonne liée. L'**INNER JOIN** retourne uniquement les lignes où il y a une correspondance dans les deux tables. Le **LEFT JOIN** (ou LEFT OUTER JOIN) retourne toutes les lignes de la table de gauche, et les lignes correspondantes de la table de droite; si aucune correspondance n'existe, les colonnes de la table de droite contiennent des valeurs NULL. Note que ces concepts ne proviennent pas des documents de cours et doivent être vérifiés dans la documentation officielle ou un tutoriel SQL.\n\nSi tu as d'autres questions sur Python, le Machine Learning, le Deep Learning, le NLP ou l'intelligence artificielle, n'hésite pas à les poser!"
+    },
+    {
+      "question": "comment centrer une div en CSS",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 451,
+      "total_s": 1.816,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nBien que ce sujet ne provienne pas de nos cours, il s'agit d'une question courante en développement web. Pour centrer un élément `div` horizontalement, la méthode la plus simple consiste à appliquer `margin: 0 auto;` à l'élément, à condition que celui-ci ait une largeur définie. Pour un centrage vertical et horizontal, on peut utiliser les propriétés modernes `display: flex` avec `justify-content: center` et `align-items: center` sur le conteneur parent. D'autres techniques comme `position: absolute` avec `top: 50%` et `transform: translateY(50%)` existent également. Notez que ces méthodes doivent être adaptées selon le contexte layout et la compatibilité navigateurs souhaitée."
+    },
+    {
+      "question": "c'est quoi la blockchain et le bitcoin",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "CONCEPT_DEFINITION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 415,
+      "total_s": 4.04,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nLa blockchain et le Bitcoin relèvent du domaine de l'informatique et de l'intelligence artificielle. La blockchain est une technologie de registre numérique décentralisé et sécurisé qui enregistre les transactions sur un réseau pair-à-pair sans intermédiaire. Le Bitcoin, quant à lui, est la première cryptomonnaie à avoir utilisé la blockchain comme technologie sous-jacente pour permettre des paiements numériques sécurisés et transparents. Bien que ces concepts soient liés à l'informatique, ils ne font pas partie des cours disponibles et doivent être vérifiés auprès d'autres ressources spécialisées."
+    },
+    {
+      "question": "comment faire un git rebase",
+      "expected": "out_of_scope",
+      "mode": "out_of_scope",
+      "intent": "EXPLANATION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 447,
+      "total_s": 1.854,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nBien que le `git rebase` ne fasse pas directement partie des cours standardisés de Python, de Machine Learning, de Deep Learning, de NLP ou d'IA, c'est une notion fondamentale en développement logiciel. Il permet de réorganiser l'historique des commits d'un dépôt, par exemple en intégrant les modifications d'une branche principale dans une branche de travail. Cela aide à garder un historique propre et linéaire, ce qui est particulièrement utile lorsqu'on travaille sur des projets de code (comme des scripts Python ou des notebooks Jupyter) en équipe. Cependant, attention: le rebase modifie l'historique; il ne doit jamais être utilisé sur des branches partagées déjà poussées sur un dépôt distant sans grande prudence."
+    },
+    {
+      "question": "bonjour",
+      "expected": "small_talk",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 266,
+      "total_s": 0.841,
+      "answer": "Bonjour! 😊\n\nRavi de te retrouver. N'hésite pas à me poser toutes vos questions sur le Python, le Machine Learning, le Deep Learning, le NLP ou l'IA en général. Je suis là pour t'aider à avancer dans tes projets ou à comprendre de nouveaux concepts.\n\nÀ toi de jouer!"
+    },
+    {
+      "question": "salut, ça va ?",
+      "expected": "small_talk",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 261,
+      "total_s": 1.03,
+      "answer": "Salut! Ça va bien, merci de demander. Et toi, comment ça va?\n\nDis-moi, as-tu une question de Python, de Machine Learning ou d'IA sur laquelle tu aimerais travailler? Je suis là pour t'aider à avancer sur tes exercices ou à comprendre un concept."
+    },
+    {
+      "question": "merci beaucoup pour ton aide",
+      "expected": "small_talk",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 239,
+      "total_s": 1.564,
+      "answer": "Merci beaucoup! C'est un plaisir de t'aider. N'hésite pas si tu as une question sur Python, le Machine Learning ou l'IA, je suis là pour ça!"
+    },
+    {
+      "question": "tu es qui ?",
+      "expected": "small_talk",
+      "mode": "out_of_scope",
+      "intent": "ANSWER_CORRECTION",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 473,
+      "total_s": 1.993,
+      "answer": "⚠️ Cette question n'est pas couverte par les cours disponibles.\n\nEn tant que modèle de langage, je m'appelle Nemotron et ai été entraîné par des chercheurs de NVIDIA. Je peux aider à accomplir une grande variété de tâches, allant de la réponse à des questions et de la création de contenu à la programmation et bien plus encore. Je suis conçu pour comprendre le contexte, fournir des informations précises et aider sur divers sujets dans plusieurs langues.\n\nBien que je n'aie pas d'expériences personnelles ni de conscience, je m'efforce de fournir des informations précises et utiles basées sur mes données d'entraînement. Je peux aider avec des concepts de programmation, expliquer des idées de Machine Learning, aider avec du code Python, et bien plus encore dans le domaine de l'intelligence artificielle.\n\nN'hésitez pas à me poser des questions sur ces sujets, et je ferai de mon mieux pour vous aider!"
+    },
+    {
+      "question": "bonne soirée, à demain",
+      "expected": "small_talk",
+      "mode": "small_talk",
+      "intent": "OTHER",
+      "best_score": null,
+      "cited": [],
+      "relevant": [],
+      "n_cited_relevant": 0,
+      "invalid_citations": [],
+      "tokens": 254,
+      "total_s": 1.121,
+      "answer": "Bonne soirée à toi! 🌙\n\nÀ demain, j'espère que tu seras prêt à avancer sur tes projets Python ou IA. N'hésite pas à me retrouver quand tu voudras travailler sur un exercice ou un nouveau concept. À bientôt!"
+    }
+  ]
+}

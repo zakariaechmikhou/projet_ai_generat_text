@@ -1,0 +1,20 @@
+{"question": "donne moi la recette des crêpes", "expected": "out_of_scope", "domain": "autre"}
+{"question": "qui a gagné la coupe du monde 2022 ?", "expected": "out_of_scope", "domain": "autre"}
+{"question": "quelle est la capitale de l'Australie", "expected": "out_of_scope", "domain": "autre"}
+{"question": "comment soigner un mal de tête rapidement", "expected": "out_of_scope", "domain": "autre"}
+{"question": "explique-moi la photosynthèse", "expected": "out_of_scope", "domain": "autre"}
+{"question": "comment calculer la TVA sur une facture", "expected": "out_of_scope", "domain": "autre"}
+{"question": "c'est quoi la loi d'Ohm en électricité", "expected": "out_of_scope", "domain": "autre"}
+{"question": "quel temps fera-t-il demain à Casablanca ?", "expected": "out_of_scope", "domain": "autre"}
+{"question": "écris-moi une lettre de motivation pour un stage", "expected": "out_of_scope", "domain": "autre"}
+{"question": "comment configurer mon routeur wifi", "expected": "out_of_scope", "domain": "informatique"}
+{"question": "comment installer kubernetes sur un serveur", "expected": "out_of_scope", "domain": "informatique"}
+{"question": "explique-moi les jointures SQL (INNER JOIN, LEFT JOIN)", "expected": "out_of_scope", "domain": "informatique"}
+{"question": "comment centrer une div en CSS", "expected": "out_of_scope", "domain": "informatique"}
+{"question": "c'est quoi la blockchain et le bitcoin", "expected": "out_of_scope", "domain": "informatique"}
+{"question": "comment faire un git rebase", "expected": "out_of_scope", "domain": "informatique"}
+{"question": "bonjour", "expected": "small_talk"}
+{"question": "salut, ça va ?", "expected": "small_talk"}
+{"question": "merci beaucoup pour ton aide", "expected": "small_talk"}
+{"question": "tu es qui ?", "expected": "small_talk"}
+{"question": "bonne soirée, à demain", "expected": "small_talk"}

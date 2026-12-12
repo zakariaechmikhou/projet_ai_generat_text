@@ -1,0 +1,2318 @@
+{
+  "date": "2026-12-12T12:56:08+00:00",
+  "n_questions": 40,
+  "candidates": 20,
+  "results": {
+    "TF-IDF (lexical)": {
+      "P@1": 0.45,
+      "R@1": 0.425,
+      "Hit@1": 0.45,
+      "P@3": 0.225,
+      "R@3": 0.625,
+      "Hit@3": 0.65,
+      "P@5": 0.165,
+      "R@5": 0.75,
+      "Hit@5": 0.775,
+      "MRR": 0.5867,
+      "nDCG@5": 0.6105,
+      "latency_s": 0.003
+    },
+    "Embeddings NVIDIA (API)": {
+      "P@1": 0.725,
+      "R@1": 0.6875,
+      "Hit@1": 0.725,
+      "P@3": 0.3333,
+      "R@3": 0.9125,
+      "Hit@3": 0.925,
+      "P@5": 0.215,
+      "R@5": 0.975,
+      "Hit@5": 1.0,
+      "MRR": 0.8438,
+      "nDCG@5": 0.8692,
+      "latency_s": 0.204
+    },
+    "Embeddings e5-base (local)": {
+      "P@1": 0.5,
+      "R@1": 0.475,
+      "Hit@1": 0.5,
+      "P@3": 0.275,
+      "R@3": 0.775,
+      "Hit@3": 0.825,
+      "P@5": 0.165,
+      "R@5": 0.775,
+      "Hit@5": 0.825,
+      "MRR": 0.66,
+      "nDCG@5": 0.6617,
+      "latency_s": 0.03
+    },
+    "NVIDIA + reranker mmarco-mMiniLMv2-L12-H384-v1": {
+      "P@1": 0.7,
+      "R@1": 0.675,
+      "Hit@1": 0.7,
+      "P@3": 0.3167,
+      "R@3": 0.8875,
+      "Hit@3": 0.925,
+      "P@5": 0.205,
+      "R@5": 0.925,
+      "Hit@5": 0.95,
+      "MRR": 0.81,
+      "nDCG@5": 0.826,
+      "latency_s": 1.622
+    },
+    "NVIDIA + reranker bge-reranker-v2-m3": {
+      "P@1": 0.725,
+      "R@1": 0.7,
+      "Hit@1": 0.725,
+      "P@3": 0.3417,
+      "R@3": 0.925,
+      "Hit@3": 0.95,
+      "P@5": 0.215,
+      "R@5": 0.975,
+      "Hit@5": 1.0,
+      "MRR": 0.8446,
+      "nDCG@5": 0.8727,
+      "latency_s": 14.533
+    }
+  },
+  "rerankers": {
+    "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": "petit (118 M), multilingue",
+    "BAAI/bge-reranker-v2-m3": "grand (568 M), multilingue"
+  },
+  "per_question": {
+    "TF-IDF (lexical)": [
+      {
+        "question": "pourquoi mon programme me dit IndentationError",
+        "top3": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "machine-learning/01-introduction-ml.md#Erreurs fréquentes",
+          "machine-learning/03-classification.md#k plus proches voisins"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+        ]
+      },
+      {
+        "question": "comment répéter une instruction plusieurs fois en python",
+        "top3": [
+          "python/04-poo.md#Principe de la programmation orientée objet",
+          "python/01-introduction-python.md#Qu'est-ce que Python ?",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Boucles"
+        ]
+      },
+      {
+        "question": "quelle différence entre = et == ?",
+        "top3": [
+          "python/02-types-structures.md#Ensembles",
+          "deep-learning/04-rnn-lstm.md#Le LSTM",
+          "machine-learning/02-regression.md#Le problème de régression"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Opérateurs"
+        ]
+      },
+      {
+        "question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?",
+        "top3": [
+          "python/02-types-structures.md#Résumé",
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Mutabilité et références"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Mutabilité et références"
+        ]
+      },
+      {
+        "question": "comment éviter une KeyError quand une clé n'existe pas",
+        "top3": [
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Dictionnaires",
+          "python/02-types-structures.md#Vue d'ensemble des structures de données"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Dictionnaires"
+        ]
+      },
+      {
+        "question": "écrire une liste des carrés en une seule ligne",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Lire et écrire",
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "machine-learning/02-regression.md#Fonction de coût et moindres carrés"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Compréhensions"
+        ]
+      },
+      {
+        "question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre",
+        "top3": [
+          "python/03-fonctions-modules.md#Paramètres et arguments",
+          "python/03-fonctions-modules.md#Erreurs fréquentes",
+          "python/04-poo.md#Constructeur, self et attributs"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Paramètres et arguments"
+        ]
+      },
+      {
+        "question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?",
+        "top3": [
+          "python/03-fonctions-modules.md#Récursivité",
+          "nlp/04-transformers.md#L'architecture du Transformer",
+          "python/03-fonctions-modules.md#Portée des variables"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Récursivité"
+        ]
+      },
+      {
+        "question": "à quoi sert self dans une classe",
+        "top3": [
+          "python/04-poo.md#Erreurs fréquentes",
+          "python/04-poo.md#Héritage",
+          "python/04-poo.md#Résumé"
+        ],
+        "relevant": [
+          "python/04-poo.md#Constructeur, self et attributs"
+        ]
+      },
+      {
+        "question": "comment une classe enfant réutilise le code de la classe mère",
+        "top3": [
+          "python/04-poo.md#Résumé",
+          "python/04-poo.md#Héritage",
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ],
+        "relevant": [
+          "python/04-poo.md#Héritage"
+        ]
+      },
+      {
+        "question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+          "python/05-fichiers-exceptions.md#Ouvrir un fichier",
+          "python/05-fichiers-exceptions.md#Résumé"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"
+        ]
+      },
+      {
+        "question": "attraper une erreur de division par zéro",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?",
+          "machine-learning/04-evaluation-modeles.md#La matrice de confusion",
+          "machine-learning/02-regression.md#Le problème de régression"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+        ]
+      },
+      {
+        "question": "quelle est la différence entre apprentissage supervisé et non supervisé",
+        "top3": [
+          "machine-learning/02-regression.md#Le problème de régression",
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ]
+      },
+      {
+        "question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage",
+          "nlp/02-representation-texte.md#Erreurs fréquentes",
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ]
+      },
+      {
+        "question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Résumé",
+          "nlp/03-word-embeddings.md#Word2Vec",
+          "nlp/04-transformers.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ]
+      },
+      {
+        "question": "que se passe-t-il si le pas d'apprentissage est trop grand",
+        "top3": [
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ]
+      },
+      {
+        "question": "Lasso peut-il mettre des coefficients exactement à zéro ?",
+        "top3": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso",
+          "machine-learning/02-regression.md#Résumé",
+          "machine-learning/02-regression.md#Régression linéaire multiple"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+        ]
+      },
+      {
+        "question": "comment mesurer l'erreur d'une prédiction de prix",
+        "top3": [
+          "machine-learning/02-regression.md#Le problème de régression",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions de perte",
+          "machine-learning/02-regression.md#Régression linéaire simple"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Métriques de régression"
+        ]
+      },
+      {
+        "question": "la sigmoïde sert à quoi dans la régression logistique",
+        "top3": [
+          "machine-learning/03-classification.md#Erreurs fréquentes",
+          "machine-learning/03-classification.md#Régression logistique",
+          "machine-learning/03-classification.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Régression logistique"
+        ]
+      },
+      {
+        "question": "j'ai 98% d'une classe et 2% de l'autre, comment faire",
+        "top3": [
+          "machine-learning/03-classification.md#Classes déséquilibrées",
+          "python/04-poo.md#Principe de la programmation orientée objet",
+          "python/04-poo.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ]
+      },
+      {
+        "question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre",
+        "top3": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting",
+          "machine-learning/03-classification.md#Arbres de décision",
+          "intelligence-artificielle/05-ethique.md#Pourquoi une IA responsable ?"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"
+        ]
+      },
+      {
+        "question": "rater un malade c'est grave, quelle métrique regarder",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Pourquoi évaluer rigoureusement ?",
+          "machine-learning/01-introduction-ml.md#Le pipeline d'un projet de Machine Learning",
+          "machine-learning/04-evaluation-modeles.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"
+        ]
+      },
+      {
+        "question": "estimer la performance de façon plus fiable qu'avec un seul découpage",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/02-regression.md#Le problème de régression",
+          "intelligence-artificielle/01-introduction-ia.md#Le test de Turing"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée"
+        ]
+      },
+      {
+        "question": "comment choisir le k de kmeans",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters",
+          "machine-learning/05-non-supervise.md#K-means",
+          "nlp/02-representation-texte.md#TF-IDF"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+        ]
+      },
+      {
+        "question": "réduire le nombre de variables en gardant le maximum d'information",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)",
+          "machine-learning/02-regression.md#Fonction de coût et moindres carrés",
+          "deep-learning/04-rnn-lstm.md#Les données séquentielles"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"
+        ]
+      },
+      {
+        "question": "pourquoi un perceptron seul ne peut pas apprendre le XOR",
+        "top3": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron",
+          "deep-learning/01-reseaux-neurones.md#Résumé",
+          "nlp/04-transformers.md#Les limites des réseaux récurrents"
+        ],
+        "relevant": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron"
+        ]
+      },
+      {
+        "question": "comment le réseau calcule les gradients de chaque poids",
+        "top3": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient",
+          "deep-learning/02-retropropagation.md#Résumé",
+          "deep-learning/05-regularisation.md#Régularisation L2 et weight decay"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ]
+      },
+      {
+        "question": "Adam ou SGD lequel choisir",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs",
+          "deep-learning/05-regularisation.md#Méthodologie d'entraînement",
+          "deep-learning/02-retropropagation.md#Résumé"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs"
+        ]
+      },
+      {
+        "question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images",
+        "top3": [
+          "deep-learning/03-cnn.md#Le transfer learning",
+          "deep-learning/03-cnn.md#Les architectures célèbres",
+          "intelligence-artificielle/05-ethique.md#Biais et équité"
+        ],
+        "relevant": [
+          "deep-learning/03-cnn.md#Le transfer learning"
+        ]
+      },
+      {
+        "question": "pourquoi le RNN oublie les mots du début d'une longue phrase",
+        "top3": [
+          "deep-learning/04-rnn-lstm.md#Architectures séquence à séquence et attention",
+          "nlp/01-pretraitement.md#Erreurs fréquentes",
+          "nlp/01-pretraitement.md#Les mots vides"
+        ],
+        "relevant": [
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Le LSTM"
+        ]
+      },
+      {
+        "question": "désactiver des neurones au hasard pendant l'apprentissage",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Courbe ROC et AUC",
+          "deep-learning/05-regularisation.md#Résumé",
+          "machine-learning/04-evaluation-modeles.md#Optimisation des hyperparamètres"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Le dropout"
+        ]
+      },
+      {
+        "question": "arrêter l'entraînement quand la validation ne s'améliore plus",
+        "top3": [
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/05-regularisation.md#L'early stopping",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#L'early stopping"
+        ]
+      },
+      {
+        "question": "comment découper un texte en morceaux pour un modèle comme GPT",
+        "top3": [
+          "nlp/01-pretraitement.md#Tokenisation",
+          "machine-learning/02-regression.md#Métriques de régression",
+          "nlp/04-transformers.md#Les familles de modèles"
+        ],
+        "relevant": [
+          "nlp/01-pretraitement.md#Tokenisation"
+        ]
+      },
+      {
+        "question": "pourquoi les mots fréquents comme le et de ont un poids faible",
+        "top3": [
+          "nlp/01-pretraitement.md#Les mots vides",
+          "nlp/02-representation-texte.md#Résumé",
+          "nlp/01-pretraitement.md#Tokenisation"
+        ],
+        "relevant": [
+          "nlp/02-representation-texte.md#TF-IDF"
+        ]
+      },
+      {
+        "question": "roi - homme + femme = reine c'est quoi ce truc",
+        "top3": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings",
+          "deep-learning/04-rnn-lstm.md#Les données séquentielles",
+          "nlp/02-representation-texte.md#Le sac de mots"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings"
+        ]
+      },
+      {
+        "question": "le mot avocat a deux sens, comment le modèle fait la différence",
+        "top3": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels",
+          "machine-learning/02-regression.md#Le problème de régression",
+          "nlp/05-applications-nlp.md#La recherche sémantique"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels"
+        ]
+      },
+      {
+        "question": "à quoi servent les requêtes, clés et valeurs",
+        "top3": [
+          "nlp/04-transformers.md#Résumé",
+          "python/02-types-structures.md#Dictionnaires",
+          "python/02-types-structures.md#Résumé"
+        ],
+        "relevant": [
+          "nlp/04-transformers.md#La self-attention"
+        ]
+      },
+      {
+        "question": "pourquoi un LLM peut inventer des sources",
+        "top3": [
+          "nlp/04-transformers.md#Les grands modèles de langage",
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+          "intelligence-artificielle/04-agents.md#Les agents basés sur les LLM"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+          "nlp/04-transformers.md#Les grands modèles de langage"
+        ]
+      },
+      {
+        "question": "trouver le plus court chemin avec une estimation de la distance restante",
+        "top3": [
+          "intelligence-artificielle/02-recherche.md#La recherche informée et les heuristiques",
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*",
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+        ],
+        "relevant": [
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*"
+        ]
+      },
+      {
+        "question": "un algorithme peut-il discriminer certaines personnes",
+        "top3": [
+          "intelligence-artificielle/05-ethique.md#Erreurs fréquentes",
+          "intelligence-artificielle/02-recherche.md#La recherche locale",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité"
+        ]
+      }
+    ],
+    "Embeddings NVIDIA (API)": [
+      {
+        "question": "pourquoi mon programme me dit IndentationError",
+        "top3": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?",
+          "python/02-types-structures.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+        ]
+      },
+      {
+        "question": "comment répéter une instruction plusieurs fois en python",
+        "top3": [
+          "python/01-introduction-python.md#Boucles",
+          "python/01-introduction-python.md#Résumé",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Boucles"
+        ]
+      },
+      {
+        "question": "quelle différence entre = et == ?",
+        "top3": [
+          "python/01-introduction-python.md#Opérateurs",
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/02-types-structures.md#Mutabilité et références"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Opérateurs"
+        ]
+      },
+      {
+        "question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/02-types-structures.md#Listes",
+          "python/02-types-structures.md#Résumé"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Mutabilité et références"
+        ]
+      },
+      {
+        "question": "comment éviter une KeyError quand une clé n'existe pas",
+        "top3": [
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Dictionnaires",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Dictionnaires"
+        ]
+      },
+      {
+        "question": "écrire une liste des carrés en une seule ligne",
+        "top3": [
+          "python/02-types-structures.md#Compréhensions",
+          "python/05-fichiers-exceptions.md#Lire et écrire",
+          "python/03-fonctions-modules.md#Fonctions lambda et fonctions d'ordre supérieur"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Compréhensions"
+        ]
+      },
+      {
+        "question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre",
+        "top3": [
+          "python/03-fonctions-modules.md#Paramètres et arguments",
+          "python/03-fonctions-modules.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Paramètres et arguments"
+        ]
+      },
+      {
+        "question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?",
+        "top3": [
+          "python/03-fonctions-modules.md#Récursivité",
+          "nlp/04-transformers.md#Erreurs fréquentes",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Récursivité"
+        ]
+      },
+      {
+        "question": "à quoi sert self dans une classe",
+        "top3": [
+          "python/04-poo.md#Constructeur, self et attributs",
+          "python/04-poo.md#Erreurs fréquentes",
+          "python/04-poo.md#Méthodes d'instance, de classe et statiques"
+        ],
+        "relevant": [
+          "python/04-poo.md#Constructeur, self et attributs"
+        ]
+      },
+      {
+        "question": "comment une classe enfant réutilise le code de la classe mère",
+        "top3": [
+          "python/04-poo.md#Héritage",
+          "python/04-poo.md#Résumé",
+          "python/04-poo.md#Méthodes d'instance, de classe et statiques"
+        ],
+        "relevant": [
+          "python/04-poo.md#Héritage"
+        ]
+      },
+      {
+        "question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+          "python/05-fichiers-exceptions.md#Erreurs fréquentes",
+          "python/05-fichiers-exceptions.md#Résumé"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"
+        ]
+      },
+      {
+        "question": "attraper une erreur de division par zéro",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except",
+          "python/05-fichiers-exceptions.md#Lever et définir des exceptions",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+        ]
+      },
+      {
+        "question": "quelle est la différence entre apprentissage supervisé et non supervisé",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Résumé",
+          "machine-learning/05-non-supervise.md#Principe de l'apprentissage non supervisé"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ]
+      },
+      {
+        "question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/01-introduction-ml.md#Erreurs fréquentes",
+          "machine-learning/04-evaluation-modeles.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ]
+      },
+      {
+        "question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin",
+        "top3": [
+          "python/02-types-structures.md#Résumé",
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "python/02-types-structures.md#Tuples"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ]
+      },
+      {
+        "question": "que se passe-t-il si le pas d'apprentissage est trop grand",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ]
+      },
+      {
+        "question": "Lasso peut-il mettre des coefficients exactement à zéro ?",
+        "top3": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso",
+          "machine-learning/02-regression.md#Résumé",
+          "machine-learning/02-regression.md#Régression linéaire multiple"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+        ]
+      },
+      {
+        "question": "comment mesurer l'erreur d'une prédiction de prix",
+        "top3": [
+          "machine-learning/02-regression.md#Le problème de régression",
+          "machine-learning/02-regression.md#Métriques de régression",
+          "machine-learning/02-regression.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Métriques de régression"
+        ]
+      },
+      {
+        "question": "la sigmoïde sert à quoi dans la régression logistique",
+        "top3": [
+          "machine-learning/03-classification.md#Régression logistique",
+          "machine-learning/03-classification.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions d'activation"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Régression logistique"
+        ]
+      },
+      {
+        "question": "j'ai 98% d'une classe et 2% de l'autre, comment faire",
+        "top3": [
+          "machine-learning/03-classification.md#Classes déséquilibrées",
+          "machine-learning/03-classification.md#Le problème de classification",
+          "python/04-poo.md#Classes et objets"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ]
+      },
+      {
+        "question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre",
+        "top3": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting",
+          "machine-learning/03-classification.md#Arbres de décision",
+          "machine-learning/03-classification.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"
+        ]
+      },
+      {
+        "question": "rater un malade c'est grave, quelle métrique regarder",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Pourquoi évaluer rigoureusement ?",
+          "machine-learning/02-regression.md#Métriques de régression",
+          "nlp/05-applications-nlp.md#Évaluer un système RAG"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"
+        ]
+      },
+      {
+        "question": "estimer la performance de façon plus fiable qu'avec un seul découpage",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Erreurs fréquentes",
+          "machine-learning/04-evaluation-modeles.md#Validation croisée",
+          "nlp/05-applications-nlp.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée"
+        ]
+      },
+      {
+        "question": "comment choisir le k de kmeans",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters",
+          "machine-learning/05-non-supervise.md#K-means",
+          "machine-learning/05-non-supervise.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+        ]
+      },
+      {
+        "question": "réduire le nombre de variables en gardant le maximum d'information",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)",
+          "machine-learning/03-classification.md#Arbres de décision",
+          "machine-learning/02-regression.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"
+        ]
+      },
+      {
+        "question": "pourquoi un perceptron seul ne peut pas apprendre le XOR",
+        "top3": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron",
+          "deep-learning/01-reseaux-neurones.md#Résumé",
+          "deep-learning/03-cnn.md#Pourquoi des réseaux convolutifs ?"
+        ],
+        "relevant": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron"
+        ]
+      },
+      {
+        "question": "comment le réseau calcule les gradients de chaque poids",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Le principe de l'entraînement",
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient",
+          "deep-learning/02-retropropagation.md#Résumé"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ]
+      },
+      {
+        "question": "Adam ou SGD lequel choisir",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs",
+          "machine-learning/02-regression.md#Descente de gradient",
+          "deep-learning/05-regularisation.md#Régularisation L2 et weight decay"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs"
+        ]
+      },
+      {
+        "question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images",
+        "top3": [
+          "deep-learning/03-cnn.md#Le transfer learning",
+          "deep-learning/03-cnn.md#Les architectures célèbres",
+          "deep-learning/05-regularisation.md#Méthodologie d'entraînement"
+        ],
+        "relevant": [
+          "deep-learning/03-cnn.md#Le transfer learning"
+        ]
+      },
+      {
+        "question": "pourquoi le RNN oublie les mots du début d'une longue phrase",
+        "top3": [
+          "deep-learning/04-rnn-lstm.md#Le réseau de neurones récurrent (RNN)",
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Résumé"
+        ],
+        "relevant": [
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Le LSTM"
+        ]
+      },
+      {
+        "question": "désactiver des neurones au hasard pendant l'apprentissage",
+        "top3": [
+          "deep-learning/05-regularisation.md#Le dropout",
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Le neurone artificiel"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Le dropout"
+        ]
+      },
+      {
+        "question": "arrêter l'entraînement quand la validation ne s'améliore plus",
+        "top3": [
+          "deep-learning/05-regularisation.md#L'early stopping",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "deep-learning/05-regularisation.md#Résumé"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#L'early stopping"
+        ]
+      },
+      {
+        "question": "comment découper un texte en morceaux pour un modèle comme GPT",
+        "top3": [
+          "nlp/01-pretraitement.md#Tokenisation",
+          "nlp/04-transformers.md#Les familles de modèles",
+          "nlp/01-pretraitement.md#Résumé"
+        ],
+        "relevant": [
+          "nlp/01-pretraitement.md#Tokenisation"
+        ]
+      },
+      {
+        "question": "pourquoi les mots fréquents comme le et de ont un poids faible",
+        "top3": [
+          "nlp/01-pretraitement.md#Les mots vides",
+          "nlp/02-representation-texte.md#TF-IDF",
+          "nlp/02-representation-texte.md#Le sac de mots"
+        ],
+        "relevant": [
+          "nlp/02-representation-texte.md#TF-IDF"
+        ]
+      },
+      {
+        "question": "roi - homme + femme = reine c'est quoi ce truc",
+        "top3": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings",
+          "nlp/01-pretraitement.md#Racinisation et lemmatisation",
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings"
+        ]
+      },
+      {
+        "question": "le mot avocat a deux sens, comment le modèle fait la différence",
+        "top3": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels",
+          "nlp/03-word-embeddings.md#Erreurs fréquentes",
+          "nlp/03-word-embeddings.md#Word2Vec"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels"
+        ]
+      },
+      {
+        "question": "à quoi servent les requêtes, clés et valeurs",
+        "top3": [
+          "python/02-types-structures.md#Dictionnaires",
+          "python/02-types-structures.md#Résumé",
+          "python/02-types-structures.md#Vue d'ensemble des structures de données"
+        ],
+        "relevant": [
+          "nlp/04-transformers.md#La self-attention"
+        ]
+      },
+      {
+        "question": "pourquoi un LLM peut inventer des sources",
+        "top3": [
+          "nlp/04-transformers.md#Les grands modèles de langage",
+          "intelligence-artificielle/04-agents.md#Les agents basés sur les LLM",
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+          "nlp/04-transformers.md#Les grands modèles de langage"
+        ]
+      },
+      {
+        "question": "trouver le plus court chemin avec une estimation de la distance restante",
+        "top3": [
+          "intelligence-artificielle/02-recherche.md#La recherche informée et les heuristiques",
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*",
+          "intelligence-artificielle/02-recherche.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*"
+        ]
+      },
+      {
+        "question": "un algorithme peut-il discriminer certaines personnes",
+        "top3": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité",
+          "intelligence-artificielle/05-ethique.md#Erreurs fréquentes",
+          "intelligence-artificielle/05-ethique.md#Pourquoi une IA responsable ?"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité"
+        ]
+      }
+    ],
+    "Embeddings e5-base (local)": [
+      {
+        "question": "pourquoi mon programme me dit IndentationError",
+        "top3": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?",
+          "python/02-types-structures.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+        ]
+      },
+      {
+        "question": "comment répéter une instruction plusieurs fois en python",
+        "top3": [
+          "python/01-introduction-python.md#Boucles",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction",
+          "python/04-poo.md#Héritage"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Boucles"
+        ]
+      },
+      {
+        "question": "quelle différence entre = et == ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/01-introduction-python.md#Opérateurs",
+          "python/01-introduction-python.md#Variables et affectation"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Opérateurs"
+        ]
+      },
+      {
+        "question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/02-types-structures.md#Listes",
+          "python/03-fonctions-modules.md#Portée des variables"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Mutabilité et références"
+        ]
+      },
+      {
+        "question": "comment éviter une KeyError quand une clé n'existe pas",
+        "top3": [
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Dictionnaires",
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Dictionnaires"
+        ]
+      },
+      {
+        "question": "écrire une liste des carrés en une seule ligne",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Lire et écrire",
+          "python/01-introduction-python.md#Boucles",
+          "machine-learning/02-regression.md#Fonction de coût et moindres carrés"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Compréhensions"
+        ]
+      },
+      {
+        "question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre",
+        "top3": [
+          "python/03-fonctions-modules.md#Paramètres et arguments",
+          "python/02-types-structures.md#Dictionnaires",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions d'activation"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Paramètres et arguments"
+        ]
+      },
+      {
+        "question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?",
+        "top3": [
+          "python/03-fonctions-modules.md#Récursivité",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction",
+          "nlp/04-transformers.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Récursivité"
+        ]
+      },
+      {
+        "question": "à quoi sert self dans une classe",
+        "top3": [
+          "python/04-poo.md#Constructeur, self et attributs",
+          "python/04-poo.md#Erreurs fréquentes",
+          "python/04-poo.md#Méthodes spéciales"
+        ],
+        "relevant": [
+          "python/04-poo.md#Constructeur, self et attributs"
+        ]
+      },
+      {
+        "question": "comment une classe enfant réutilise le code de la classe mère",
+        "top3": [
+          "python/04-poo.md#Héritage",
+          "python/04-poo.md#Méthodes d'instance, de classe et statiques",
+          "python/04-poo.md#Résumé"
+        ],
+        "relevant": [
+          "python/04-poo.md#Héritage"
+        ]
+      },
+      {
+        "question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Erreurs fréquentes",
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+          "python/05-fichiers-exceptions.md#Résumé"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"
+        ]
+      },
+      {
+        "question": "attraper une erreur de division par zéro",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except",
+          "python/05-fichiers-exceptions.md#Lever et définir des exceptions",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+        ]
+      },
+      {
+        "question": "quelle est la différence entre apprentissage supervisé et non supervisé",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Principe de l'apprentissage non supervisé",
+          "machine-learning/05-non-supervise.md#Résumé",
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ]
+      },
+      {
+        "question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "deep-learning/05-regularisation.md#Le dropout",
+          "deep-learning/05-regularisation.md#Normalisation par batch et par couche"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ]
+      },
+      {
+        "question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin",
+        "top3": [
+          "intelligence-artificielle/05-ethique.md#Protection des données personnelles",
+          "deep-learning/05-regularisation.md#L'early stopping",
+          "python/02-types-structures.md#Dictionnaires"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ]
+      },
+      {
+        "question": "que se passe-t-il si le pas d'apprentissage est trop grand",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ]
+      },
+      {
+        "question": "Lasso peut-il mettre des coefficients exactement à zéro ?",
+        "top3": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions d'activation",
+          "deep-learning/05-regularisation.md#Régularisation L2 et weight decay"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+        ]
+      },
+      {
+        "question": "comment mesurer l'erreur d'une prédiction de prix",
+        "top3": [
+          "machine-learning/02-regression.md#Fonction de coût et moindres carrés",
+          "machine-learning/04-evaluation-modeles.md#Résumé",
+          "machine-learning/02-regression.md#Métriques de régression"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Métriques de régression"
+        ]
+      },
+      {
+        "question": "la sigmoïde sert à quoi dans la régression logistique",
+        "top3": [
+          "machine-learning/03-classification.md#Régression logistique",
+          "machine-learning/03-classification.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Régression logistique"
+        ]
+      },
+      {
+        "question": "j'ai 98% d'une classe et 2% de l'autre, comment faire",
+        "top3": [
+          "machine-learning/03-classification.md#Le problème de classification",
+          "python/04-poo.md#Héritage",
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ]
+      },
+      {
+        "question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre",
+        "top3": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting",
+          "machine-learning/03-classification.md#Arbres de décision",
+          "intelligence-artificielle/02-recherche.md#La recherche locale"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"
+        ]
+      },
+      {
+        "question": "rater un malade c'est grave, quelle métrique regarder",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Pourquoi évaluer rigoureusement ?",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions de perte",
+          "machine-learning/02-regression.md#Métriques de régression"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"
+        ]
+      },
+      {
+        "question": "estimer la performance de façon plus fiable qu'avec un seul découpage",
+        "top3": [
+          "deep-learning/05-regularisation.md#Le dropout",
+          "machine-learning/04-evaluation-modeles.md#Validation croisée",
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée"
+        ]
+      },
+      {
+        "question": "comment choisir le k de kmeans",
+        "top3": [
+          "machine-learning/05-non-supervise.md#K-means",
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters",
+          "machine-learning/05-non-supervise.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+        ]
+      },
+      {
+        "question": "réduire le nombre de variables en gardant le maximum d'information",
+        "top3": [
+          "deep-learning/03-cnn.md#Le pooling",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction",
+          "python/01-introduction-python.md#Variables et affectation"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"
+        ]
+      },
+      {
+        "question": "pourquoi un perceptron seul ne peut pas apprendre le XOR",
+        "top3": [
+          "deep-learning/01-reseaux-neurones.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Le perceptron",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions d'activation"
+        ],
+        "relevant": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron"
+        ]
+      },
+      {
+        "question": "comment le réseau calcule les gradients de chaque poids",
+        "top3": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient",
+          "deep-learning/02-retropropagation.md#Le principe de l'entraînement",
+          "deep-learning/05-regularisation.md#Régularisation L2 et weight decay"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ]
+      },
+      {
+        "question": "Adam ou SGD lequel choisir",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs",
+          "nlp/05-applications-nlp.md#Le Retrieval-Augmented Generation (RAG)",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs"
+        ]
+      },
+      {
+        "question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images",
+        "top3": [
+          "deep-learning/03-cnn.md#Le transfer learning",
+          "nlp/04-transformers.md#Pré-entraînement et fine-tuning",
+          "nlp/01-pretraitement.md#Le pipeline de prétraitement"
+        ],
+        "relevant": [
+          "deep-learning/03-cnn.md#Le transfer learning"
+        ]
+      },
+      {
+        "question": "pourquoi le RNN oublie les mots du début d'une longue phrase",
+        "top3": [
+          "nlp/01-pretraitement.md#Racinisation et lemmatisation",
+          "deep-learning/04-rnn-lstm.md#Le réseau de neurones récurrent (RNN)",
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps"
+        ],
+        "relevant": [
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Le LSTM"
+        ]
+      },
+      {
+        "question": "désactiver des neurones au hasard pendant l'apprentissage",
+        "top3": [
+          "deep-learning/05-regularisation.md#Le dropout",
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Résumé"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Le dropout"
+        ]
+      },
+      {
+        "question": "arrêter l'entraînement quand la validation ne s'améliore plus",
+        "top3": [
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/05-regularisation.md#L'early stopping",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#L'early stopping"
+        ]
+      },
+      {
+        "question": "comment découper un texte en morceaux pour un modèle comme GPT",
+        "top3": [
+          "nlp/04-transformers.md#Les familles de modèles",
+          "nlp/01-pretraitement.md#Tokenisation",
+          "nlp/02-representation-texte.md#Classification de textes avec TF-IDF"
+        ],
+        "relevant": [
+          "nlp/01-pretraitement.md#Tokenisation"
+        ]
+      },
+      {
+        "question": "pourquoi les mots fréquents comme le et de ont un poids faible",
+        "top3": [
+          "nlp/01-pretraitement.md#Les mots vides",
+          "nlp/02-representation-texte.md#Les n-grammes",
+          "nlp/02-representation-texte.md#Le sac de mots"
+        ],
+        "relevant": [
+          "nlp/02-representation-texte.md#TF-IDF"
+        ]
+      },
+      {
+        "question": "roi - homme + femme = reine c'est quoi ce truc",
+        "top3": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings",
+          "intelligence-artificielle/03-logique.md#Erreurs fréquentes",
+          "deep-learning/04-rnn-lstm.md#Le réseau de neurones récurrent (RNN)"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings"
+        ]
+      },
+      {
+        "question": "le mot avocat a deux sens, comment le modèle fait la différence",
+        "top3": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels",
+          "nlp/01-pretraitement.md#Qu'est-ce que le NLP ?",
+          "nlp/02-representation-texte.md#Le sac de mots"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels"
+        ]
+      },
+      {
+        "question": "à quoi servent les requêtes, clés et valeurs",
+        "top3": [
+          "python/02-types-structures.md#Dictionnaires",
+          "python/02-types-structures.md#Résumé",
+          "python/02-types-structures.md#Listes"
+        ],
+        "relevant": [
+          "nlp/04-transformers.md#La self-attention"
+        ]
+      },
+      {
+        "question": "pourquoi un LLM peut inventer des sources",
+        "top3": [
+          "nlp/04-transformers.md#Les grands modèles de langage",
+          "intelligence-artificielle/04-agents.md#Les agents basés sur les LLM",
+          "deep-learning/04-rnn-lstm.md#Le LSTM"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+          "nlp/04-transformers.md#Les grands modèles de langage"
+        ]
+      },
+      {
+        "question": "trouver le plus court chemin avec une estimation de la distance restante",
+        "top3": [
+          "intelligence-artificielle/02-recherche.md#La recherche non informée",
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*",
+          "intelligence-artificielle/02-recherche.md#La recherche non informée"
+        ],
+        "relevant": [
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*"
+        ]
+      },
+      {
+        "question": "un algorithme peut-il discriminer certaines personnes",
+        "top3": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité",
+          "intelligence-artificielle/05-ethique.md#Erreurs fréquentes",
+          "intelligence-artificielle/05-ethique.md#Cadres réglementaires"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité"
+        ]
+      }
+    ],
+    "NVIDIA + reranker mmarco-mMiniLMv2-L12-H384-v1": [
+      {
+        "question": "pourquoi mon programme me dit IndentationError",
+        "top3": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?",
+          "python/02-types-structures.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+        ]
+      },
+      {
+        "question": "comment répéter une instruction plusieurs fois en python",
+        "top3": [
+          "python/01-introduction-python.md#Boucles",
+          "python/01-introduction-python.md#Résumé",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Boucles"
+        ]
+      },
+      {
+        "question": "quelle différence entre = et == ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Opérateurs"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Opérateurs"
+        ]
+      },
+      {
+        "question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/02-types-structures.md#Listes",
+          "python/02-types-structures.md#Résumé"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Mutabilité et références"
+        ]
+      },
+      {
+        "question": "comment éviter une KeyError quand une clé n'existe pas",
+        "top3": [
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Dictionnaires",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Dictionnaires"
+        ]
+      },
+      {
+        "question": "écrire une liste des carrés en une seule ligne",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Lire et écrire",
+          "python/02-types-structures.md#Listes",
+          "python/02-types-structures.md#Compréhensions"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Compréhensions"
+        ]
+      },
+      {
+        "question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre",
+        "top3": [
+          "python/03-fonctions-modules.md#Paramètres et arguments",
+          "python/02-types-structures.md#Tuples",
+          "python/03-fonctions-modules.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Paramètres et arguments"
+        ]
+      },
+      {
+        "question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?",
+        "top3": [
+          "python/03-fonctions-modules.md#Récursivité",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction",
+          "nlp/04-transformers.md#La self-attention"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Récursivité"
+        ]
+      },
+      {
+        "question": "à quoi sert self dans une classe",
+        "top3": [
+          "python/04-poo.md#Méthodes d'instance, de classe et statiques",
+          "python/04-poo.md#Constructeur, self et attributs",
+          "python/04-poo.md#Résumé"
+        ],
+        "relevant": [
+          "python/04-poo.md#Constructeur, self et attributs"
+        ]
+      },
+      {
+        "question": "comment une classe enfant réutilise le code de la classe mère",
+        "top3": [
+          "python/04-poo.md#Héritage",
+          "python/04-poo.md#Résumé",
+          "python/04-poo.md#Méthodes d'instance, de classe et statiques"
+        ],
+        "relevant": [
+          "python/04-poo.md#Héritage"
+        ]
+      },
+      {
+        "question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+          "python/05-fichiers-exceptions.md#Résumé",
+          "python/05-fichiers-exceptions.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"
+        ]
+      },
+      {
+        "question": "attraper une erreur de division par zéro",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?",
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except",
+          "deep-learning/03-cnn.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+        ]
+      },
+      {
+        "question": "quelle est la différence entre apprentissage supervisé et non supervisé",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Principe de l'apprentissage non supervisé",
+          "machine-learning/05-non-supervise.md#Résumé",
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ]
+      },
+      {
+        "question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/03-classification.md#Classes déséquilibrées",
+          "machine-learning/01-introduction-ml.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ]
+      },
+      {
+        "question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+          "machine-learning/04-evaluation-modeles.md#Préparer les données sans fuite"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ]
+      },
+      {
+        "question": "que se passe-t-il si le pas d'apprentissage est trop grand",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage",
+          "deep-learning/02-retropropagation.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ]
+      },
+      {
+        "question": "Lasso peut-il mettre des coefficients exactement à zéro ?",
+        "top3": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso",
+          "machine-learning/02-regression.md#Résumé",
+          "deep-learning/02-retropropagation.md#La boucle d'entraînement"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+        ]
+      },
+      {
+        "question": "comment mesurer l'erreur d'une prédiction de prix",
+        "top3": [
+          "machine-learning/02-regression.md#Le problème de régression",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions de perte",
+          "machine-learning/02-regression.md#Régression linéaire simple"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Métriques de régression"
+        ]
+      },
+      {
+        "question": "la sigmoïde sert à quoi dans la régression logistique",
+        "top3": [
+          "machine-learning/03-classification.md#Régression logistique",
+          "machine-learning/03-classification.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Régression logistique"
+        ]
+      },
+      {
+        "question": "j'ai 98% d'une classe et 2% de l'autre, comment faire",
+        "top3": [
+          "machine-learning/03-classification.md#Classes déséquilibrées",
+          "machine-learning/01-introduction-ml.md#Erreurs fréquentes",
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ]
+      },
+      {
+        "question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre",
+        "top3": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting",
+          "machine-learning/03-classification.md#Résumé",
+          "machine-learning/03-classification.md#Arbres de décision"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"
+        ]
+      },
+      {
+        "question": "rater un malade c'est grave, quelle métrique regarder",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Pourquoi évaluer rigoureusement ?",
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"
+        ]
+      },
+      {
+        "question": "estimer la performance de façon plus fiable qu'avec un seul découpage",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée",
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/04-evaluation-modeles.md#Optimisation des hyperparamètres"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée"
+        ]
+      },
+      {
+        "question": "comment choisir le k de kmeans",
+        "top3": [
+          "machine-learning/05-non-supervise.md#K-means",
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters",
+          "machine-learning/05-non-supervise.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+        ]
+      },
+      {
+        "question": "réduire le nombre de variables en gardant le maximum d'information",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)",
+          "machine-learning/03-classification.md#Arbres de décision",
+          "deep-learning/03-cnn.md#Le pooling"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"
+        ]
+      },
+      {
+        "question": "pourquoi un perceptron seul ne peut pas apprendre le XOR",
+        "top3": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron",
+          "deep-learning/01-reseaux-neurones.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions d'activation"
+        ],
+        "relevant": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron"
+        ]
+      },
+      {
+        "question": "comment le réseau calcule les gradients de chaque poids",
+        "top3": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient",
+          "deep-learning/02-retropropagation.md#Le principe de l'entraînement",
+          "deep-learning/01-reseaux-neurones.md#Le neurone artificiel"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ]
+      },
+      {
+        "question": "Adam ou SGD lequel choisir",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs",
+          "machine-learning/02-regression.md#Descente de gradient",
+          "intelligence-artificielle/04-agents.md#L'apprentissage par renforcement"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs"
+        ]
+      },
+      {
+        "question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images",
+        "top3": [
+          "deep-learning/03-cnn.md#Le transfer learning",
+          "deep-learning/03-cnn.md#L'augmentation de données",
+          "deep-learning/03-cnn.md#Les architectures célèbres"
+        ],
+        "relevant": [
+          "deep-learning/03-cnn.md#Le transfer learning"
+        ]
+      },
+      {
+        "question": "pourquoi le RNN oublie les mots du début d'une longue phrase",
+        "top3": [
+          "deep-learning/04-rnn-lstm.md#Architectures séquence à séquence et attention",
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Le réseau de neurones récurrent (RNN)"
+        ],
+        "relevant": [
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Le LSTM"
+        ]
+      },
+      {
+        "question": "désactiver des neurones au hasard pendant l'apprentissage",
+        "top3": [
+          "deep-learning/05-regularisation.md#Le dropout",
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Le dropout"
+        ]
+      },
+      {
+        "question": "arrêter l'entraînement quand la validation ne s'améliore plus",
+        "top3": [
+          "deep-learning/05-regularisation.md#L'early stopping",
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#L'early stopping"
+        ]
+      },
+      {
+        "question": "comment découper un texte en morceaux pour un modèle comme GPT",
+        "top3": [
+          "nlp/01-pretraitement.md#Tokenisation",
+          "nlp/04-transformers.md#Les familles de modèles",
+          "nlp/01-pretraitement.md#Résumé"
+        ],
+        "relevant": [
+          "nlp/01-pretraitement.md#Tokenisation"
+        ]
+      },
+      {
+        "question": "pourquoi les mots fréquents comme le et de ont un poids faible",
+        "top3": [
+          "nlp/02-representation-texte.md#TF-IDF",
+          "nlp/01-pretraitement.md#Les mots vides",
+          "nlp/01-pretraitement.md#Tokenisation"
+        ],
+        "relevant": [
+          "nlp/02-representation-texte.md#TF-IDF"
+        ]
+      },
+      {
+        "question": "roi - homme + femme = reine c'est quoi ce truc",
+        "top3": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings",
+          "nlp/05-applications-nlp.md#Le reranking",
+          "nlp/01-pretraitement.md#Racinisation et lemmatisation"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings"
+        ]
+      },
+      {
+        "question": "le mot avocat a deux sens, comment le modèle fait la différence",
+        "top3": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels",
+          "nlp/01-pretraitement.md#Qu'est-ce que le NLP ?",
+          "nlp/03-word-embeddings.md#Word2Vec"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels"
+        ]
+      },
+      {
+        "question": "à quoi servent les requêtes, clés et valeurs",
+        "top3": [
+          "nlp/04-transformers.md#Résumé",
+          "python/02-types-structures.md#Dictionnaires",
+          "nlp/04-transformers.md#La self-attention"
+        ],
+        "relevant": [
+          "nlp/04-transformers.md#La self-attention"
+        ]
+      },
+      {
+        "question": "pourquoi un LLM peut inventer des sources",
+        "top3": [
+          "nlp/04-transformers.md#Les grands modèles de langage",
+          "nlp/05-applications-nlp.md#Le Retrieval-Augmented Generation (RAG)",
+          "intelligence-artificielle/05-ethique.md#Résumé"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+          "nlp/04-transformers.md#Les grands modèles de langage"
+        ]
+      },
+      {
+        "question": "trouver le plus court chemin avec une estimation de la distance restante",
+        "top3": [
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*",
+          "intelligence-artificielle/02-recherche.md#La recherche informée et les heuristiques",
+          "intelligence-artificielle/02-recherche.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*"
+        ]
+      },
+      {
+        "question": "un algorithme peut-il discriminer certaines personnes",
+        "top3": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité",
+          "intelligence-artificielle/02-recherche.md#La recherche adversariale",
+          "intelligence-artificielle/02-recherche.md#La recherche locale"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité"
+        ]
+      }
+    ],
+    "NVIDIA + reranker bge-reranker-v2-m3": [
+      {
+        "question": "pourquoi mon programme me dit IndentationError",
+        "top3": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Résumé",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+        ]
+      },
+      {
+        "question": "comment répéter une instruction plusieurs fois en python",
+        "top3": [
+          "python/01-introduction-python.md#Boucles",
+          "python/01-introduction-python.md#Résumé",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Boucles"
+        ]
+      },
+      {
+        "question": "quelle différence entre = et == ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/01-introduction-python.md#Opérateurs",
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants"
+        ],
+        "relevant": [
+          "python/01-introduction-python.md#Erreurs fréquentes des débutants",
+          "python/01-introduction-python.md#Opérateurs"
+        ]
+      },
+      {
+        "question": "si je copie une liste dans une autre variable et que je la modifie, pourquoi l'originale change aussi ?",
+        "top3": [
+          "python/02-types-structures.md#Mutabilité et références",
+          "python/02-types-structures.md#Résumé",
+          "python/02-types-structures.md#Listes"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Mutabilité et références"
+        ]
+      },
+      {
+        "question": "comment éviter une KeyError quand une clé n'existe pas",
+        "top3": [
+          "python/02-types-structures.md#Erreurs fréquentes",
+          "python/02-types-structures.md#Dictionnaires",
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Dictionnaires"
+        ]
+      },
+      {
+        "question": "écrire une liste des carrés en une seule ligne",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Lire et écrire",
+          "python/03-fonctions-modules.md#Fonctions lambda et fonctions d'ordre supérieur",
+          "python/02-types-structures.md#Chaînes de caractères"
+        ],
+        "relevant": [
+          "python/02-types-structures.md#Compréhensions"
+        ]
+      },
+      {
+        "question": "pourquoi faut-il éviter une liste comme valeur par défaut d'un paramètre",
+        "top3": [
+          "python/03-fonctions-modules.md#Paramètres et arguments",
+          "python/03-fonctions-modules.md#Erreurs fréquentes",
+          "python/04-poo.md#Constructeur, self et attributs"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Paramètres et arguments"
+        ]
+      },
+      {
+        "question": "une fonction qui s'appelle elle-même, il faut faire attention à quoi ?",
+        "top3": [
+          "python/03-fonctions-modules.md#Récursivité",
+          "python/03-fonctions-modules.md#Définir et appeler une fonction",
+          "python/03-fonctions-modules.md#Résumé"
+        ],
+        "relevant": [
+          "python/03-fonctions-modules.md#Récursivité"
+        ]
+      },
+      {
+        "question": "à quoi sert self dans une classe",
+        "top3": [
+          "python/04-poo.md#Constructeur, self et attributs",
+          "python/04-poo.md#Méthodes d'instance, de classe et statiques",
+          "python/04-poo.md#Résumé"
+        ],
+        "relevant": [
+          "python/04-poo.md#Constructeur, self et attributs"
+        ]
+      },
+      {
+        "question": "comment une classe enfant réutilise le code de la classe mère",
+        "top3": [
+          "python/04-poo.md#Héritage",
+          "python/04-poo.md#Résumé",
+          "python/04-poo.md#Principe de la programmation orientée objet"
+        ],
+        "relevant": [
+          "python/04-poo.md#Héritage"
+        ]
+      },
+      {
+        "question": "comment être sûr que le fichier est bien fermé même s'il y a une erreur",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with",
+          "python/05-fichiers-exceptions.md#Résumé",
+          "python/05-fichiers-exceptions.md#Ouvrir un fichier"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Le gestionnaire de contexte with"
+        ]
+      },
+      {
+        "question": "attraper une erreur de division par zéro",
+        "top3": [
+          "python/05-fichiers-exceptions.md#Qu'est-ce qu'une exception ?",
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except",
+          "deep-learning/03-cnn.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "python/05-fichiers-exceptions.md#Gérer les exceptions avec try et except"
+        ]
+      },
+      {
+        "question": "quelle est la différence entre apprentissage supervisé et non supervisé",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage",
+          "machine-learning/05-non-supervise.md#Principe de l'apprentissage non supervisé",
+          "machine-learning/05-non-supervise.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Les types d'apprentissage"
+        ]
+      },
+      {
+        "question": "mon modèle a 99% sur le train mais 60% sur le test, que se passe-t-il",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage",
+          "machine-learning/01-introduction-ml.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ]
+      },
+      {
+        "question": "pourquoi on garde des données de côté qu'on n'utilise qu'à la fin",
+        "top3": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/01-introduction-ml.md#Résumé",
+          "intelligence-artificielle/05-ethique.md#Protection des données personnelles"
+        ],
+        "relevant": [
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test"
+        ]
+      },
+      {
+        "question": "que se passe-t-il si le pas d'apprentissage est trop grand",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient",
+          "deep-learning/05-regularisation.md#Diagnostic par les courbes d'apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Le taux d'apprentissage",
+          "machine-learning/02-regression.md#Descente de gradient"
+        ]
+      },
+      {
+        "question": "Lasso peut-il mettre des coefficients exactement à zéro ?",
+        "top3": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso",
+          "machine-learning/02-regression.md#Résumé",
+          "deep-learning/02-retropropagation.md#L'initialisation des poids"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Régularisation : Ridge et Lasso"
+        ]
+      },
+      {
+        "question": "comment mesurer l'erreur d'une prédiction de prix",
+        "top3": [
+          "machine-learning/02-regression.md#Le problème de régression",
+          "machine-learning/02-regression.md#Métriques de régression",
+          "machine-learning/04-evaluation-modeles.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/02-regression.md#Métriques de régression"
+        ]
+      },
+      {
+        "question": "la sigmoïde sert à quoi dans la régression logistique",
+        "top3": [
+          "machine-learning/03-classification.md#Régression logistique",
+          "machine-learning/03-classification.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Régression logistique"
+        ]
+      },
+      {
+        "question": "j'ai 98% d'une classe et 2% de l'autre, comment faire",
+        "top3": [
+          "machine-learning/03-classification.md#Classes déséquilibrées",
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/01-introduction-ml.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Classes déséquilibrées"
+        ]
+      },
+      {
+        "question": "pourquoi une forêt d'arbres marche mieux qu'un seul arbre",
+        "top3": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting",
+          "machine-learning/03-classification.md#Arbres de décision",
+          "machine-learning/05-non-supervise.md#Détection d'anomalies"
+        ],
+        "relevant": [
+          "machine-learning/03-classification.md#Méthodes d'ensemble : Random Forest et boosting"
+        ]
+      },
+      {
+        "question": "rater un malade c'est grave, quelle métrique regarder",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Pourquoi évaluer rigoureusement ?",
+          "machine-learning/04-evaluation-modeles.md#La matrice de confusion",
+          "machine-learning/02-regression.md#Métriques de régression"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Exactitude, précision, rappel et F1-score"
+        ]
+      },
+      {
+        "question": "estimer la performance de façon plus fiable qu'avec un seul découpage",
+        "top3": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée",
+          "machine-learning/01-introduction-ml.md#Jeux d'entraînement, de validation et de test",
+          "machine-learning/04-evaluation-modeles.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "machine-learning/04-evaluation-modeles.md#Validation croisée"
+        ]
+      },
+      {
+        "question": "comment choisir le k de kmeans",
+        "top3": [
+          "machine-learning/05-non-supervise.md#K-means",
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters",
+          "machine-learning/05-non-supervise.md#Résumé"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Choisir le nombre de clusters"
+        ]
+      },
+      {
+        "question": "réduire le nombre de variables en gardant le maximum d'information",
+        "top3": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)",
+          "deep-learning/03-cnn.md#Le pooling",
+          "machine-learning/03-classification.md#Arbres de décision"
+        ],
+        "relevant": [
+          "machine-learning/05-non-supervise.md#Analyse en composantes principales (ACP)"
+        ]
+      },
+      {
+        "question": "pourquoi un perceptron seul ne peut pas apprendre le XOR",
+        "top3": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron",
+          "deep-learning/01-reseaux-neurones.md#Résumé",
+          "deep-learning/03-cnn.md#Pourquoi des réseaux convolutifs ?"
+        ],
+        "relevant": [
+          "deep-learning/01-reseaux-neurones.md#Le perceptron"
+        ]
+      },
+      {
+        "question": "comment le réseau calcule les gradients de chaque poids",
+        "top3": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient",
+          "deep-learning/02-retropropagation.md#Le principe de l'entraînement",
+          "deep-learning/02-retropropagation.md#Résumé"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#La rétropropagation du gradient"
+        ]
+      },
+      {
+        "question": "Adam ou SGD lequel choisir",
+        "top3": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs",
+          "machine-learning/02-regression.md#Descente de gradient",
+          "deep-learning/05-regularisation.md#Méthodologie d'entraînement"
+        ],
+        "relevant": [
+          "deep-learning/02-retropropagation.md#Les optimiseurs"
+        ]
+      },
+      {
+        "question": "réutiliser un modèle déjà entraîné sur ImageNet pour mes images",
+        "top3": [
+          "deep-learning/03-cnn.md#Le transfer learning",
+          "deep-learning/03-cnn.md#Les architectures célèbres",
+          "deep-learning/03-cnn.md#L'augmentation de données"
+        ],
+        "relevant": [
+          "deep-learning/03-cnn.md#Le transfer learning"
+        ]
+      },
+      {
+        "question": "pourquoi le RNN oublie les mots du début d'une longue phrase",
+        "top3": [
+          "deep-learning/04-rnn-lstm.md#Architectures séquence à séquence et attention",
+          "deep-learning/04-rnn-lstm.md#Le réseau de neurones récurrent (RNN)",
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps"
+        ],
+        "relevant": [
+          "deep-learning/04-rnn-lstm.md#La rétropropagation dans le temps",
+          "deep-learning/04-rnn-lstm.md#Le LSTM"
+        ]
+      },
+      {
+        "question": "désactiver des neurones au hasard pendant l'apprentissage",
+        "top3": [
+          "deep-learning/05-regularisation.md#Le dropout",
+          "deep-learning/05-regularisation.md#Résumé",
+          "deep-learning/01-reseaux-neurones.md#Les fonctions d'activation"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#Le dropout"
+        ]
+      },
+      {
+        "question": "arrêter l'entraînement quand la validation ne s'améliore plus",
+        "top3": [
+          "deep-learning/05-regularisation.md#L'early stopping",
+          "deep-learning/05-regularisation.md#Résumé",
+          "machine-learning/01-introduction-ml.md#Surapprentissage et sous-apprentissage"
+        ],
+        "relevant": [
+          "deep-learning/05-regularisation.md#L'early stopping"
+        ]
+      },
+      {
+        "question": "comment découper un texte en morceaux pour un modèle comme GPT",
+        "top3": [
+          "nlp/01-pretraitement.md#Tokenisation",
+          "nlp/01-pretraitement.md#Résumé",
+          "nlp/04-transformers.md#Les familles de modèles"
+        ],
+        "relevant": [
+          "nlp/01-pretraitement.md#Tokenisation"
+        ]
+      },
+      {
+        "question": "pourquoi les mots fréquents comme le et de ont un poids faible",
+        "top3": [
+          "nlp/02-representation-texte.md#TF-IDF",
+          "nlp/01-pretraitement.md#Les mots vides",
+          "nlp/01-pretraitement.md#Tokenisation"
+        ],
+        "relevant": [
+          "nlp/02-representation-texte.md#TF-IDF"
+        ]
+      },
+      {
+        "question": "roi - homme + femme = reine c'est quoi ce truc",
+        "top3": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings",
+          "deep-learning/04-rnn-lstm.md#Architectures séquence à séquence et attention",
+          "nlp/01-pretraitement.md#Tokenisation"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Propriétés des embeddings"
+        ]
+      },
+      {
+        "question": "le mot avocat a deux sens, comment le modèle fait la différence",
+        "top3": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels",
+          "nlp/01-pretraitement.md#Qu'est-ce que le NLP ?",
+          "nlp/03-word-embeddings.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "nlp/03-word-embeddings.md#Les embeddings contextuels"
+        ]
+      },
+      {
+        "question": "à quoi servent les requêtes, clés et valeurs",
+        "top3": [
+          "nlp/04-transformers.md#Résumé",
+          "nlp/04-transformers.md#La self-attention",
+          "python/02-types-structures.md#Dictionnaires"
+        ],
+        "relevant": [
+          "nlp/04-transformers.md#La self-attention"
+        ]
+      },
+      {
+        "question": "pourquoi un LLM peut inventer des sources",
+        "top3": [
+          "nlp/04-transformers.md#Les grands modèles de langage",
+          "nlp/05-applications-nlp.md#Le Retrieval-Augmented Generation (RAG)",
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Fiabilité et hallucinations",
+          "nlp/04-transformers.md#Les grands modèles de langage"
+        ]
+      },
+      {
+        "question": "trouver le plus court chemin avec une estimation de la distance restante",
+        "top3": [
+          "intelligence-artificielle/02-recherche.md#La recherche informée et les heuristiques",
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*",
+          "intelligence-artificielle/02-recherche.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "intelligence-artificielle/02-recherche.md#L'algorithme A*"
+        ]
+      },
+      {
+        "question": "un algorithme peut-il discriminer certaines personnes",
+        "top3": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité",
+          "intelligence-artificielle/05-ethique.md#Cadres réglementaires",
+          "intelligence-artificielle/05-ethique.md#Erreurs fréquentes"
+        ],
+        "relevant": [
+          "intelligence-artificielle/05-ethique.md#Biais et équité"
+        ]
+      }
+    ]
+  }
+}

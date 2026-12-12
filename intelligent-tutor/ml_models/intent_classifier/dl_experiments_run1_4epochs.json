@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-12T12:56:21+00:00",
+  "torch": "2.15.0+cpu",
+  "e5_logreg": {
+    "method": "e5-base (gelé) + régression logistique",
+    "best_C": 30,
+    "cv_f1_macro": 0.9334,
+    "test": {
+      "accuracy": 0.9,
+      "f1_macro": 0.8992
+    },
+    "test_rules_first": {
+      "accuracy": 0.9333,
+      "f1_macro": 0.9321
+    },
+    "encode_s": 11.3
+  },
+  "camembert": {
+    "method": "fine-tuning CamemBERT-base",
+    "model": "almanach/camembert-base",
+    "hyperparameters": {
+      "epochs": 4,
+      "lr": 3e-05,
+      "batch": 16,
+      "max_len": 64,
+      "optimizer": "AdamW",
+      "warmup": "10 %",
+      "weight_decay": 0.01
+    },
+    "n_parameters_M": 110.6,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.77,
+        "val_f1_macro": 0.554
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.6222,
+        "val_f1_macro": 0.8649
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.4045,
+        "val_f1_macro": 0.8333
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.2716,
+        "val_f1_macro": 0.901
+      }
+    ],
+    "train_s_cpu": 224.4,
+    "inference_ms_per_question": 10.8,
+    "test": {
+      "accuracy": 0.7222,
+      "f1_macro": 0.6983
+    },
+    "test_rules_first": {
+      "accuracy": 0.9333,
+      "f1_macro": 0.93
+    }
+  },
+  "reference_phase14": {
+    "Règles (mots-clés)": {
+      "accuracy": 0.9111,
+      "precision_macro": 0.9237,
+      "recall_macro": 0.9111,
+      "f1_macro": 0.9117
+    },
+    "Meilleure régression logistique (tfidf[mots+car] + LogReg C=10)": {
+      "accuracy": 0.8667,
+      "precision_macro": 0.8711,
+      "recall_macro": 0.8667,
+      "f1_macro": 0.8663
+    },
+    "Meilleur SVM linéaire (tfidf[mots+car] + SVM C=3)": {
+      "accuracy": 0.8556,
+      "precision_macro": 0.8577,
+      "recall_macro": 0.8556,
+      "f1_macro": 0.8544
+    },
+    "Hybride (modèle retenu, règles si confiance < 0.45)": {
+      "accuracy": 0.8778,
+      "precision_macro": 0.8813,
+      "recall_macro": 0.8778,
+      "f1_macro": 0.8775
+    },
+    "Règles d'abord, puis modèle retenu (DÉPLOYÉ)": {
+      "accuracy": 0.9444,
+      "precision_macro": 0.9499,
+      "recall_macro": 0.9444,
+      "f1_macro": 0.9437
+    }
+  }
+}

@@ -8,6 +8,15 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 from app.models.enums import RoleName
 
 
+def check_password_strength(v: str) -> str:
+    """Règle unique (inscription, réinitialisation) : 8 à 128 caractères, au moins une lettre et un chiffre."""
+    if not 8 <= len(v) <= 128:
+        raise ValueError("le mot de passe doit contenir entre 8 et 128 caractères")
+    if not any(c.isdigit() for c in v) or not any(c.isalpha() for c in v):
+        raise ValueError("le mot de passe doit contenir au moins une lettre et un chiffre")
+    return v
+
+
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
@@ -16,9 +25,7 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def strong_enough(cls, v: str) -> str:
-        if not any(c.isdigit() for c in v) or not any(c.isalpha() for c in v):
-            raise ValueError("le mot de passe doit contenir au moins une lettre et un chiffre")
-        return v
+        return check_password_strength(v)
 
     @field_validator("full_name")
     @classmethod

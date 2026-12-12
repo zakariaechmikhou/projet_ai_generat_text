@@ -1,0 +1,84 @@
+{
+  "n": 24,
+  "mae_points": 0.083,
+  "rmse_points": 0.204,
+  "mae_pct_of_max": 3.8,
+  "bias_points": 0.0,
+  "pearson": 0.976,
+  "spearman": 0.957,
+  "exact_agreement": 0.833,
+  "within_half_point": 1.0,
+  "per_quality": {
+    "bonne": {
+      "n": 8,
+      "mae_points": 0.0,
+      "rmse_points": 0.0,
+      "mae_pct_of_max": 0.0,
+      "bias_points": 0.0,
+      "pearson": NaN,
+      "spearman": NaN,
+      "exact_agreement": 1.0,
+      "within_half_point": 1.0
+    },
+    "partielle": {
+      "n": 8,
+      "mae_points": 0.188,
+      "rmse_points": 0.306,
+      "mae_pct_of_max": 8.3,
+      "bias_points": -0.062,
+      "pearson": 0.568,
+      "spearman": 0.619,
+      "exact_agreement": 0.625,
+      "within_half_point": 1.0
+    },
+    "fausse": {
+      "n": 8,
+      "mae_points": 0.062,
+      "rmse_points": 0.177,
+      "mae_pct_of_max": 3.1,
+      "bias_points": 0.062,
+      "pearson": 0.973,
+      "spearman": 1.0,
+      "exact_agreement": 0.875,
+      "within_half_point": 1.0
+    }
+  },
+  "largest_gaps": [
+    {
+      "id": "q2b",
+      "copie": "12",
+      "human": 0.5,
+      "llm": 0.0,
+      "max": 3
+    },
+    {
+      "id": "q8c",
+      "copie": "13",
+      "human": 1.0,
+      "llm": 1.5,
+      "max": 2
+    },
+    {
+      "id": "q4b",
+      "copie": "14",
+      "human": 0.0,
+      "llm": 0.5,
+      "max": 2
+    },
+    {
+      "id": "q8b",
+      "copie": "22",
+      "human": 0.5,
+      "llm": 0.0,
+      "max": 2
+    },
+    {
+      "id": "q7a",
+      "copie": "1",
+      "human": 2.0,
+      "llm": 2.0,
+      "max": 2
+    }
+  ],
+  "reference_grader": "second correcteur IA (assistant Claude) — PAS humain"
+}

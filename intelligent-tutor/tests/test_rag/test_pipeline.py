@@ -5,7 +5,7 @@ import pytest
 from app.ai.llm.base import ChatMessage, LLMProvider, LLMResponse
 from app.ai.rag.chunker import Chunk
 from app.ai.rag.pipeline import RAGPipeline, check_citations
-from app.ai.rag.prompts import OUT_OF_SCOPE_PREFIX
+from app.ai.rag.prompts import OFF_DOMAIN_MESSAGE, OUT_OF_SCOPE_PREFIX
 from tests.test_rag.fakes import FakeEmbeddingProvider, memory_store
 
 
@@ -124,3 +124,43 @@ def test_grouped_citations_are_split_and_filtered():
     cleaned, valid, invalid = check_citations("Voir [1, 3, 9].", n_context=3)
     assert cleaned == "Voir [1][3]."
     assert valid == [1, 3] and invalid == [9]
+
+
+# ----- Phase 14 : mode « conversation » piloté par l'intention -----
+
+def test_small_talk_has_no_warning_and_no_sources(store):
+    rag, llm = pipeline(store, "Salut ! Pose-moi une question de cours quand tu veux.")
+    result = rag.answer("bonjour", intent="OTHER")
+    assert result.mode == "small_talk" and not result.grounded
+    assert not result.answer.startswith(OUT_OF_SCOPE_PREFIX) and result.sources == []
+    assert "pas une question de cours" in llm.calls[0][0].content
+
+
+def test_off_topic_other_guessed_by_ml_keeps_warning(store):
+    # OTHER deviné par le ML (pas une salutation reconnue) → avertissement hors cours, pas de bavardage
+    rag, _ = pipeline(store, "Je suis dédié à l'informatique.")
+    result = rag.answer("recette du couscous marocain", intent="OTHER", intent_method="ml")
+    assert result.mode == "out_of_scope" and result.answer.startswith(OUT_OF_SCOPE_PREFIX)
+
+
+def test_off_topic_without_intent_keeps_warning(store):
+    rag, _ = pipeline(store, "Je suis dédié à l'informatique.")
+    result = rag.answer("recette du couscous marocain")
+    assert result.mode == "out_of_scope" and result.answer.startswith(OUT_OF_SCOPE_PREFIX)
+
+
+# ----- Phase 16 : hors cours ET hors informatique → refus imposé par le code -----
+
+def test_off_domain_answer_is_replaced_by_code(store):
+    # le LLM classe « autre » mais répond quand même sur le fond : le code remplace toute la réponse
+    rag, _ = pipeline(store, f"DOMAINE: autre\n{OUT_OF_SCOPE_PREFIX}\n\nLa capitale est Canberra.")
+    result = rag.answer("recette du couscous marocain")
+    assert result.mode == "out_of_scope" and result.off_domain
+    assert result.answer == f"{OUT_OF_SCOPE_PREFIX}\n\n{OFF_DOMAIN_MESSAGE}" and "Canberra" not in result.answer
+
+
+def test_computing_question_out_of_course_keeps_general_answer(store):
+    rag, _ = pipeline(store, f"DOMAINE: informatique\n{OUT_OF_SCOPE_PREFIX}\n\nUn git rebase réécrit l'historique.")
+    result = rag.answer("recette du couscous marocain")
+    assert not result.off_domain and "DOMAINE" not in result.answer
+    assert result.answer.startswith(OUT_OF_SCOPE_PREFIX) and "git rebase" in result.answer

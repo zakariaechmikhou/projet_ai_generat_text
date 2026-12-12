@@ -33,7 +33,7 @@ export function ProgressPage() {
               <h2 className="p-4 font-semibold text-navy-900">{subject}</h2>
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
-                  <tr><th className="p-3">Chapitre</th><th className="p-3">Statut</th><th className="w-48 p-3">Maîtrise</th><th className="p-3">Exercices</th><th className="p-3">Réponses justes</th><th className="p-3">Notions en difficulté</th></tr>
+                  <tr><th className="p-3">Chapitre</th><th className="p-3">Statut</th><th className="w-48 p-3">Maîtrise</th><th className="p-3" title="Probabilité de réussir ta prochaine question, estimée par un modèle de Machine Learning">Prochaine question (IA)</th><th className="p-3">Exercices</th><th className="p-3">Réponses justes</th><th className="p-3">Notions en difficulté</th></tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {list.map((c) => (
@@ -41,6 +41,7 @@ export function ProgressPage() {
                       <td className="p-3"><Link to={`/cours/chapitre/${c.chapter_id}`} className="font-medium text-navy-900 hover:text-turquoise-600">{c.position}. {c.chapter_title}</Link></td>
                       <td className="p-3"><StatusBadge status={c.status} /></td>
                       <td className="p-3"><MasteryBar value={c.mastery} /></td>
+                      <td className="p-3">{c.ml_success_probability === null ? '—' : `${Math.round(c.ml_success_probability * 100)} % de réussite`}</td>
                       <td className="p-3">{c.exercises_done}</td>
                       <td className="p-3">{c.answers ? `${c.correct_answers} / ${c.answers}` : '—'}</td>
                       <td className="p-3 text-xs text-red-700">
@@ -57,6 +58,10 @@ export function ProgressPage() {
       <p className="mt-6 text-xs text-slate-400">
         La maîtrise combine tes scores (les plus récents comptent davantage) et le nombre de réponses : une seule bonne réponse ne suffit pas
         à prouver qu'une notion est acquise. Maîtrisé ≥ 70 % · En cours ≥ 40 % · À retravailler &lt; 40 %.
+      </p>
+      <p className="mt-2 text-xs text-slate-400">
+        « Prochaine question (IA) » : probabilité estimée par un modèle de Machine Learning (Random Forest) entraîné sur les
+        réponses réelles de plus de 4 000 élèves (jeu de données public ASSISTments). C'est une estimation, pas une note.
       </p>
     </>
   )
